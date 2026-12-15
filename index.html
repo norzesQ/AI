@@ -8,6 +8,12 @@
       content="Практический курс по вайбкодингу: создавайте сайты и программы вместе с ИИ, даже если только начинаете."
     />
     <title>Вайбкод — учимся создавать проекты с ИИ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -134,6 +140,24 @@
             <p>Каждый урок заканчивается коротким практическим заданием.</p>
           </div>
 
+          <div class="course-progress" aria-label="Прогресс курса">
+            <div class="progress-row">
+              <span>Прогресс курса</span>
+              <strong id="progress-text">0 из 6 уроков</strong>
+            </div>
+            <div
+              class="progress-track"
+              id="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="6"
+              aria-valuenow="0"
+              aria-label="Выполнено уроков"
+            >
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+          </div>
+
           <div class="lessons">
             <article class="lesson" id="lesson-1">
               <div class="lesson-side">
@@ -149,16 +173,23 @@
                     ИИ предлагает код и объяснения, а вы запускаете и проверяете результат.
                   </p>
                   <p><strong>Термин:</strong> терминал — окно для запуска команд программы и запуска проекта.</p>
+                  <button class="lesson-detail-button" type="button" data-lesson-detail="lesson-1">
+                    Подробный разбор <span aria-hidden="true">→</span>
+                  </button>
                 </div>
                 <div class="task-box">
                   <p class="task-label">Практика</p>
                   <p>Попросите ИИ объяснить простыми словами одну часть уже имеющегося кода.</p>
                   <p class="success"><strong>Готово:</strong> вы получили понятное объяснение и можете сказать, что делает этот код.</p>
+                  <label class="lesson-checkbox">
+                    <input type="checkbox" data-lesson-id="lesson-1" />
+                    <span>Урок выполнен</span>
+                  </label>
                 </div>
               </div>
             </article>
 
-            <article class="lesson">
+            <article class="lesson" id="lesson-2">
               <div class="lesson-side">
                 <span class="lesson-number">2</span>
                 <span class="lesson-line"></span>
@@ -171,16 +202,23 @@
                     Хороший запрос содержит цель, нужный результат, ограничения и способ проверки.
                     Это как короткое техническое задание: чем яснее границы, тем легче ИИ помочь.
                   </p>
+                  <button class="lesson-detail-button" type="button" data-lesson-detail="lesson-2">
+                    Подробный разбор <span aria-hidden="true">→</span>
+                  </button>
                 </div>
                 <div class="task-box">
                   <p class="task-label">Практика</p>
                   <p>Опишите одностраничный сайт: для кого он нужен, что должно быть на странице и как выглядеть в мобильном браузере.</p>
                   <p class="success"><strong>Готово:</strong> в запросе есть цель, требования, ограничения и критерий проверки.</p>
+                  <label class="lesson-checkbox">
+                    <input type="checkbox" data-lesson-id="lesson-2" />
+                    <span>Урок выполнен</span>
+                  </label>
                 </div>
               </div>
             </article>
 
-            <article class="lesson">
+            <article class="lesson" id="lesson-3">
               <div class="lesson-side">
                 <span class="lesson-number">3</span>
                 <span class="lesson-line"></span>
@@ -193,16 +231,23 @@
                     Начните с HTML — он задаёт содержимое. Затем добавьте CSS — оформление:
                     цвета, размеры и расположение элементов.
                   </p>
+                  <button class="lesson-detail-button" type="button" data-lesson-detail="lesson-3">
+                    Подробный разбор <span aria-hidden="true">→</span>
+                  </button>
                 </div>
                 <div class="task-box">
                   <p class="task-label">Практика</p>
                   <p>Попросите ИИ создать страницу с заголовком, двумя абзацами и одной кнопкой.</p>
                   <p class="success"><strong>Готово:</strong> страница открывается в браузере и все элементы видно на экране.</p>
+                  <label class="lesson-checkbox">
+                    <input type="checkbox" data-lesson-id="lesson-3" />
+                    <span>Урок выполнен</span>
+                  </label>
                 </div>
               </div>
             </article>
 
-            <article class="lesson">
+            <article class="lesson" id="lesson-4">
               <div class="lesson-side">
                 <span class="lesson-number">4</span>
                 <span class="lesson-line"></span>
@@ -215,16 +260,23 @@
                     Для статичного сайта достаточно открыть файл index.html в браузере.
                     Для проекта с сервером ИИ объяснит нужную команду и адрес для открытия.
                   </p>
+                  <button class="lesson-detail-button" type="button" data-lesson-detail="lesson-4">
+                    Подробный разбор <span aria-hidden="true">→</span>
+                  </button>
                 </div>
                 <div class="task-box">
                   <p class="task-label">Практика</p>
                   <p>Запустите сайт и откройте его на широком экране и в режиме узкого окна.</p>
                   <p class="success"><strong>Готово:</strong> вы видите проект в браузере и проверили оба размера экрана.</p>
+                  <label class="lesson-checkbox">
+                    <input type="checkbox" data-lesson-id="lesson-4" />
+                    <span>Урок выполнен</span>
+                  </label>
                 </div>
               </div>
             </article>
 
-            <article class="lesson">
+            <article class="lesson" id="lesson-5">
               <div class="lesson-side">
                 <span class="lesson-number">5</span>
                 <span class="lesson-line"></span>
@@ -237,16 +289,23 @@
                     Скопируйте текст ошибки целиком, укажите файл и описанное действие.
                     Не начинайте исправлять вслепую: сначала выясните, что именно сломалось.
                   </p>
+                  <button class="lesson-detail-button" type="button" data-lesson-detail="lesson-5">
+                    Подробный разбор <span aria-hidden="true">→</span>
+                  </button>
                 </div>
                 <div class="task-box">
                   <p class="task-label">Практика</p>
                   <p>Добавьте опечатку в название файла стиля, перезагрузите страницу и попросите ИИ помочь по тексту ошибки.</p>
                   <p class="success"><strong>Готово:</strong> вы нашли причину и восстановили правильную ссылку.</p>
+                  <label class="lesson-checkbox">
+                    <input type="checkbox" data-lesson-id="lesson-5" />
+                    <span>Урок выполнен</span>
+                  </label>
                 </div>
               </div>
             </article>
 
-            <article class="lesson">
+            <article class="lesson" id="lesson-6">
               <div class="lesson-side">
                 <span class="lesson-number">6</span>
                 <span class="lesson-line"></span>
@@ -259,11 +318,18 @@
                     Разделите улучшения на небольшие шаги. После каждого проверьте страницу,
                     сохраните изменения и не публикуйте конфиденциальные данные.
                   </p>
+                  <button class="lesson-detail-button" type="button" data-lesson-detail="lesson-6">
+                    Подробный разбор <span aria-hidden="true">→</span>
+                  </button>
                 </div>
                 <div class="task-box">
                   <p class="task-label">Практика</p>
                   <p>Добавьте мобильную версию, проверьте фон и цвета текста и уберите тестовые надписи.</p>
                   <p class="success"><strong>Готово:</strong> проект проверен на разных экрана и готов к размещению в интернете.</p>
+                  <label class="lesson-checkbox">
+                    <input type="checkbox" data-lesson-id="lesson-6" />
+                    <span>Урок выполнен</span>
+                  </label>
                 </div>
               </div>
             </article>
@@ -428,6 +494,30 @@
         <p>Практический курс по созданию проектов с ИИ</p>
       </div>
     </footer>
+
+    <dialog class="lesson-modal" id="lesson-modal" aria-labelledby="lesson-modal-title">
+      <div class="lesson-modal-inner">
+        <button class="lesson-modal-close" type="button" aria-label="Закрыть подробный разбор">
+          <span aria-hidden="true">×</span>
+        </button>
+        <p class="lesson-modal-type" id="lesson-modal-type"></p>
+        <h2 id="lesson-modal-title"></h2>
+        <div class="lesson-modal-grid">
+          <section class="lesson-modal-section">
+            <h3>Разбор</h3>
+            <p id="lesson-modal-summary"></p>
+          </section>
+          <section class="lesson-modal-section lesson-modal-example">
+            <h3>Пример запроса</h3>
+            <p id="lesson-modal-example"></p>
+          </section>
+        </div>
+        <section class="lesson-modal-section lesson-modal-checklist">
+          <h3>Чек-лист</h3>
+          <ul id="lesson-modal-checklist"></ul>
+        </section>
+      </div>
+    </dialog>
 
     <script src="script.js"></script>
   </body>
