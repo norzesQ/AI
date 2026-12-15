@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Практический курс по вайбкодингу: создавайте сайты и программы вместе с ИИ, даже если только начинаете."
+    />
+    <title>Вайбкод — учимся создавать проекты с ИИ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Вайбкод, на главную">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>вайб<span>код</span></span>
+        </a>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="menu-button-line"></span>
+          <span class="sr-only">Открыть меню</span>
+        </button>
+
+        <nav class="nav" id="main-nav" aria-label="Главная навигация">
+          <a href="#learn">Чему научимся</a>
+          <a href="#program">Программа</a>
+          <a href="#prompts">Примеры запросов</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+
+        <a class="button button-small nav-button" href="#lesson-1">Начать</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Практический курс для начинающих</p>
+            <h1>Создавайте свои проекты вместе с ИИ</h1>
+            <p class="hero-description">
+              Превратите простую идею в работающий сайт или программу.
+              Вы научитесь ясно описывать задачу, запускать проект и находить ошибки
+              — даже если раньше почти не писали код.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#lesson-1">Начать обучение</a>
+              <a class="text-link" href="#program">Посмотреть программу <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="hero-note">
+              ИИ помогает, но не гарантирует идеальный код. Мы всегда запускаем и проверяем результат.
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-label="Пример работы над проектом с ИИ">
+            <div class="window">
+              <div class="window-bar">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>мой-первый-проект</span>
+                <span class="window-status">Запущен</span>
+              </div>
+              <div class="window-body">
+                <div class="chat-panel">
+                  <p class="chat-label">Ваш запрос</p>
+                  <div class="chat-bubble">
+                    Сделай одностраничный сайт с приветствием и тремя карточками
+                  </div>
+                </div>
+                <div class="preview-panel">
+                  <div class="preview-browser">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="preview-content">
+                    <div class="preview-pill">МОЙ САЙТ</div>
+                    <div class="preview-title">Привет, мир!</div>
+                    <div class="preview-cards">
+                      <i></i><i></i><i></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="learn">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Что вас ждёт</p>
+            <h2>От запроса к работающему проекту</h2>
+          </div>
+          <div class="learn-grid">
+            <article class="learn-card">
+              <span class="number">01</span>
+              <h3>Понимать ИИ</h3>
+              <p>Разберётесь, как ИИ получает задачу и почему точная формулировка так важна.</p>
+            </article>
+            <article class="learn-card">
+              <span class="number">02</span>
+              <h3>Создавать сайт</h3>
+              <p>Пройдёте от пустой папки до простой страницы, которую можно открыть в браузере.</p>
+            </article>
+            <article class="learn-card">
+              <span class="number">03</span>
+              <h3>Проверять и исправлять</h3>
+              <p>Научитесь читать ошибки и задавать ИИ конкретные вопросы для их исправления.</p>
+            </article>
+            <article class="learn-card">
+              <span class="number">04</span>
+              <h3>Улучшать проект</h3>
+              <p>Добавите стили, адаптацию и новые функции, а затем подготовите проект к публикации.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="program">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Программа курса</p>
+              <h2>Шесть шагов до первого проекта</h2>
+            </div>
+            <p>Каждый урок заканчивается коротким практическим заданием.</p>
+          </div>
+
+          <div class="lessons">
+            <article class="lesson" id="lesson-1">
+              <div class="lesson-side">
+                <span class="lesson-number">1</span>
+                <span class="lesson-line"></span>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-info">
+                  <p class="lesson-type">Урок 1 · Основы</p>
+                  <h3>Что такое вайбкодинг</h3>
+                  <p>
+                    Вайбкодинг — это совместная работа с ИИ: вы описываете, что хотите получить,
+                    ИИ предлагает код и объяснения, а вы запускаете и проверяете результат.
+                  </p>
+                  <p><strong>Термин:</strong> терминал — окно для запуска команд программы и запуска проекта.</p>
+                </div>
+                <div class="task-box">
+                  <p class="task-label">Практика</p>
+                  <p>Попросите ИИ объяснить простыми словами одну часть уже имеющегося кода.</p>
+                  <p class="success"><strong>Готово:</strong> вы получили понятное объяснение и можете сказать, что делает этот код.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lesson">
+              <div class="lesson-side">
+                <span class="lesson-number">2</span>
+                <span class="lesson-line"></span>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-info">
+                  <p class="lesson-type">Урок 2 · Запросы</p>
+                  <h3>Как правильно описывать задачу ИИ</h3>
+                  <p>
+                    Хороший запрос содержит цель, нужный результат, ограничения и способ проверки.
+                    Это как короткое техническое задание: чем яснее границы, тем легче ИИ помочь.
+                  </p>
+                </div>
+                <div class="task-box">
+                  <p class="task-label">Практика</p>
+                  <p>Опишите одностраничный сайт: для кого он нужен, что должно быть на странице и как выглядеть в мобильном браузере.</p>
+                  <p class="success"><strong>Готово:</strong> в запросе есть цель, требования, ограничения и критерий проверки.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lesson">
+              <div class="lesson-side">
+                <span class="lesson-number">3</span>
+                <span class="lesson-line"></span>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-info">
+                  <p class="lesson-type">Урок 3 · Создание</p>
+                  <h3>Как создать простой сайт</h3>
+                  <p>
+                    Начните с HTML — он задаёт содержимое. Затем добавьте CSS — оформление:
+                    цвета, размеры и расположение элементов.
+                  </p>
+                </div>
+                <div class="task-box">
+                  <p class="task-label">Практика</p>
+                  <p>Попросите ИИ создать страницу с заголовком, двумя абзацами и одной кнопкой.</p>
+                  <p class="success"><strong>Готово:</strong> страница открывается в браузере и все элементы видно на экране.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lesson">
+              <div class="lesson-side">
+                <span class="lesson-number">4</span>
+                <span class="lesson-line"></span>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-info">
+                  <p class="lesson-type">Урок 4 · Запуск</p>
+                  <h3>Как запускать проект и смотреть результат</h3>
+                  <p>
+                    Для статичного сайта достаточно открыть файл index.html в браузере.
+                    Для проекта с сервером ИИ объяснит нужную команду и адрес для открытия.
+                  </p>
+                </div>
+                <div class="task-box">
+                  <p class="task-label">Практика</p>
+                  <p>Запустите сайт и откройте его на широком экране и в режиме узкого окна.</p>
+                  <p class="success"><strong>Готово:</strong> вы видите проект в браузере и проверили оба размера экрана.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lesson">
+              <div class="lesson-side">
+                <span class="lesson-number">5</span>
+                <span class="lesson-line"></span>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-info">
+                  <p class="lesson-type">Урок 5 · Проверка</p>
+                  <h3>Как находить и исправлять ошибки</h3>
+                  <p>
+                    Скопируйте текст ошибки целиком, укажите файл и описанное действие.
+                    Не начинайте исправлять вслепую: сначала выясните, что именно сломалось.
+                  </p>
+                </div>
+                <div class="task-box">
+                  <p class="task-label">Практика</p>
+                  <p>Добавьте опечатку в название файла стиля, перезагрузите страницу и попросите ИИ помочь по тексту ошибки.</p>
+                  <p class="success"><strong>Готово:</strong> вы нашли причину и восстановили правильную ссылку.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="lesson">
+              <div class="lesson-side">
+                <span class="lesson-number">6</span>
+                <span class="lesson-line"></span>
+              </div>
+              <div class="lesson-card">
+                <div class="lesson-info">
+                  <p class="lesson-type">Урок 6 · Финал</p>
+                  <h3>Как улучшать проект и публиковать его</h3>
+                  <p>
+                    Разделите улучшения на небольшие шаги. После каждого проверьте страницу,
+                    сохраните изменения и не публикуйте конфиденциальные данные.
+                  </p>
+                </div>
+                <div class="task-box">
+                  <p class="task-label">Практика</p>
+                  <p>Добавьте мобильную версию, проверьте фон и цвета текста и уберите тестовые надписи.</p>
+                  <p class="success"><strong>Готово:</strong> проект проверен на разных экрана и готов к размещению в интернете.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="prompts">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Примеры запросов</p>
+            <h2>Говорите с ИИ конкретно</h2>
+          </div>
+
+          <div class="prompt-grid">
+            <article class="prompt-card prompt-card-main">
+              <div class="prompt-top">
+                <span>Запрос на создание</span>
+                <button class="copy-button" type="button" data-copy="site-prompt">Скопировать</button>
+              </div>
+              <p id="site-prompt">
+                Создай одностраничный сайт для планирования чтения на чистом HTML, CSS и JavaScript.
+                В шапке: название «Мои книги». Основная часть: поле для названия книги, кнопка «Добавить»
+                и список добавленных книг. На мобильном экране элементы должны занимать всю ширину.
+                Не используй внешние библиотеки. После кода кратко объясни, как запустить файл index.html.
+              </p>
+              <div class="why-box">
+                <strong>Почему это полезно</strong>
+                <p>Есть цель, технологии, структура страницы, адаптация и способ запуска.</p>
+              </div>
+            </article>
+
+            <article class="prompt-card">
+              <div class="prompt-top">
+                <span>Запрос на исправление</span>
+                <button class="copy-button" type="button" data-copy="fix-prompt">Скопировать</button>
+              </div>
+              <p id="fix-prompt">
+                При нажатии на кнопку ничего не происходит. Вот мой JavaScript-код:
+                [вставьте код]. Вот текст ошибки из консоли: [вставьте ошибку].
+                Найди вероятную причину, объясни её простыми словами и предложи минимальное исправление.
+                Покажи, как проверить, что проблема исчезла.
+              </p>
+            </article>
+
+            <article class="prompt-card">
+              <div class="prompt-top">
+                <span>Запрос на улучшение</span>
+                <button class="copy-button" type="button" data-copy="improve-prompt">Скопировать</button>
+              </div>
+              <p id="improve-prompt">
+                Улучши доступность этой страницы для клавиатуры. Сохрани её внешний вид.
+                Проверь видимый фокус у кнопок и ссылок, подписи для полей и контраст текста.
+                Не меняй содержимое и не добавляй новые библиотеки.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section troubleshoot" id="troubleshoot">
+        <div class="container troubleshoot-grid">
+          <div>
+            <p class="eyebrow">Если что-то пошло не так</p>
+            <h2>Не получается запустить или исправить?</h2>
+            <p>Остановитесь и проверьте шаги по порядку. Это поможет понять проблему быстрее.</p>
+          </div>
+          <div class="checklist">
+            <article>
+              <span>1</span>
+              <div><h3>Посмотрите на то, что произошло</h3><p>Появилась ошибка в браузере или файл не открывается вообще?</p></div>
+            </article>
+            <article>
+              <span>2</span>
+              <div><h3>Сохраните точные сведения</h3><p>Скопируйте сообщение об ошибке, укажите файл и последнее действие.</p></div>
+            </article>
+            <article>
+              <span>3</span>
+              <div><h3>Спросите ИИ узко и конкретно</h3><p>Попросите найти причину и предложить одно небольшое изменение.</p></div>
+            </article>
+            <article>
+              <span>4</span>
+              <div><h3>Проверьте результат</h3><p>Измените только одно место, перезапустите проект и повторите нужное действие.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container faq-layout">
+          <div class="faq-heading">
+            <p class="eyebrow">Частые вопросы</p>
+            <h2>Ответы на первые вопросы</h2>
+            <p>Начните с малого. Остальные шаги станут понятнее в процессе практики.</p>
+          </div>
+          <div class="accordion">
+            <div class="accordion-item">
+              <h3>
+                <button type="button" aria-expanded="false">
+                  Нужно ли уметь программировать?
+                  <span aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="accordion-content" hidden>
+                <p>Нет. Начинать можно с базовых понятий и готовых примеров. Важно уметь описывать цель и проверять результат.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3>
+                <button type="button" aria-expanded="false">
+                  Всегда ли ИИ создаёт правильный код?
+                  <span aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="accordion-content" hidden>
+                <p>Нет. ИИ может ошибиться или предложить лишнее. Поэтому нужно запускать проект, проверять основные действия и читать ошибки.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3>
+                <button type="button" aria-expanded="false">
+                  С чего начать: HTML, CSS или JavaScript?
+                  <span aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="accordion-content" hidden>
+                <p>Начните с HTML: разметка описывает содержимое. Затем изучите CSS для внешнего вида и JavaScript для действий на странице.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3>
+                <button type="button" aria-expanded="false">
+                  Что делать, если ИИ прислал непонятный ответ?
+                  <span aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="accordion-content" hidden>
+                <p>Попросите объяснить ответ простыми словами и разбить его на шаги. Укажите, что именно осталось непонятным.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container cta">
+          <div>
+            <p class="eyebrow">Первый шаг несложный</p>
+            <h2>Начните свой первый проект прямо сейчас</h2>
+          </div>
+          <a class="button button-light" href="#lesson-1">Перейти к уроку 1</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="brand brand-footer" href="#top">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>вайб<span>код</span></span>
+        </a>
+        <p>Практический курс по созданию проектов с ИИ</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
