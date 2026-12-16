@@ -994,11 +994,43 @@ a {
   color: var(--text);
   font-size: 14px;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .lesson-modal-example p {
   color: #edf0f7;
   white-space: pre-line;
+}
+
+.lesson-modal-steps {
+  margin-top: 16px;
+}
+
+.lesson-modal-steps ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lesson-modal-steps li {
+  padding-left: 4px;
+  overflow-wrap: anywhere;
+}
+
+.lesson-modal-steps li::marker {
+  color: var(--violet);
+  font-weight: 900;
+}
+
+.lesson-modal-guidance {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .lesson-modal-checklist {
@@ -1220,6 +1252,10 @@ a {
   }
 
   .lesson-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-modal-guidance {
     grid-template-columns: 1fr;
   }
 
