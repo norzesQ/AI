@@ -675,6 +675,57 @@ a {
   gap: 16px;
 }
 
+.publish-checklist {
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #1a263f;
+}
+
+.publish-checklist .eyebrow {
+  margin: 0 0 8px;
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.publish-checklist h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.publish-checklist > p:not(.eyebrow) {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.publish-checklist ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publish-checklist li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.publish-checklist li::before {
+  position: absolute;
+  left: 0;
+  color: var(--mint);
+  content: "✓";
+  font-weight: 900;
+}
+
 .course-progress {
   margin: -12px 0 28px;
   padding: 18px 20px;
@@ -1130,6 +1181,28 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+.lesson-modal-files {
+  grid-column: 1 / -1;
+}
+
+.lesson-modal-files ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-modal-files li {
+  padding: 4px 9px;
+  border: 1px solid #46516d;
+  border-radius: 6px;
+  color: #edf0f7;
+  background: #10182b;
+  font: 13px Consolas, "Courier New", monospace;
 }
 
 .lesson-modal-section {
