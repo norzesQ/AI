@@ -838,7 +838,7 @@ a {
 
 .course-route {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: -16px 0 36px;
   padding: 0;
@@ -871,6 +871,14 @@ a {
   color: var(--text);
   font-size: 12px;
   line-height: 1.5;
+}
+
+.beginner-route-heading {
+  margin-top: 40px;
+}
+
+.beginner-route {
+  margin-top: -16px;
 }
 
 .setup-guide {
@@ -1107,6 +1115,48 @@ a {
   background:
     radial-gradient(ellipse at 100% 0, rgba(101, 214, 181, 0.08), transparent 36%),
     #1a263f;
+}
+
+.project-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(139, 134, 255, 0.34);
+  border-left: 3px solid var(--violet);
+  border-radius: 14px;
+  background: #1a263f;
+}
+
+.project-review .eyebrow {
+  margin: 0 0 7px;
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.project-review h3 {
+  margin: 0 0 7px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.25;
+}
+
+.project-review > div:first-child > p:last-child {
+  max-width: 650px;
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.project-review-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .publish-checklist-heading {
@@ -2797,6 +2847,10 @@ a {
   line-height: 1.55;
 }
 
+.quiz-feedback[data-correct="false"] {
+  color: #f0c983;
+}
+
 .quiz-explanation {
   padding: 10px 12px;
   border-left: 2px solid var(--mint);
@@ -3306,7 +3360,7 @@ body {
 
   .desktop-course-route {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin: -16px 0 36px;
     padding: 0;
@@ -3589,6 +3643,11 @@ body {
   }
 
   .publish-checklist-heading {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-review {
     grid-template-columns: 1fr;
     gap: 16px;
   }

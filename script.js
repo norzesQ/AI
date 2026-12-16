@@ -280,6 +280,7 @@ const progressText = document.getElementById("progress-text");
 const progressFill = document.getElementById("progress-fill");
 const progressTrack = document.getElementById("progress-track");
 const continueLink = document.getElementById("continue-link");
+const projectContinueLink = document.getElementById("project-continue-link");
 const continueTitleText = document.getElementById("continue-title-text");
 const progressStorageNote = document.getElementById("progress-storage-note");
 const taskProgressText = document.getElementById("task-progress-text");
@@ -346,6 +347,12 @@ function getFirstIncompleteLesson() {
   });
 }
 
+function updateProjectContinueLink(title, href) {
+  if (!projectContinueLink) return;
+  projectContinueLink.href = href;
+  projectContinueLink.textContent = `Перейти: ${title}`;
+}
+
 function updateContinueLink() {
   const firstIncomplete = getFirstIncompleteLesson();
 
@@ -356,6 +363,7 @@ function updateContinueLink() {
       ? `Задание: ${lessonNames[lessonId].replace(/^Урок \d+ · /, "")}`
       : lessonNames[lessonId];
     continueLink.href = `#${lessonId}`;
+    updateProjectContinueLink(continueTitleText.textContent, continueLink.href);
     return;
   }
 
@@ -368,12 +376,15 @@ function updateContinueLink() {
   if (nextChecklistItem) {
     continueTitleText.textContent = "Этап 4 · Пройдите чек-лист проекта";
     continueLink.href = "#publish-checklist-title";
+    updateProjectContinueLink("пройти чек-лист проекта", continueLink.href);
   } else if (nextPracticeTask) {
     continueTitleText.textContent = "Этап 5 · Итоговая проверка и повторение";
     continueLink.href = "#practice-lab";
+    updateProjectContinueLink("повторить итоговые упражнения", continueLink.href);
   } else {
     continueTitleText.textContent = "Курс завершён · материалы доступны для повторения";
     continueLink.href = "#practice-lab";
+    updateProjectContinueLink("повторить материалы курса", continueLink.href);
   }
 }
 
@@ -532,11 +543,14 @@ document.querySelectorAll("[data-quiz-check]").forEach((button) => {
     const explanation = document.querySelector(`[data-correct-explanation="${quizId}"]`);
     if (!selected) {
       feedback.textContent = "Сначала выберите ответ.";
+      feedback.removeAttribute("data-correct");
       explanation.hidden = true;
       return;
     }
 
-    if (selected.value === correctQuizAnswers[quizId]) {
+    const isCorrect = selected.value === correctQuizAnswers[quizId];
+    feedback.dataset.correct = String(isCorrect);
+    if (isCorrect) {
       quizMistakes.delete(quizId);
       feedback.textContent = "Верно!";
       explanation.hidden = false;
@@ -554,7 +568,9 @@ document.querySelectorAll("[data-quiz-check]").forEach((button) => {
       }
     } else {
       quizMistakes.add(quizId);
-      feedback.textContent = "Не совсем. Прочитайте объяснение, измените выбор и попробуйте ещё раз.";
+      const correctOption = button.closest(".quiz-card")
+        .querySelector(`input[name="${quizId}"][value="${correctQuizAnswers[quizId]}"]`);
+      feedback.textContent = `Не совсем. Правильный ответ: ${correctOption.closest("label").textContent.trim()} Выберите его и проверьте ещё раз.`;
       explanation.hidden = false;
     }
     saveQuizMistakes();
