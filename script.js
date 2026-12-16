@@ -200,10 +200,11 @@ document.querySelectorAll(".accordion button").forEach((button) => {
     const item = button.closest(".accordion-item");
     const content = item.querySelector(".accordion-content");
     const isOpen = button.getAttribute("aria-expanded") === "true";
+    const shouldOpen = !isOpen;
 
-    button.setAttribute("aria-expanded", String(!isOpen));
-    content.hidden = isOpen;
-    button.querySelector("span").textContent = isOpen ? "+" : "−";
+    button.setAttribute("aria-expanded", String(shouldOpen));
+    content.classList.toggle("is-open", shouldOpen);
+    content.inert = !shouldOpen;
   });
 });
 
@@ -231,6 +232,17 @@ const lessonCheckboxes = [...document.querySelectorAll("[data-lesson-id]")]
 const progressText = document.getElementById("progress-text");
 const progressFill = document.getElementById("progress-fill");
 const progressTrack = document.getElementById("progress-track");
+const continueLink = document.getElementById("continue-link");
+const continueTitleText = document.getElementById("continue-title-text");
+
+const lessonNames = {
+  "lesson-1": "Урок 1 · Даём пустой странице имя",
+  "lesson-2": "Урок 2 · Добавляем первые книги",
+  "lesson-3": "Урок 3 · Оформляем страницу и карточки",
+  "lesson-4": "Урок 4 · Добавляем книгу через форму",
+  "lesson-5": "Урок 5 · Сохраняем список после закрытия",
+  "lesson-6": "Урок 6 · Проверяем готовый проект"
+};
 
 function readProgress() {
   try {
@@ -267,6 +279,16 @@ function updateProgress() {
     checkbox.closest(".lesson").classList.toggle("lesson-completed", checkbox.checked);
   });
 
+  const firstIncomplete = lessonCheckboxes.find((checkbox) => !checkbox.checked);
+  if (firstIncomplete) {
+    const lessonId = firstIncomplete.dataset.lessonId;
+    continueTitleText.textContent = lessonNames[lessonId];
+    continueLink.href = `#${lessonId}`;
+  } else {
+    continueTitleText.textContent = "Курс пройден · проверьте чек-лист";
+    continueLink.href = "#publish-checklist-title";
+  }
+
   saveProgress(completedIds);
 }
 
@@ -277,3 +299,88 @@ lessonCheckboxes.forEach((checkbox) => {
 });
 
 updateProgress();
+
+const beginnerTips = [
+  "Меняйте только один маленький элемент за раз: так легче понять причину ошибки.",
+  "Перед новой просьбой сохраните файлы — ИИ работает с тем, что лежит в папке.",
+  "Если появилась ошибка, скопируйте точный текст и скажите, какое действие её вызвала.",
+  "Проверяйте каждое изменение в браузере: обновление страницы часто достаточно.",
+  "Не удаляйте и не заменяйте проект целиком ради мелкой правки — начинайте с нужного файла."
+];
+
+const beginnerTipText = document.getElementById("beginner-tip-text");
+const nextTipButton = document.getElementById("next-tip-button");
+let currentTipIndex = 0;
+
+nextTipButton.addEventListener("click", () => {
+  currentTipIndex = (currentTipIndex + 1) % beginnerTips.length;
+  beginnerTipText.textContent = beginnerTips[currentTipIndex];
+});
+
+const demoStages = [...document.querySelectorAll("[data-demo-stage]")]
+  .map((stage) => stage);
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+let demoIndex = 0;
+let demoTimer = null;
+
+function showDemoStage(index) {
+  demoStages.forEach((stage, stageIndex) => {
+    stage.classList.toggle("is-active", stageIndex === index);
+  });
+}
+
+function startDemo() {
+  if (reduceMotionQuery.matches || demoStages.length === 0) {
+    showDemoStage(0);
+    return;
+  }
+  showDemoStage(demoIndex);
+  demoTimer = window.setInterval(() => {
+    demoIndex = (demoIndex + 1) % demoStages.length;
+    showDemoStage(demoIndex);
+  }, 2600);
+}
+
+function stopDemo() {
+  if (demoTimer !== null) {
+    window.clearInterval(demoTimer);
+    demoTimer = null;
+  }
+}
+
+reduceMotionQuery.addEventListener?.("change", () => {
+  stopDemo();
+  startDemo();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopDemo();
+  } else {
+    startDemo();
+  }
+});
+
+startDemo();
+
+const revealElements = document.querySelectorAll(
+  ".learn-card, .prompt-card, .lesson-card"
+);
+
+if ("IntersectionObserver" in window && !reduceMotionQuery.matches) {
+  revealElements.forEach((element) => element.classList.add("reveal-ready"));
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -30px"
+  });
+
+  revealElements.forEach((element) => revealObserver.observe(element));
+}

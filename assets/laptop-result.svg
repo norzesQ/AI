@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Проверка кода и страницы «Мои книги»</title>
+  <desc id="desc">На экране ноутбука рядом показаны фрагмент JavaScript и предпросмотр карточек книг в браузере.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d7897"/>
+      <stop offset="1" stop-color="#343f5c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="520" rx="26" fill="url(#background)"/>
+  <circle cx="115" cy="95" r="125" fill="#65d6b5" opacity=".06"/>
+  <circle cx="695" cy="410" r="145" fill="#8b86ff" opacity=".09"/>
+  <g filter="url(#shadow)">
+    <rect x="114" y="48" width="572" height="354" rx="20" fill="#080f1e" stroke="#64708e" stroke-width="3"/>
+    <rect x="128" y="63" width="544" height="322" rx="10" fill="#141e34"/>
+    <path d="M138 63h524a10 10 0 0 1 10 10v32H128V73a10 10 0 0 1 10-10Z" fill="#26334e"/>
+    <circle cx="149" cy="83" r="5" fill="#ff7c82"/>
+    <circle cx="167" cy="83" r="5" fill="#f3c76a"/>
+    <circle cx="185" cy="83" r="5" fill="#65d6b5"/>
+    <text x="400" y="88" fill="#d5ddf0" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle">Проверка проекта · код и браузер</text>
+    <rect x="143" y="116" width="240" height="252" rx="7" fill="#10182b" stroke="#34415e"/>
+    <path d="M143 116h240v31H143Z" fill="#202c45"/>
+    <text x="157" y="136" fill="#cbd3e6" font-family="Segoe UI, Arial, sans-serif" font-size="11">script.js</text>
+    <text x="158" y="174" fill="#7785a3" font-family="Consolas, monospace" font-size="12">01</text>
+    <text x="185" y="174" fill="#8b86ff" font-family="Consolas, monospace" font-size="12">const</text>
+    <text x="226" y="174" fill="#dce3f4" font-family="Consolas, monospace" font-size="12">book = {</text>
+    <text x="158" y="201" fill="#7785a3" font-family="Consolas, monospace" font-size="12">02</text>
+    <text x="197" y="201" fill="#65d6b5" font-family="Consolas, monospace" font-size="12">title:</text>
+    <text x="243" y="201" fill="#f0c77b" font-family="Consolas, monospace" font-size="12">"Мои книги"</text>
+    <text x="158" y="228" fill="#7785a3" font-family="Consolas, monospace" font-size="12">03</text>
+    <text x="197" y="228" fill="#65d6b5" font-family="Consolas, monospace" font-size="12">status:</text>
+    <text x="252" y="228" fill="#f0c77b" font-family="Consolas, monospace" font-size="12">"Читаю"</text>
+    <text x="158" y="255" fill="#7785a3" font-family="Consolas, monospace" font-size="12">04</text>
+    <text x="185" y="255" fill="#dce3f4" font-family="Consolas, monospace" font-size="12">};</text>
+    <rect x="158" y="281" width="188" height="57" rx="6" fill="#19243a" stroke="#34415e"/>
+    <text x="171" y="303" fill="#9da9c4" font-family="Segoe UI, Arial, sans-serif" font-size="10">СОХРАНИТЕ И ПРОВЕРЬТЕ</text>
+    <text x="171" y="324" fill="#dce3f4" font-family="Segoe UI, Arial, sans-serif" font-size="11">Добавьте тестовую книгу</text>
+    <rect x="398" y="116" width="258" height="252" rx="7" fill="#f5f6fb"/>
+    <path d="M398 123a7 7 0 0 1 7-7h244a7 7 0 0 1 7 7v25H398Z" fill="#e2e6f0"/>
+    <circle cx="412" cy="132" r="3" fill="#ec7a82"/>
+    <circle cx="423" cy="132" r="3" fill="#e9b65a"/>
+    <circle cx="434" cy="132" r="3" fill="#65b99a"/>
+    <rect x="448" y="126" width="186" height="12" rx="6" fill="#f9faff"/>
+    <text x="527" y="171" fill="#5750c5" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="1.2">МОИ КНИГИ</text>
+    <text x="527" y="193" fill="#202d49" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Что читаю сейчас</text>
+    <rect x="415" y="211" width="68" height="119" rx="6" fill="#e8e7ff" stroke="#d7d4ff"/>
+    <rect x="491" y="211" width="68" height="119" rx="6" fill="#e2f2ed" stroke="#cbe6dd"/>
+    <rect x="567" y="211" width="68" height="119" rx="6" fill="#e4e9f4" stroke="#d2d9e8"/>
+    <rect x="424" y="222" width="50" height="46" rx="4" fill="#8b86ff"/>
+    <rect x="500" y="222" width="50" height="46" rx="4" fill="#65b99a"/>
+    <rect x="576" y="222" width="50" height="46" rx="4" fill="#657493"/>
+    <path d="M429 279h39M429 288h32M505 279h39M505 288h32M581 279h39M581 288h32" stroke="#747e94" stroke-width="3" stroke-linecap="round"/>
+    <rect x="429" y="304" width="42" height="15" rx="7" fill="#d6d3ff"/>
+    <rect x="505" y="304" width="42" height="15" rx="7" fill="#cce9dd"/>
+    <rect x="581" y="304" width="42" height="15" rx="7" fill="#d5ddeb"/>
+    <path d="M84 412h632l40 43c4 5 1 12-6 12H91c-7 0-10-7-6-12l39-43Z" fill="url(#base)" stroke="#8993ad" stroke-width="2"/>
+    <path d="M302 416h196l13 36H289l13-36Z" fill="#26334d"/>
+    <path d="M348 432h104" stroke="#66728e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="493" fill="#9da9c4" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">В браузере важен результат, а не только код</text>
+</svg>

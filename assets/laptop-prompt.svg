@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Пример запроса к ИИ на экране ноутбука</title>
+  <desc id="desc">В тёмном окне чата показан запрос добавить карточки книг и понятный план ответа.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d7897"/>
+      <stop offset="1" stop-color="#343f5c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="520" rx="26" fill="url(#background)"/>
+  <circle cx="680" cy="90" r="130" fill="#8b86ff" opacity=".08"/>
+  <circle cx="105" cy="400" r="125" fill="#65d6b5" opacity=".06"/>
+  <g filter="url(#shadow)">
+    <rect x="114" y="48" width="572" height="354" rx="20" fill="#080f1e" stroke="#64708e" stroke-width="3"/>
+    <rect x="128" y="63" width="544" height="322" rx="10" fill="#141e34"/>
+    <path d="M138 63h524a10 10 0 0 1 10 10v32H128V73a10 10 0 0 1 10-10Z" fill="#26334e"/>
+    <circle cx="149" cy="83" r="5" fill="#ff7c82"/>
+    <circle cx="167" cy="83" r="5" fill="#f3c76a"/>
+    <circle cx="185" cy="83" r="5" fill="#65d6b5"/>
+    <text x="400" y="88" fill="#d5ddf0" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle">Рабочее пространство · чат с ИИ</text>
+    <rect x="142" y="117" width="115" height="251" rx="7" fill="#10182b"/>
+    <text x="157" y="143" fill="#aeb9d2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Новый чат</text>
+    <rect x="153" y="157" width="92" height="29" rx="6" fill="#2a3653"/>
+    <text x="165" y="176" fill="#eef1fc" font-family="Segoe UI, Arial, sans-serif" font-size="11">Мои книги</text>
+    <text x="157" y="213" fill="#7785a3" font-family="Segoe UI, Arial, sans-serif" font-size="10">ПОСЛЕДНИЕ</text>
+    <text x="157" y="238" fill="#aeb9d2" font-family="Segoe UI, Arial, sans-serif" font-size="11">Первый проект</text>
+    <text x="157" y="262" fill="#aeb9d2" font-family="Segoe UI, Arial, sans-serif" font-size="11">Заметки</text>
+    <rect x="277" y="124" width="366" height="81" rx="12" fill="#26334e" stroke="#3b4968"/>
+    <text x="297" y="151" fill="#8b86ff" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">ВАШ ЗАПРОС</text>
+    <text x="297" y="177" fill="#f2f4ff" font-family="Segoe UI, Arial, sans-serif" font-size="15">Добавь на страницу карточки книг</text>
+    <text x="297" y="196" fill="#cbd3e6" font-family="Segoe UI, Arial, sans-serif" font-size="13">с названием, автором и статусом чтения.</text>
+    <text x="279" y="234" fill="#65d6b5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">ОТВЕТ ИИ · ПЛАН ИЗМЕНЕНИЙ</text>
+    <circle cx="287" cy="258" r="3" fill="#65d6b5"/>
+    <text x="300" y="263" fill="#dce3f4" font-family="Segoe UI, Arial, sans-serif" font-size="13">Обновить разметку в index.html</text>
+    <circle cx="287" cy="284" r="3" fill="#65d6b5"/>
+    <text x="300" y="289" fill="#dce3f4" font-family="Segoe UI, Arial, sans-serif" font-size="13">Сохранить текущие файлы и структуру</text>
+    <circle cx="287" cy="310" r="3" fill="#65d6b5"/>
+    <text x="300" y="315" fill="#dce3f4" font-family="Segoe UI, Arial, sans-serif" font-size="13">Показать, как проверить результат</text>
+    <rect x="278" y="334" width="357" height="24" rx="12" fill="#202c45" stroke="#3b4968"/>
+    <text x="296" y="350" fill="#8f9bb7" font-family="Segoe UI, Arial, sans-serif" font-size="11">Уточните один следующий шаг…</text>
+    <path d="M84 412h632l40 43c4 5 1 12-6 12H91c-7 0-10-7-6-12l39-43Z" fill="url(#base)" stroke="#8993ad" stroke-width="2"/>
+    <path d="M302 416h196l13 36H289l13-36Z" fill="#26334d"/>
+    <path d="M348 432h104" stroke="#66728e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="493" fill="#9da9c4" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">Спросите конкретно · проверьте ответ сами</text>
+</svg>

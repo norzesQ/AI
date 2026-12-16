@@ -66,34 +66,43 @@
             <p class="hero-note">
               ИИ помогает, но не гарантирует идеальный код. Мы всегда запускаем и проверяем результат.
             </p>
+            <aside class="continue-widget" aria-labelledby="continue-title">
+              <div>
+                <span class="continue-label" id="continue-title">Продолжить обучение</span>
+                <strong id="continue-title-text">Урок 1 · Даём пустой странице имя</strong>
+              </div>
+              <a class="continue-link" id="continue-link" href="#lesson-1">
+                Перейти <span aria-hidden="true">→</span>
+              </a>
+            </aside>
           </div>
 
           <div class="hero-visual" aria-label="Пример работы над проектом с ИИ">
             <div class="window">
               <div class="window-bar">
                 <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span>мои-книги</span>
+                <span>мои-книги · демонстрация</span>
                 <span class="window-status">Запущен</span>
               </div>
-              <div class="window-body">
-                <div class="chat-panel">
-                  <p class="chat-label">Ваш запрос</p>
-                  <div class="chat-bubble">
-                    Сделай сайт «Мои книги» с карточками книг
+              <div class="window-body demo-flow" aria-label="Последовательность: запрос, код, готовая страница">
+                <article class="demo-stage demo-request" data-demo-stage="0">
+                  <p class="demo-label">1. Запрос</p>
+                  <div class="demo-bubble">Сделай карточки для книг</div>
+                </article>
+                <article class="demo-stage demo-code" data-demo-stage="1">
+                  <p class="demo-label">2. Код</p>
+                  <pre aria-label="Пример кода"><code>&lt;article&gt;
+  Мои книги
+&lt;/article&gt;</code></pre>
+                </article>
+                <article class="demo-stage demo-page" data-demo-stage="2">
+                  <p class="demo-label">3. Страница</p>
+                  <div class="demo-page-card">
+                    <span class="demo-page-pill">МОИ КНИГИ</span>
+                    <strong>Что читаю сейчас</strong>
+                    <span class="demo-page-books" aria-hidden="true"><i></i><i></i><i></i></span>
                   </div>
-                </div>
-                <div class="preview-panel">
-                  <div class="preview-browser">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="preview-content">
-                    <div class="preview-pill">МОИ КНИГИ</div>
-                    <div class="preview-title">Что читаю сейчас</div>
-                    <div class="preview-cards">
-                      <i></i><i></i><i></i>
-                    </div>
-                  </div>
-                </div>
+                </article>
               </div>
             </div>
           </div>
@@ -128,6 +137,19 @@
               <p>Проверите экран телефона, клавиатуру, данные и функции — без фиктивной публикации.</p>
             </article>
           </div>
+
+          <aside class="beginner-tip" aria-labelledby="beginner-tip-title">
+            <div class="beginner-tip-heading">
+              <span class="beginner-tip-icon" aria-hidden="true">i</span>
+              <h3 id="beginner-tip-title">Совет новичку</h3>
+            </div>
+            <p id="beginner-tip-text" aria-live="polite">
+              Меняйте только один маленький элемент за раз: так легче понять причину ошибки.
+            </p>
+            <button class="beginner-tip-button" id="next-tip-button" type="button">
+              Следующий совет <span aria-hidden="true">→</span>
+            </button>
+          </aside>
         </div>
       </section>
 
@@ -600,6 +622,55 @@ body {
               </p>
             </article>
           </div>
+
+          <div class="workflow-gallery" aria-label="Примеры работы с ИИ">
+            <figure class="workflow-card">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/laptop-prompt-mobile.svg" />
+                <img
+                  src="assets/laptop-prompt.svg"
+                  alt="Ноутбук с окном чата: запрос добавить карточки книг и ответ ИИ с планом изменений"
+                  width="800"
+                  height="520"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>
+                <strong>Сформулируйте запрос</strong>
+                <span>Назовите задачу и попросите ИИ объяснить изменения.</span>
+              </figcaption>
+            </figure>
+            <figure class="workflow-card">
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/laptop-result-mobile.svg" />
+                <img
+                  src="assets/laptop-result.svg"
+                  alt="Ноутбук с редактором кода и предпросмотром страницы «Мои книги»"
+                  width="800"
+                  height="520"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>
+                <strong>Проверьте результат</strong>
+                <span>Сверьте код с тем, что действительно открылось в браузере.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <aside class="assistant-note" aria-labelledby="assistant-note-title">
+            <div>
+              <p class="eyebrow">Инструменты</p>
+              <h3 id="assistant-note-title">Работайте с разными ИИ-помощниками</h3>
+            </div>
+            <div class="assistant-names" aria-label="Примеры компаний, чьи ИИ-помощники можно встретить">
+              <span>OpenAI</span>
+              <span>Anthropic</span>
+            </div>
+            <p class="assistant-disclaimer">Названия — для ориентира. Курс не связан с этими компаниями и не является их рекомендацией.</p>
+          </aside>
         </div>
       </section>
 
@@ -643,44 +714,64 @@ body {
               <h3>
                 <button type="button" aria-expanded="false" aria-controls="faq-answer-1">
                   Нужно ли уметь программировать?
-                  <span aria-hidden="true">+</span>
+                  <span class="accordion-icon" aria-hidden="true">
+                    <span class="accordion-icon-plus">+</span>
+                    <span class="accordion-icon-minus">−</span>
+                  </span>
                 </button>
               </h3>
-              <div class="accordion-content" id="faq-answer-1" hidden>
-                <p>Нет. Начинать можно с базовых понятий и готовых примеров. Важно уметь описывать цель и проверять результат.</p>
+              <div class="accordion-content" id="faq-answer-1" inert>
+                <div class="accordion-content-inner">
+                  <p>Нет. Начните с простой задачи и готового примера. Например, попросите добавить заголовок «Мои книги», а затем откройте страницу и проверьте, что он появился.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
               <h3>
                 <button type="button" aria-expanded="false" aria-controls="faq-answer-2">
                   Всегда ли ИИ создаёт правильный код?
-                  <span aria-hidden="true">+</span>
+                  <span class="accordion-icon" aria-hidden="true">
+                    <span class="accordion-icon-plus">+</span>
+                    <span class="accordion-icon-minus">−</span>
+                  </span>
                 </button>
               </h3>
-              <div class="accordion-content" id="faq-answer-2" hidden>
-                <p>Нет. ИИ может ошибиться или предложить лишнее. Поэтому нужно запускать проект, проверять основные действия и читать ошибки.</p>
+              <div class="accordion-content" id="faq-answer-2" inert>
+                <div class="accordion-content-inner">
+                  <p>Нет. ИИ иногда ошибается или меняет лишнее. Сравните предложенные изменения с задачей, сохраните файлы и проверьте сайт в браузере — например, нажмите новую кнопку и посмотрите, что произошло.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
               <h3>
                 <button type="button" aria-expanded="false" aria-controls="faq-answer-3">
                   С чего начать: HTML, CSS или JavaScript?
-                  <span aria-hidden="true">+</span>
+                  <span class="accordion-icon" aria-hidden="true">
+                    <span class="accordion-icon-plus">+</span>
+                    <span class="accordion-icon-minus">−</span>
+                  </span>
                 </button>
               </h3>
-              <div class="accordion-content" id="faq-answer-3" hidden>
-                <p>Начните с HTML: разметка описывает содержимое. Затем изучите CSS для внешнего вида и JavaScript для действий на странице.</p>
+              <div class="accordion-content" id="faq-answer-3" inert>
+                <div class="accordion-content-inner">
+                  <p>Начните с HTML: он задаёт содержимое, например заголовок и список книг. Затем CSS отвечает за их вид, а JavaScript — за действия, например добавление книги по кнопке. В курсе эти шаги идут по порядку.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
               <h3>
                 <button type="button" aria-expanded="false" aria-controls="faq-answer-4">
                   Что делать, если ИИ прислал непонятный ответ?
-                  <span aria-hidden="true">+</span>
+                  <span class="accordion-icon" aria-hidden="true">
+                    <span class="accordion-icon-plus">+</span>
+                    <span class="accordion-icon-minus">−</span>
+                  </span>
                 </button>
               </h3>
-              <div class="accordion-content" id="faq-answer-4" hidden>
-                <p>Попросите объяснить ответ простыми словами и разбить его на шаги. Укажите, что именно осталось непонятным.</p>
+              <div class="accordion-content" id="faq-answer-4" inert>
+                <div class="accordion-content-inner">
+                  <p>Попросите объяснить непонятный фрагмент простыми словами и показать один шаг за раз. Например: «Объясни, что делает эта строка и в каком файле её найти». Если ответ всё ещё неясен, уточните конкретное слово или действие.</p>
+                </div>
               </div>
             </div>
           </div>

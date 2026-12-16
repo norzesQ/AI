@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="title desc">
+  <title id="title">Проверка кода и страницы с книгами</title>
+  <desc id="desc">Экран ноутбука показывает фрагмент кода и результат в браузере.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2945"/>
+      <stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d7897"/>
+      <stop offset="1" stop-color="#343f5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="18" fill="url(#background)"/>
+  <rect x="22" y="12" width="316" height="176" rx="12" fill="#080f1e" stroke="#64708e" stroke-width="2"/>
+  <rect x="30" y="20" width="300" height="160" rx="7" fill="#141e34"/>
+  <path d="M37 20h286a7 7 0 0 1 7 7v18H30V27a7 7 0 0 1 7-7Z" fill="#26334e"/>
+  <circle cx="43" cy="33" r="3" fill="#ff7c82"/>
+  <circle cx="54" cy="33" r="3" fill="#f3c76a"/>
+  <circle cx="65" cy="33" r="3" fill="#65d6b5"/>
+  <text x="180" y="37" fill="#d5ddf0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">Код и результат</text>
+  <rect x="40" y="52" width="119" height="113" rx="5" fill="#10182b" stroke="#34415e"/>
+  <text x="52" y="72" fill="#8b86ff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">КОД</text>
+  <text x="52" y="96" fill="#65d6b5" font-family="Consolas, monospace" font-size="12">title:</text>
+  <text x="52" y="114" fill="#f0c77b" font-family="Consolas, monospace" font-size="12">"Книга"</text>
+  <text x="52" y="138" fill="#cbd3e6" font-family="Consolas, monospace" font-size="12">status: ✓</text>
+  <rect x="169" y="52" width="149" height="113" rx="5" fill="#f5f6fb"/>
+  <path d="M174 58h139v17H174Z" fill="#e2e6f0"/>
+  <text x="244" y="90" fill="#5750c5" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" text-anchor="middle">МОИ КНИГИ</text>
+  <text x="244" y="109" fill="#202d49" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Что читаю</text>
+  <rect x="188" y="121" width="34" height="33" rx="4" fill="#8b86ff"/>
+  <rect x="227" y="121" width="34" height="33" rx="4" fill="#65b99a"/>
+  <rect x="266" y="121" width="34" height="33" rx="4" fill="#657493"/>
+  <path d="M8 192h344l-22 24H30L8 192Z" fill="url(#base)" stroke="#8993ad" stroke-width="1.5"/>
+  <path d="M143 195h74l7 15h-88l7-15Z" fill="#26334d"/>
+  <text x="180" y="232" fill="#cbd3e6" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">Сверьте код с тем, что открылось</text>
+</svg>
