@@ -776,7 +776,7 @@ a {
 
 .setup-heading {
   max-width: 780px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .setup-heading .eyebrow {
@@ -797,7 +797,8 @@ a {
 .setup-heading > p:last-child,
 .setup-step-content > p {
   color: var(--text);
-  font-size: 14px;
+  font-size: 15.5px;
+  line-height: 1.75;
 }
 
 .setup-heading > p:last-child {
@@ -807,7 +808,7 @@ a {
 .setup-steps {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -819,6 +820,11 @@ a {
   grid-template-columns: 36px minmax(0, 1fr);
   gap: 14px;
   counter-increment: setup-step;
+}
+
+.setup-step + .setup-step {
+  padding-top: 26px;
+  border-top: 1px solid rgba(168, 176, 202, 0.14);
 }
 
 .setup-step::before {
@@ -840,12 +846,13 @@ a {
 }
 
 .setup-step-content h4 {
-  margin: 2px 0 6px;
-  font-size: 17px;
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.35;
 }
 
 .setup-step-content > p {
-  margin: 6px 0;
+  margin: 10px 0;
 }
 
 .setup-outcome strong,
@@ -853,11 +860,33 @@ a {
   color: var(--ink);
 }
 
+.setup-outcome {
+  margin-top: 14px !important;
+  margin-bottom: 12px !important;
+}
+
+.setup-outcome strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #a9a5ff;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
 .setup-tip {
-  padding: 10px 12px;
+  margin-top: 12px !important;
+  padding: 12px 14px;
   border-left: 3px solid var(--mint);
   border-radius: 0 8px 8px 0;
   background: #202d49;
+}
+
+.setup-tip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--mint);
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
 .setup-step-content a {
@@ -2387,14 +2416,36 @@ a {
     font-size: 24px;
   }
 
+  .setup-heading > p:last-child,
+  .setup-step-content > p {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .setup-steps {
+    gap: 22px;
+  }
+
   .setup-step {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 10px;
   }
 
+  .setup-step + .setup-step {
+    padding-top: 22px;
+  }
+
   .setup-step::before {
     width: 28px;
     height: 28px;
+  }
+
+  .setup-step-content h4 {
+    font-size: 17.5px;
+  }
+
+  .setup-tip {
+    padding: 11px 12px;
   }
 
   .setup-code pre {
