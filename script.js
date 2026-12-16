@@ -298,11 +298,13 @@ function updateProgress() {
   progressTrack.setAttribute("aria-valuenow", String(completed));
   progressTrack.setAttribute("aria-valuetext", `${completed} из ${total} уроков выполнено`);
 
+  const firstIncomplete = lessonCheckboxes.find((checkbox) => !checkbox.checked);
   lessonCheckboxes.forEach((checkbox) => {
-    checkbox.closest(".lesson").classList.toggle("lesson-completed", checkbox.checked);
+    const lesson = checkbox.closest(".lesson");
+    lesson.classList.toggle("lesson-completed", checkbox.checked);
+    lesson.classList.toggle("lesson-current", checkbox === firstIncomplete);
   });
 
-  const firstIncomplete = lessonCheckboxes.find((checkbox) => !checkbox.checked);
   if (firstIncomplete) {
     const lessonId = firstIncomplete.dataset.lessonId;
     continueTitleText.textContent = lessonNames[lessonId];
