@@ -56,24 +56,32 @@
     </header>
 
     <main id="top">
-      <aside class="course-sidenav" aria-label="Этапы курса">
-        <p>Этапы курса</p>
-        <nav aria-label="Переход к уроку">
-          <a href="#foundation-1" aria-current="step"><span>01</span>Что такое ИИ</a>
-          <a href="#foundation-2"><span>02</span>Запрос</a>
-          <a href="#foundation-3"><span>03</span>Уточнение</a>
-          <a href="#foundation-4"><span>04</span>Проверка</a>
-          <a href="#foundation-5"><span>05</span>Применение</a>
-          <a href="#foundation-6"><span>06</span>Безопасность</a>
-          <a href="#lesson-1"><span>07</span>Проект · основа</a>
-          <a href="#lesson-2"><span>08</span>Проект · книги</a>
-          <a href="#lesson-3"><span>09</span>Проект · оформление</a>
-          <a href="#lesson-4"><span>10</span>Проект · форма</a>
-          <a href="#lesson-5"><span>11</span>Проект · сохранение</a>
-          <a href="#lesson-6"><span>12</span>Проект · проверка</a>
+      <aside class="course-sidenav" aria-label="Карта маршрута обучения">
+        <p>Маршрут обучения</p>
+        <nav aria-label="Пять этапов курса">
+          <a href="#foundation-1" data-route-stage="1" aria-current="step">
+            <span class="route-marker" aria-hidden="true">1</span>
+            <span class="route-copy"><strong>Основы ИИ</strong><small>Понять возможности и ограничения</small><span class="route-progress" data-route-progress>0/1</span></span>
+          </a>
+          <a href="#foundation-2" data-route-stage="2">
+            <span class="route-marker" aria-hidden="true">2</span>
+            <span class="route-copy"><strong>Запросы и проверка</strong><small>Ясно объяснить задачу и сверить ответ</small><span class="route-progress" data-route-progress>0/4</span></span>
+          </a>
+          <a href="#foundation-6" data-route-stage="3">
+            <span class="route-marker" aria-hidden="true">3</span>
+            <span class="route-copy"><strong>Безопасность</strong><small>Защитить данные и важные решения</small><span class="route-progress" data-route-progress>0/1</span></span>
+          </a>
+          <a href="#setup-guide" data-route-stage="4">
+            <span class="route-marker" aria-hidden="true">4</span>
+            <span class="route-copy"><strong>Проект «Мои книги»</strong><small>Применить знания в шести шагах</small><span class="route-progress" data-route-progress>0/6</span></span>
+          </a>
+          <a href="#practice-lab" data-route-stage="5">
+            <span class="route-marker" aria-hidden="true">5</span>
+            <span class="route-copy"><strong>Проверка и повтор</strong><small>Закрепить навыки на итоговых упражнениях</small><span class="route-progress" data-route-progress>0/2</span></span>
+          </a>
         </nav>
       </aside>
-
+      <div class="page-content">
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
@@ -188,6 +196,38 @@
             <p>Сначала освоим основы общения с ИИ, затем применим их в проекте «Мои книги».</p>
           </div>
 
+          <ol class="desktop-course-route" aria-label="Пять этапов учебного маршрута">
+            <li>
+              <a href="#foundation-1">
+                <strong>1. Основы ИИ</strong>
+                <span>Разберитесь, что умеет ИИ и почему ответы стоит проверять.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#foundation-2">
+                <strong>2. Запросы и проверка</strong>
+                <span>Научитесь уточнять задачу и сверять важные факты.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#foundation-6">
+                <strong>3. Безопасность</strong>
+                <span>Защитите личные данные и не доверяйте важные решения одному ответу.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#setup-guide">
+                <strong>4. Проект «Мои книги»</strong>
+                <span>Примените знания в шести практических шагах.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#practice-lab">
+                <strong>5. Проверка и повтор</strong>
+                <span>Закрепите навыки на итоговых упражнениях и повторите ошибки.</span>
+              </a>
+            </li>
+          </ol>
           <ol class="course-route" aria-label="Маршрут по курсу">
             <li>
               <a href="#foundation-course">
@@ -220,6 +260,7 @@
               <p class="eyebrow">Основы · уроки 1–6</p>
               <h2 id="foundation-title">Сначала научимся работать с ИИ</h2>
               <p>У каждого урока есть цель, простое объяснение, пример, небольшое задание, подсказка и вопрос для самопроверки.</p>
+              <p class="desktop-route-summary">Этап 1 из 5. Сначала разберитесь, как работает генеративный ИИ и почему его ответ — полезная подсказка, а не гарантия точности. Примеры и проверка ответов подготовлены заранее: сайт не подключён к модели ИИ.</p>
             </div>
             <div class="lessons foundation-lessons">
               <article class="lesson" id="foundation-1">
@@ -250,6 +291,11 @@
                   </div>
                 </div>
               </article>
+              <div class="route-stage-intro">
+                <p class="eyebrow">Этап 2 · хороший запрос и проверка</p>
+                <h3>Объясните задачу — затем проверьте ответ</h3>
+                <p>В уроках 2–5 вы добавите контекст и формат к просьбе, научитесь уточнять её и проверять важные утверждения. Эти навыки пригодятся, когда будете просить ИИ помочь с проектом.</p>
+              </div>
               <article class="lesson" id="foundation-2">
                 <div class="lesson-side"><span class="lesson-number">2</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
@@ -360,6 +406,11 @@
                   </div>
                 </div>
               </article>
+              <div class="route-stage-intro">
+                <p class="eyebrow">Этап 3 · безопасное использование</p>
+                <h3>Сохраняйте контроль над данными и решениями</h3>
+                <p>Перед запросом уберите личные сведения, а важные советы проверяйте у надёжных источников или специалистов. Так вы сможете применять ИИ, не передавая ему лишнего.</p>
+              </div>
               <article class="lesson" id="foundation-6">
                 <div class="lesson-side"><span class="lesson-number">6</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
@@ -577,6 +628,11 @@ body {
             <a href="#lesson-4">Проект 4</a><a href="#lesson-5">Проект 5</a><a href="#lesson-6">Проект 6</a>
           </nav>
 
+          <div class="route-stage-intro project-stage-intro">
+            <p class="eyebrow">Этап 4 · практика на проекте «Мои книги»</p>
+            <h3>Перенесите знания в работающий проект</h3>
+            <p>Здесь вы примените ясные запросы и безопасный подход: постепенно добавите содержимое, оформление и действия, а затем проверите проект. Перед первым шагом подготовьте файлы по инструкции ниже.</p>
+          </div>
           <div class="lessons">
             <article class="lesson" id="lesson-1">
               <div class="lesson-side">
@@ -1001,6 +1057,7 @@ body {
             <p class="eyebrow">Интерактивная практика</p>
             <h2>Потренируйтесь прямо на странице</h2>
             <p>Примеры ниже заранее подготовлены для обучения. Сайт не подключён к настоящей модели ИИ.</p>
+            <p class="desktop-route-summary">Этап 5 из 5. После проверки проекта закрепите навыки на двух заданиях: улучшите запрос и проверьте ответ. Ответы подготовлены заранее — это учебная симуляция, а не общение с моделью. Вопросы с ошибками можно повторить выше в курсе.</p>
           </div>
           <div class="practice-grid">
             <article class="practice-card quiz-card" data-quiz-id="quiz-improve-practice">
@@ -1189,6 +1246,7 @@ body {
           <a class="button button-light" href="#setup-guide">Подготовить рабочее место</a>
         </div>
       </section>
+      </div>
     </main>
 
     <footer class="footer">

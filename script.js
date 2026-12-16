@@ -285,6 +285,44 @@ const progressStorageNote = document.getElementById("progress-storage-note");
 const taskProgressText = document.getElementById("task-progress-text");
 const taskCheckboxes = [...document.querySelectorAll("[data-task-id]")];
 const taskStorageKey = "vibecode-course-tasks-v1";
+const courseStageLinks = [...document.querySelectorAll(".course-sidenav [data-route-stage]")];
+const courseSidenav = document.querySelector(".course-sidenav");
+const courseStageProgressSelectors = {
+  1: ['[data-lesson-id="foundation-1"]'],
+  2: ['[data-lesson-id="foundation-2"]', '[data-lesson-id="foundation-3"]', '[data-lesson-id="foundation-4"]', '[data-lesson-id="foundation-5"]'],
+  3: ['[data-lesson-id="foundation-6"]'],
+  4: ['[data-lesson-id="lesson-1"]', '[data-lesson-id="lesson-2"]', '[data-lesson-id="lesson-3"]', '[data-lesson-id="lesson-4"]', '[data-lesson-id="lesson-5"]', '[data-lesson-id="lesson-6"]'],
+  5: ['[data-task-id="practice-improve"]', '[data-task-id="practice-check"]']
+};
+
+function updateCourseStageProgress() {
+  courseStageLinks.forEach((link) => {
+    const selectors = courseStageProgressSelectors[link.dataset.routeStage] || [];
+    const items = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
+    const completed = items.filter((item) => item.checked).length;
+    const isComplete = items.length > 0 && completed === items.length;
+    const progress = link.querySelector("[data-route-progress]");
+    const marker = link.querySelector(".route-marker");
+    const title = link.querySelector(".route-copy strong").textContent.trim();
+    const goal = link.querySelector(".route-copy small").textContent.trim();
+
+    progress.textContent = `${completed}/${items.length}`;
+    progress.setAttribute("aria-label", `${completed} из ${items.length} отмечено`);
+    marker.textContent = isComplete ? "✓" : link.dataset.routeStage;
+    link.classList.toggle("route-stage-complete", isComplete);
+    link.setAttribute(
+      "aria-label",
+      `${title}. ${goal}. Отмечено ${completed} из ${items.length}.${isComplete ? " Этап завершён." : ""}`
+    );
+  });
+}
+
+function updateCourseSidenavPosition() {
+  if (!courseSidenav) return;
+
+  const top = Math.max(94, (window.innerHeight + 78 - courseSidenav.offsetHeight) / 2);
+  courseSidenav.style.setProperty("--course-sidenav-sticky-top", `${top}px`);
+}
 
 const lessonNames = {
   "foundation-1": "Урок 1 · Что такое ИИ",
@@ -300,6 +338,44 @@ const lessonNames = {
   "lesson-5": "Урок 5 · Сохраняем список после закрытия",
   "lesson-6": "Урок 6 · Проверяем готовый проект"
 };
+
+function getFirstIncompleteLesson() {
+  return lessonCheckboxes.find((checkbox) => {
+    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === checkbox.dataset.lessonId);
+    return !checkbox.checked || Boolean(relatedTask && !relatedTask.checked);
+  });
+}
+
+function updateContinueLink() {
+  const firstIncomplete = getFirstIncompleteLesson();
+
+  if (firstIncomplete) {
+    const lessonId = firstIncomplete.dataset.lessonId;
+    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === lessonId);
+    continueTitleText.textContent = firstIncomplete.checked && relatedTask
+      ? `Задание: ${lessonNames[lessonId].replace(/^Урок \d+ · /, "")}`
+      : lessonNames[lessonId];
+    continueLink.href = `#${lessonId}`;
+    return;
+  }
+
+  const nextChecklistItem = [...document.querySelectorAll("[data-publish-checklist-item]")]
+    .find((checkbox) => !checkbox.checked);
+  const nextPracticeTask = taskCheckboxes.find((checkbox) =>
+    ["practice-improve", "practice-check"].includes(checkbox.dataset.taskId) && !checkbox.checked
+  );
+
+  if (nextChecklistItem) {
+    continueTitleText.textContent = "Этап 4 · Пройдите чек-лист проекта";
+    continueLink.href = "#publish-checklist-title";
+  } else if (nextPracticeTask) {
+    continueTitleText.textContent = "Этап 5 · Итоговая проверка и повторение";
+    continueLink.href = "#practice-lab";
+  } else {
+    continueTitleText.textContent = "Курс завершён · материалы доступны для повторения";
+    continueLink.href = "#practice-lab";
+  }
+}
 
 function readProgress() {
   try {
@@ -360,33 +436,20 @@ function updateProgress() {
   progressTrack.setAttribute("aria-valuenow", String(completed));
   progressTrack.setAttribute("aria-valuetext", `${completed} из ${total} уроков выполнено`);
 
-  const firstIncomplete = lessonCheckboxes.find((checkbox) => {
-    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === checkbox.dataset.lessonId);
-    return !checkbox.checked || Boolean(relatedTask && !relatedTask.checked);
-  });
+  const firstIncomplete = getFirstIncompleteLesson();
   lessonCheckboxes.forEach((checkbox) => {
     const lesson = checkbox.closest(".lesson");
     lesson.classList.toggle("lesson-completed", checkbox.checked);
     lesson.classList.toggle("lesson-current", checkbox === firstIncomplete);
   });
 
-  if (firstIncomplete) {
-    const lessonId = firstIncomplete.dataset.lessonId;
-    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === lessonId);
-    continueTitleText.textContent = firstIncomplete.checked && relatedTask
-      ? `Задание: ${lessonNames[lessonId].replace(/^Урок \d+ · /, "")}`
-      : lessonNames[lessonId];
-    continueLink.href = `#${lessonId}`;
-  } else {
-    continueTitleText.textContent = "Курс пройден · проверьте чек-лист";
-    continueLink.href = "#publish-checklist-title";
-  }
-
   const lessonSaved = saveProgress(completedIds);
   const tasksSaved = saveTaskProgress(completedTasks);
   if (lessonSaved && tasksSaved) {
     progressStorageNote.textContent = "Прогресс хранится только в этом браузере и может пропасть при очистке его данных.";
   }
+  updateContinueLink();
+  updateCourseStageProgress();
 }
 
 const savedProgress = readProgress();
@@ -573,6 +636,8 @@ function updatePublishChecklist() {
       : `Проверено ${completed} из ${total}. Продолжайте проверку.`;
 
   savePublishChecklist(completedIds);
+  updateContinueLink();
+  updateCourseStageProgress();
 }
 
 const savedPublishChecklist = readPublishChecklist();
@@ -668,12 +733,9 @@ if (heroVisual && finePointerQuery.matches && !reduceMotionQuery.matches) {
   });
 }
 
-const courseLinks = [...document.querySelectorAll(".course-sidenav a")];
-const courseLessons = [...document.querySelectorAll(".lesson[id]")];
-
-function setCurrentCourseLesson(lessonId) {
-  courseLinks.forEach((link) => {
-    if (link.hash === `#${lessonId}`) {
+function setCurrentCourseStage(activeLink) {
+  courseStageLinks.forEach((link) => {
+    if (link === activeLink) {
       link.setAttribute("aria-current", "step");
     } else {
       link.removeAttribute("aria-current");
@@ -681,19 +743,24 @@ function setCurrentCourseLesson(lessonId) {
   });
 }
 
-function updateCurrentCourseLesson() {
-  if (courseLessons.length === 0) return;
+function updateCurrentCourseStage() {
+  if (courseStageLinks.length === 0) return;
 
-  const activationLine = window.innerHeight * 0.32;
-  let currentLesson = courseLessons[0];
+  const activationLine = window.innerHeight * 0.5;
+  let currentStage = courseStageLinks[0];
 
-  for (const lesson of courseLessons) {
-    if (lesson.getBoundingClientRect().top > activationLine) break;
-    currentLesson = lesson;
+  for (const link of courseStageLinks) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target || target.getBoundingClientRect().top > activationLine) break;
+    currentStage = link;
   }
 
-  setCurrentCourseLesson(currentLesson.id);
+  setCurrentCourseStage(currentStage);
 }
+
+courseStageLinks.forEach((link) => {
+  link.addEventListener("click", () => setCurrentCourseStage(link));
+});
 
 let courseUpdateScheduled = false;
 window.addEventListener("scroll", () => {
@@ -701,12 +768,16 @@ window.addEventListener("scroll", () => {
   courseUpdateScheduled = true;
   window.requestAnimationFrame(() => {
     courseUpdateScheduled = false;
-    updateCurrentCourseLesson();
+    updateCurrentCourseStage();
   });
 }, { passive: true });
 
-window.addEventListener("resize", updateCurrentCourseLesson);
-updateCurrentCourseLesson();
+window.addEventListener("resize", () => {
+  updateCurrentCourseStage();
+  updateCourseSidenavPosition();
+});
+updateCourseSidenavPosition();
+updateCurrentCourseStage();
 
 const revealElements = document.querySelectorAll(
   ".learn-card, .prompt-card, .lesson-card, .prompt-builder"
