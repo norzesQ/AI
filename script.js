@@ -226,6 +226,28 @@ document.querySelectorAll(".copy-button").forEach((button) => {
   });
 });
 
+const promptGoal = document.getElementById("prompt-goal");
+const promptProject = document.getElementById("prompt-project");
+const promptResult = document.getElementById("prompt-result");
+const promptBuilderOutput = document.getElementById("prompt-builder-output");
+
+function updatePromptBuilder() {
+  const goal = promptGoal.value.trim() || "[опишите цель проекта]";
+  promptBuilderOutput.textContent = [
+    `Я начинающий и работаю над проектом: ${promptProject.value}.`,
+    `Моя цель: ${goal}.`,
+    promptResult.value,
+    "Сохрани существующую работу и не добавляй библиотеки без необходимости."
+  ].join("\n\n");
+}
+
+[promptGoal, promptProject, promptResult].forEach((field) => {
+  field.addEventListener("input", updatePromptBuilder);
+  field.addEventListener("change", updatePromptBuilder);
+});
+
+updatePromptBuilder();
+
 const progressStorageKey = "vibecode-course-progress";
 const lessonCheckboxes = [...document.querySelectorAll("[data-lesson-id]")]
   .map((checkbox) => checkbox);
@@ -300,6 +322,60 @@ lessonCheckboxes.forEach((checkbox) => {
 
 updateProgress();
 
+const publishChecklistStorageKey = "vibecode-publish-checklist";
+const publishChecklistItems = [...document.querySelectorAll("[data-publish-checklist-item]")];
+const publishChecklistCount = document.getElementById("publish-checklist-count");
+const publishChecklistProgress = document.getElementById("publish-checklist-progress");
+const publishChecklistFill = document.getElementById("publish-checklist-fill");
+const publishChecklistStatus = document.getElementById("publish-checklist-status");
+
+function readPublishChecklist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(publishChecklistStorageKey));
+    return Array.isArray(saved) ? saved.filter((item) => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePublishChecklist(completedIds) {
+  try {
+    localStorage.setItem(publishChecklistStorageKey, JSON.stringify(completedIds));
+  } catch {
+    // The checklist remains usable if browser storage is unavailable.
+  }
+}
+
+function updatePublishChecklist() {
+  const completedIds = publishChecklistItems
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.dataset.publishChecklistItem);
+  const total = publishChecklistItems.length;
+  const completed = completedIds.length;
+  const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+  publishChecklistCount.textContent = `${completed} из ${total}`;
+  publishChecklistFill.style.width = `${percent}%`;
+  publishChecklistProgress.setAttribute("aria-valuemax", String(total));
+  publishChecklistProgress.setAttribute("aria-valuenow", String(completed));
+  publishChecklistProgress.setAttribute("aria-valuetext", `${completed} из ${total} пунктов проверено`);
+  publishChecklistStatus.textContent = completed === total
+    ? "Проект проверен — сайт всё ещё не опубликован."
+    : completed === 0
+      ? "Отметьте пункты после проверки проекта."
+      : `Проверено ${completed} из ${total}. Продолжайте проверку.`;
+
+  savePublishChecklist(completedIds);
+}
+
+const savedPublishChecklist = readPublishChecklist();
+publishChecklistItems.forEach((checkbox) => {
+  checkbox.checked = savedPublishChecklist.includes(checkbox.dataset.publishChecklistItem);
+  checkbox.addEventListener("change", updatePublishChecklist);
+});
+
+updatePublishChecklist();
+
 const beginnerTips = [
   "Меняйте только один маленький элемент за раз: так легче понять причину ошибки.",
   "Перед новой просьбой сохраните файлы — ИИ работает с тем, что лежит в папке.",
@@ -363,8 +439,70 @@ document.addEventListener("visibilitychange", () => {
 
 startDemo();
 
+const heroVisual = document.querySelector(".hero-visual");
+const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+if (heroVisual && finePointerQuery.matches && !reduceMotionQuery.matches) {
+  heroVisual.classList.add("is-tilting");
+
+  heroVisual.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reduceMotionQuery.matches) return;
+
+    const bounds = heroVisual.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroVisual.style.setProperty("--tilt-x", `${(-vertical * 2.4).toFixed(2)}deg`);
+    heroVisual.style.setProperty("--tilt-y", `${(horizontal * 2.4).toFixed(2)}deg`);
+  });
+
+  heroVisual.addEventListener("pointerleave", () => {
+    heroVisual.style.removeProperty("--tilt-x");
+    heroVisual.style.removeProperty("--tilt-y");
+  });
+}
+
+const courseLinks = [...document.querySelectorAll(".course-sidenav a")];
+const courseLessons = [...document.querySelectorAll(".lesson[id]")];
+
+function setCurrentCourseLesson(lessonId) {
+  courseLinks.forEach((link) => {
+    if (link.hash === `#${lessonId}`) {
+      link.setAttribute("aria-current", "step");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+function updateCurrentCourseLesson() {
+  if (courseLessons.length === 0) return;
+
+  const activationLine = window.innerHeight * 0.32;
+  let currentLesson = courseLessons[0];
+
+  for (const lesson of courseLessons) {
+    if (lesson.getBoundingClientRect().top > activationLine) break;
+    currentLesson = lesson;
+  }
+
+  setCurrentCourseLesson(currentLesson.id);
+}
+
+let courseUpdateScheduled = false;
+window.addEventListener("scroll", () => {
+  if (courseUpdateScheduled) return;
+  courseUpdateScheduled = true;
+  window.requestAnimationFrame(() => {
+    courseUpdateScheduled = false;
+    updateCurrentCourseLesson();
+  });
+}, { passive: true });
+
+window.addEventListener("resize", updateCurrentCourseLesson);
+updateCurrentCourseLesson();
+
 const revealElements = document.querySelectorAll(
-  ".learn-card, .prompt-card, .lesson-card"
+  ".learn-card, .prompt-card, .lesson-card, .prompt-builder"
 );
 
 if ("IntersectionObserver" in window && !reduceMotionQuery.matches) {

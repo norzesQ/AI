@@ -49,6 +49,18 @@
     </header>
 
     <main id="top">
+      <aside class="course-sidenav" aria-label="Этапы курса">
+        <p>Этапы курса</p>
+        <nav aria-label="Переход к уроку">
+          <a href="#lesson-1" aria-current="step"><span>01</span>Основа</a>
+          <a href="#lesson-2"><span>02</span>Книги</a>
+          <a href="#lesson-3"><span>03</span>Оформление</a>
+          <a href="#lesson-4"><span>04</span>Действия</a>
+          <a href="#lesson-5"><span>05</span>Сохранение</a>
+          <a href="#lesson-6"><span>06</span>Проверка</a>
+        </nav>
+      </aside>
+
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
@@ -366,6 +378,15 @@ body {
             </div>
           </div>
 
+          <nav class="mobile-course-nav" aria-label="Переход к уроку">
+            <a href="#lesson-1">Урок 1</a>
+            <a href="#lesson-2">Урок 2</a>
+            <a href="#lesson-3">Урок 3</a>
+            <a href="#lesson-4">Урок 4</a>
+            <a href="#lesson-5">Урок 5</a>
+            <a href="#lesson-6">Урок 6</a>
+          </nav>
+
           <div class="lessons">
             <article class="lesson" id="lesson-1">
               <div class="lesson-side">
@@ -556,18 +577,44 @@ body {
           </div>
 
           <section class="publish-checklist" aria-labelledby="publish-checklist-title">
-            <p class="eyebrow">После урока 6</p>
-            <h3 id="publish-checklist-title">Чек-лист перед публикацией</h3>
-            <p>Публиковать сайт необязательно. Сначала убедитесь, что каждый пункт выполнен:</p>
-            <ul>
-              <li>Страница открывается, а заголовки и подписи понятны.</li>
-              <li>На узком экране всё помещается, прокрутки вбок нет.</li>
-              <li>Можно перейти по элементам клавишей Tab; фокус хорошо виден.</li>
-              <li>Поле подписано, добавление и удаление книг работают.</li>
-              <li>Список сохраняется после обновления страницы.</li>
-              <li>В файлах нет личных данных, паролей и секретных ключей.</li>
-              <li>Вы проверили сайт локально и знаете, что он ещё не опубликован.</li>
+            <div class="publish-checklist-heading">
+              <div>
+                <p class="eyebrow">Последняя проверка</p>
+                <h3 id="publish-checklist-title">Готов ли проект к следующему шагу?</h3>
+                <p>Отмечайте только то, что уже проверили в своём проекте.</p>
+              </div>
+              <div class="publish-readiness">
+                <div class="publish-readiness-count">
+                  <span>Проверено</span>
+                  <strong id="publish-checklist-count">0 из 7</strong>
+                </div>
+                <div
+                  class="publish-readiness-track"
+                  id="publish-checklist-progress"
+                  role="progressbar"
+                  aria-label="Проверено пунктов чек-листа"
+                  aria-valuemin="0"
+                  aria-valuemax="7"
+                  aria-valuenow="0"
+                  aria-valuetext="0 из 7 пунктов проверено"
+                >
+                  <span id="publish-checklist-fill"></span>
+                </div>
+                <p class="publish-readiness-status" id="publish-checklist-status" aria-live="polite">
+                  Отметьте пункты после проверки.
+                </p>
+              </div>
+            </div>
+            <ul class="publish-checklist-list">
+              <li><label><input type="checkbox" data-publish-checklist-item="page" /><span>Страница открывается, заголовок и подписи понятны.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="mobile" /><span>На телефоне всё помещается без прокрутки вбок.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="keyboard" /><span>По странице можно пройти клавишей Tab, фокус виден.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="books" /><span>Поле подписано; добавление и удаление книг работают.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="saving" /><span>Список остаётся после обновления страницы.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="privacy" /><span>В проекте нет паролей, ключей и личных данных.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="local" /><span>Сайт проверен локально; публикация — отдельный шаг.</span></label></li>
             </ul>
+            <p class="publish-checklist-note">Чек-лист помогает проверить проект, но сам по себе ничего не публикует.</p>
           </section>
         </div>
       </section>
@@ -595,6 +642,15 @@ body {
                 <strong>Почему это полезно</strong>
                 <p>Есть цель, рамки, нужный формат ответа и проверка результата.</p>
               </div>
+              <img
+                class="prompt-card-illustration"
+                src="assets/small-cute-caricature-cartoon.jpg"
+                alt="Ученик работает за ноутбуком: иллюстрация к запросу на создание проекта"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
             </article>
 
             <article class="prompt-card">
@@ -622,6 +678,53 @@ body {
               </p>
             </article>
           </div>
+
+          <section class="prompt-builder" aria-labelledby="prompt-builder-title">
+            <div class="prompt-builder-heading">
+              <p class="eyebrow">Интерактивная памятка</p>
+              <h3 id="prompt-builder-title">Соберите запрос для ИИ</h3>
+              <p>Заполните три поля — готовый текст появится ниже, его можно скопировать и самостоятельно отправить в выбранный вами ИИ-сервис.</p>
+            </div>
+            <img
+              class="prompt-builder-books"
+              src="assets/book-pair.svg"
+              alt="Две книги: «1984» Джорджа Оруэлла и «451° по Фаренгейту» Рэя Брэдбери"
+              width="460"
+              height="250"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="prompt-builder-fields">
+              <label>
+                <span>Цель</span>
+                <textarea id="prompt-goal" rows="3" maxlength="240">Добавить три книги с названием, автором и статусом чтения</textarea>
+              </label>
+              <label>
+                <span>Тип проекта</span>
+                <select id="prompt-project">
+                  <option value="сайт «Мои книги»">Сайт «Мои книги»</option>
+                  <option value="веб-приложение «Мои книги»">Веб-приложение «Мои книги»</option>
+                  <option value="мой учебный проект">Другой учебный проект</option>
+                </select>
+              </label>
+              <label>
+                <span>Желаемый результат</span>
+                <select id="prompt-result">
+                  <option value="Покажи изменения отдельно по файлам и объясни, как проверить результат.">Изменения по файлам и проверка</option>
+                  <option value="Сначала составь короткий план действий, не меняя файлы.">Короткий план действий</option>
+                  <option value="Объясни решение простыми словами и веди меня по одному шагу за раз.">Пошаговое объяснение</option>
+                </select>
+              </label>
+            </div>
+            <div class="prompt-builder-result">
+              <div class="prompt-builder-result-heading">
+                <strong>Ваш текст запроса</strong>
+                <button class="copy-button" type="button" data-copy="prompt-builder-output">Скопировать запрос</button>
+              </div>
+              <pre class="prompt-builder-output" id="prompt-builder-output" aria-live="polite" aria-atomic="true"></pre>
+              <p class="prompt-builder-note">Этот виджет только собирает текст в браузере: подключения к ИИ и автоматической генерации здесь нет.</p>
+            </div>
+          </section>
 
           <div class="workflow-gallery" aria-label="Примеры работы с ИИ">
             <figure class="workflow-card">
@@ -661,27 +764,27 @@ body {
           </div>
 
           <div class="ai-logo-row" aria-label="Популярные ИИ-системы">
-            <div class="ai-logo-item">
+            <div class="ai-logo-item" tabindex="0">
               <img src="assets/claude.svg" alt="Логотип Anthropic Claude" width="48" height="48" loading="lazy" />
               <span>Claude</span>
             </div>
-            <div class="ai-logo-item">
+            <div class="ai-logo-item" tabindex="0">
               <img src="assets/chatgpt.svg" alt="Логотип OpenAI ChatGPT" width="48" height="48" loading="lazy" />
               <span>ChatGPT</span>
             </div>
-            <div class="ai-logo-item">
+            <div class="ai-logo-item" tabindex="0">
               <img src="assets/gemini.svg" alt="Логотип Google Gemini" width="48" height="48" loading="lazy" />
               <span>Gemini</span>
             </div>
-            <div class="ai-logo-item">
+            <div class="ai-logo-item" tabindex="0">
               <img src="assets/qwen.svg" alt="Логотип Qwen" width="48" height="48" loading="lazy" />
               <span>Qwen</span>
             </div>
-            <div class="ai-logo-item">
+            <div class="ai-logo-item" tabindex="0">
               <img src="assets/deepseek.svg" alt="Логотип DeepSeek" width="48" height="48" loading="lazy" />
               <span>DeepSeek</span>
             </div>
-            <div class="ai-logo-item">
+            <div class="ai-logo-item" tabindex="0">
               <img src="assets/copilot.svg" alt="Логотип Microsoft Copilot" width="48" height="48" loading="lazy" />
               <span>Copilot</span>
             </div>
@@ -699,19 +802,19 @@ body {
             <p>Остановитесь и проверьте шаги по порядку. Это поможет понять проблему быстрее.</p>
           </div>
           <div class="checklist">
-            <article>
+            <article tabindex="0">
               <span>1</span>
               <div><h3>Посмотрите на то, что произошло</h3><p>Появилась ошибка в браузере или файл не открывается вообще?</p></div>
             </article>
-            <article>
+            <article tabindex="0">
               <span>2</span>
               <div><h3>Сохраните точные сведения</h3><p>Скопируйте сообщение об ошибке, укажите файл и последнее действие.</p></div>
             </article>
-            <article>
+            <article tabindex="0">
               <span>3</span>
               <div><h3>Спросите ИИ узко и конкретно</h3><p>Попросите найти причину и предложить одно небольшое изменение.</p></div>
             </article>
-            <article>
+            <article tabindex="0">
               <span>4</span>
               <div><h3>Проверьте результат</h3><p>Измените только одно место, перезапустите проект и повторите нужное действие.</p></div>
             </article>

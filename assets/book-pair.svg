@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="275" viewBox="0 0 520 275" fill="none">
+  <defs>
+    <linearGradient id="cover-1984" x1="73" y1="40" x2="237" y2="237" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#535185"/>
+      <stop offset="1" stop-color="#292D50"/>
+    </linearGradient>
+    <linearGradient id="cover-451" x1="282" y1="33" x2="469" y2="237" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A85F55"/>
+      <stop offset="1" stop-color="#5F3C53"/>
+    </linearGradient>
+    <linearGradient id="pages" x1="122" y1="211" x2="442" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0DFC0"/>
+      <stop offset="1" stop-color="#B9AD9C"/>
+    </linearGradient>
+    <filter id="book-shadow" x="18" y="8" width="494" height="266" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <ellipse cx="271" cy="237" fill="#070C18" fill-opacity=".48" filter="url(#book-shadow)" rx="220" ry="17"/>
+  <g transform="rotate(-7 151 139)">
+    <path d="m53 52 31-15 145 13-27 17-149-15Z" fill="#8C89C8"/>
+    <path d="m202 67 27-17 1 168-27 17-1-168Z" fill="#272B49" stroke="#7C78BD" stroke-width="2"/>
+    <path d="m53 52 149 15 1 168-150-18V52Z" fill="url(#cover-1984)" stroke="#A4A0E4" stroke-width="2"/>
+    <path d="m63 67 129 13v138L63 203V67Z" fill="#34375D"/>
+    <path d="m73 80 109 11" stroke="#B8B4F1" stroke-opacity=".52" stroke-width="2"/>
+    <text x="79" y="129" fill="#F2F1FF" font-family="Georgia, serif" font-size="35" font-weight="700">1984</text>
+    <path d="M78 145h76" stroke="#65D6B5" stroke-width="3"/>
+    <text x="78" y="170" fill="#E0DFF5" font-family="Arial, sans-serif" font-size="11" letter-spacing=".5">ДЖОРДЖ</text>
+    <text x="78" y="186" fill="#E0DFF5" font-family="Arial, sans-serif" font-size="11" letter-spacing=".5">ОРУЭЛЛ</text>
+  </g>
+  <g transform="rotate(5 360 133)">
+    <path d="m268 48 30-19 165 12-29 18-166-11Z" fill="#D58A78"/>
+    <path d="m434 59 29-18 2 177-29 18-2-177Z" fill="#53364A" stroke="#D58A78" stroke-width="2"/>
+    <path d="m268 48 166 11 2 177-166-13-2-175Z" fill="url(#cover-451)" stroke="#E49A83" stroke-width="2"/>
+    <path d="m280 64 142 10 1 144-142-11-1-143Z" fill="#754650"/>
+    <path d="M294 88h112" stroke="#F0C1A3" stroke-opacity=".6" stroke-width="2"/>
+    <text x="295" y="127" fill="#FFF2DE" font-family="Georgia, serif" font-size="23" font-weight="700">451°</text>
+    <text x="295" y="150" fill="#FFF2DE" font-family="Georgia, serif" font-size="13" font-weight="700">ПО ФАРЕНГЕЙТУ</text>
+    <path d="M295 163h92" stroke="#F5B274" stroke-width="3"/>
+    <text x="295" y="187" fill="#F6DDCE" font-family="Arial, sans-serif" font-size="10" letter-spacing=".4">РЭЙ БРЭДБЕРИ</text>
+  </g>
+  <path d="m57 222 149 15 25-18 168 13 27-16" stroke="url(#pages)" stroke-linecap="round" stroke-width="4"/>
+  <path d="m218 239 174 14" stroke="#F0DFC0" stroke-linecap="round" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="250" cy="29" r="4" fill="#65D6B5"/>
+  <circle cx="484" cy="91" r="3" fill="#8B86FF"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="chair" x1="258" y1="66" x2="470" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#635FAD"/>
+      <stop offset="1" stop-color="#282F52"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="247" y1="164" x2="438" y2="332" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7672D7"/>
+      <stop offset="1" stop-color="#45458D"/>
+    </linearGradient>
+    <linearGradient id="laptop" x1="165" y1="270" x2="478" y2="374" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56627F"/>
+      <stop offset="1" stop-color="#252F49"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="205" y1="270" x2="422" y2="349" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18243C"/>
+      <stop offset="1" stop-color="#10182B"/>
+    </linearGradient>
+    <filter id="shadow" x="85" y="350" width="470" height="78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <ellipse cx="320" cy="389" fill="#060B16" fill-opacity=".52" filter="url(#shadow)" rx="214" ry="25"/>
+  <path d="M253 88c0-22 18-40 40-40h98c29 0 52 23 52 52v133H253V88Z" fill="url(#chair)" stroke="#8582D2" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M286 214h122l22 136H264l22-136Z" fill="#343C60"/>
+  <path d="M298 322h98l22 41H276l22-41Z" fill="#242D48" stroke="#66728F" stroke-width="3"/>
+  <path d="m295 359-32 44m137-44 32 44m-150 0h-24m186 0h24" stroke="#697591" stroke-linecap="round" stroke-width="9"/>
+  <path d="M269 157c0-39 24-70 58-70s58 31 58 70v28c0 34-26 61-58 61s-58-27-58-61v-28Z" fill="#D99C7B"/>
+  <path d="M267 158c-7-48 18-84 61-84 33 0 54 18 59 51-16-3-31-12-43-25-14 21-42 34-77 33v25Z" fill="#252641"/>
+  <path d="M285 164c6-4 13-4 19 0m35 0c6-4 13-4 19 0" stroke="#33304A" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="296" cy="174" r="3" fill="#24243C"/>
+  <circle cx="349" cy="174" r="3" fill="#24243C"/>
+  <path d="M306 198c9 8 22 8 31 0" stroke="#9D5B61" stroke-linecap="round" stroke-width="4"/>
+  <path d="M276 226c12 11 29 18 50 18s39-7 52-19l39 20c17 9 28 26 28 46v42H242v-42c0-21 11-39 29-48l5-17Z" fill="url(#shirt)"/>
+  <path d="m276 249-39 34c-10 9-12 24-4 35l23 32m117-100 35 33c10 9 12 23 4 34l-22 32" stroke="#D99C7B" stroke-linecap="round" stroke-width="20"/>
+  <path d="m241 293 34 31m130-31-35 31" stroke="#D99C7B" stroke-linecap="round" stroke-width="14"/>
+  <path d="m205 267 219-8 43 103-286 6 24-101Z" fill="url(#laptop)" stroke="#8995B0" stroke-width="3"/>
+  <path d="m218 276 194-7 31 77-242 4 17-74Z" fill="url(#screen)" stroke="#687694" stroke-width="2"/>
+  <path d="M319 351h34" stroke="#8995B0" stroke-linecap="round" stroke-width="3"/>
+  <path d="m180 375 305-7 28 17-331 10-17-20Z" fill="#66728F" stroke="#A0ABC0" stroke-width="2"/>
+  <path d="m224 384 226-6" stroke="#A0ABC0" stroke-linecap="round" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="476" cy="110" r="5" fill="#65D6B5" fill-opacity=".8"/>
+  <path d="M494 132h30" stroke="#8B86FF" stroke-linecap="round" stroke-opacity=".72" stroke-width="3"/>
+</svg>
