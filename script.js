@@ -289,16 +289,23 @@ const taskStorageKey = "vibecode-course-tasks-v1";
 const courseStageLinks = [...document.querySelectorAll(".course-sidenav [data-route-stage]")];
 const courseSidenav = document.querySelector(".course-sidenav");
 const courseStageProgressSelectors = {
-  1: ['[data-lesson-id="foundation-1"]'],
-  2: ['[data-lesson-id="foundation-2"]', '[data-lesson-id="foundation-3"]', '[data-lesson-id="foundation-4"]', '[data-lesson-id="foundation-5"]'],
-  3: ['[data-lesson-id="foundation-6"]'],
-  4: ['[data-lesson-id="lesson-1"]', '[data-lesson-id="lesson-2"]', '[data-lesson-id="lesson-3"]', '[data-lesson-id="lesson-4"]', '[data-lesson-id="lesson-5"]', '[data-lesson-id="lesson-6"]'],
-  5: ['[data-task-id="practice-improve"]', '[data-task-id="practice-check"]']
+  1: { selectors: ['[data-lesson-id="foundation-1"]'], unit: "урока" },
+  2: {
+    selectors: ['[data-lesson-id="foundation-2"]', '[data-lesson-id="foundation-3"]', '[data-lesson-id="foundation-4"]', '[data-lesson-id="foundation-5"]'],
+    unit: "уроков"
+  },
+  3: { selectors: ['[data-lesson-id="foundation-6"]'], unit: "урока" },
+  4: {
+    selectors: ['[data-lesson-id="lesson-1"]', '[data-lesson-id="lesson-2"]', '[data-lesson-id="lesson-3"]', '[data-lesson-id="lesson-4"]', '[data-lesson-id="lesson-5"]', '[data-lesson-id="lesson-6"]'],
+    unit: "уроков"
+  },
+  5: { selectors: ['[data-task-id="practice-improve"]', '[data-task-id="practice-check"]'], unit: "заданий" }
 };
 
 function updateCourseStageProgress() {
   courseStageLinks.forEach((link) => {
-    const selectors = courseStageProgressSelectors[link.dataset.routeStage] || [];
+    const stage = courseStageProgressSelectors[link.dataset.routeStage];
+    const selectors = stage?.selectors || [];
     const items = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
     const completed = items.filter((item) => item.checked).length;
     const isComplete = items.length > 0 && completed === items.length;
@@ -307,13 +314,14 @@ function updateCourseStageProgress() {
     const title = link.querySelector(".route-copy strong").textContent.trim();
     const goal = link.querySelector(".route-copy small").textContent.trim();
 
-    progress.textContent = `${completed}/${items.length}`;
-    progress.setAttribute("aria-label", `${completed} из ${items.length} отмечено`);
+    const progressLabel = `${completed} из ${items.length} ${stage.unit}`;
+    progress.textContent = progressLabel;
+    progress.setAttribute("aria-label", `Отмечено ${progressLabel}`);
     marker.textContent = isComplete ? "✓" : link.dataset.routeStage;
     link.classList.toggle("route-stage-complete", isComplete);
     link.setAttribute(
       "aria-label",
-      `${title}. ${goal}. Отмечено ${completed} из ${items.length}.${isComplete ? " Этап завершён." : ""}`
+      `${title}. ${goal}. Отмечено ${progressLabel}.${isComplete ? " Этап завершён." : ""}`
     );
   });
 }
@@ -442,7 +450,7 @@ function updateProgress() {
 
   progressFill.style.width = `${percent}%`;
   progressText.textContent = `${completed} из ${total} уроков`;
-  taskProgressText.textContent = `Задания: ${completedTasks.length} из ${taskTotal} выполнено.`;
+  taskProgressText.textContent = `Практические задания и шаги: ${completedTasks.length} из ${taskTotal} выполнено.`;
   progressTrack.setAttribute("aria-valuemax", String(total));
   progressTrack.setAttribute("aria-valuenow", String(completed));
   progressTrack.setAttribute("aria-valuetext", `${completed} из ${total} уроков выполнено`);

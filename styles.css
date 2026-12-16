@@ -1,3 +1,4 @@
+/* Общие стили */
 :root {
   --ink: #f3f5ff;
   --text: #cbd3e6;
@@ -26,9 +27,8 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(circle at 8% 18%, rgba(139, 134, 255, 0.055), transparent 18rem),
-    radial-gradient(circle at 92% 34%, rgba(101, 214, 181, 0.045), transparent 16rem),
-    radial-gradient(circle at 12% 82%, rgba(75, 126, 198, 0.05), transparent 18rem),
+    radial-gradient(ellipse at 9% 9%, rgba(101, 214, 181, 0.06), transparent 25%),
+    radial-gradient(ellipse at 92% 38%, rgba(139, 134, 255, 0.07), transparent 30%),
     var(--paper);
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
   font-weight: 600;
@@ -112,6 +112,7 @@ a {
   margin-inline: auto;
 }
 
+/* Шапка и первый экран */
 .header {
   position: sticky;
   top: 0;
@@ -233,17 +234,22 @@ a {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: 620px;
   display: flex;
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 85% 15%, rgba(139, 134, 255, 0.16), transparent 28%),
-    radial-gradient(circle at 10% 78%, rgba(101, 214, 181, 0.06), transparent 20%),
+    radial-gradient(ellipse at 82% 18%, rgba(139, 134, 255, 0.2), transparent 32%),
+    radial-gradient(ellipse at 88% 82%, rgba(101, 214, 181, 0.09), transparent 27%),
+    radial-gradient(ellipse at 12% 100%, rgba(79, 125, 194, 0.06), transparent 32%),
     linear-gradient(135deg, #10182b 0%, #18243d 72%);
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   align-items: center;
@@ -383,11 +389,14 @@ a {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  border: 1px solid #e6e9f1;
-  border-radius: 18px;
-  background: #202d49;
-  box-shadow: var(--shadow);
-  transform: rotate(1deg);
+  margin-bottom: 34px;
+  border: 7px solid #34415e;
+  border-radius: 20px 20px 12px 12px;
+  background: linear-gradient(145deg, #697591, #27344f 38%);
+  box-shadow: 0 28px 70px rgba(3, 8, 20, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: perspective(1200px) rotateX(1deg) rotateY(-2deg) rotateZ(-0.4deg);
+  transform-style: preserve-3d;
+  transition: transform 220ms ease;
 }
 
 .window-bar {
@@ -651,6 +660,7 @@ a {
   background: #202d49;
 }
 
+/* Курс */
 .section {
   position: relative;
   isolation: isolate;
@@ -820,6 +830,8 @@ a {
 
 .section-tint {
   background: var(--tint);
+  position: relative;
+  isolation: isolate;
 }
 
 .split-heading {
@@ -1409,9 +1421,9 @@ a {
 }
 
 .reveal-ready {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 460ms ease, transform 460ms ease;
+  opacity: 1;
+  transform: translateY(7px);
+  transition: transform 280ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .reveal-ready.reveal-visible {
@@ -1581,10 +1593,6 @@ a {
   grid-area: top;
 }
 
-.prompt-card-main > p {
-  grid-area: copy;
-}
-
 .prompt-card-main .why-box {
   grid-area: why;
   align-self: start;
@@ -1644,6 +1652,7 @@ a {
 }
 
 .prompt-card-main > p {
+  grid-area: copy;
   font-size: 17px;
 }
 
@@ -1986,6 +1995,7 @@ a {
   margin: -4px 44px 22px 0;
 }
 
+/* Модальные окна */
 .lesson-modal {
   width: min(760px, calc(100% - 32px));
   max-height: calc(100vh - 48px);
@@ -2215,6 +2225,7 @@ a {
   color: var(--ink);
 }
 
+/* Адаптивные стили */
 @media (max-width: 980px) {
   .nav {
     gap: 18px;
@@ -2443,10 +2454,6 @@ a {
 
   .assistant-names {
     justify-content: flex-start;
-  }
-
-  .prompt-card-main {
-    grid-row: auto;
   }
 
   .lesson-modal-grid {
@@ -2751,8 +2758,20 @@ a {
   .learn-card:hover {
     transform: none;
   }
+
+  .lesson-line::after {
+    transition: none;
+  }
+
+  .ai-logo-item:hover,
+  .ai-logo-item:focus-visible,
+  .checklist article:hover,
+  .checklist article:focus-visible {
+    transform: none;
+  }
 }
 
+/* Упражнения */
 .foundation-course {
   margin: 30px 0 42px;
   padding: clamp(20px, 3vw, 32px);
@@ -2928,6 +2947,7 @@ a {
   margin-top: 2px;
 }
 
+/* Справочник */
 .reference-section {
   margin-top: 48px;
 }
@@ -3047,10 +3067,6 @@ a {
   .foundation-card .task-box {
     min-width: 0;
   }
-
-  .mobile-course-nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 520px) {
@@ -3068,23 +3084,6 @@ a {
   }
 }
 
-body {
-  background:
-    radial-gradient(ellipse at 9% 9%, rgba(101, 214, 181, 0.06), transparent 25%),
-    radial-gradient(ellipse at 92% 38%, rgba(139, 134, 255, 0.07), transparent 30%),
-    var(--paper);
-}
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 82% 18%, rgba(139, 134, 255, 0.2), transparent 32%),
-    radial-gradient(ellipse at 88% 82%, rgba(101, 214, 181, 0.09), transparent 27%),
-    radial-gradient(ellipse at 12% 100%, rgba(79, 125, 194, 0.06), transparent 32%),
-    linear-gradient(135deg, #10182b 0%, #18243d 72%);
-}
-
 .hero::after {
   width: 170px;
   height: 170px;
@@ -3097,22 +3096,6 @@ body {
   content: "";
   pointer-events: none;
   transform: rotate(22deg);
-}
-
-.hero-grid {
-  position: relative;
-  z-index: 1;
-}
-
-.window {
-  margin-bottom: 34px;
-  border: 7px solid #34415e;
-  border-radius: 20px 20px 12px 12px;
-  background: linear-gradient(145deg, #697591, #27344f 38%);
-  box-shadow: 0 28px 70px rgba(3, 8, 20, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
-  transform: perspective(1200px) rotateX(1deg) rotateY(-2deg) rotateZ(-0.4deg);
-  transform-style: preserve-3d;
-  transition: transform 220ms ease;
 }
 
 .hero-visual::after {
@@ -3138,11 +3121,6 @@ body {
   background: rgba(26, 38, 63, 0.78);
   box-shadow: 0 16px 38px rgba(3, 8, 20, 0.18);
   backdrop-filter: blur(12px);
-}
-
-.section-tint {
-  position: relative;
-  isolation: isolate;
 }
 
 .section-tint::before {
@@ -3181,17 +3159,6 @@ body {
     border-color: #7772c7;
     box-shadow: 0 18px 38px rgba(3, 8, 20, 0.24);
   }
-}
-
-.reveal-ready {
-  opacity: 1;
-  transform: translateY(7px);
-  transition: transform 280ms ease, border-color 200ms ease, box-shadow 200ms ease;
-}
-
-.reveal-ready.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .prompt-builder {
@@ -3332,9 +3299,11 @@ body {
   #top {
     width: min(1420px, calc(100% - 48px));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+    --course-sidebar-width: 340px;
+    --course-column-gap: clamp(24px, 3vw, 44px);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, var(--course-sidebar-width));
     align-items: start;
-    gap: clamp(24px, 3vw, 44px);
+    gap: var(--course-column-gap);
     margin-inline: auto;
   }
 
@@ -3451,28 +3420,32 @@ body {
   }
 
   .course-sidenav {
-    width: 220px;
-    max-height: min(78vh, 620px);
+    width: 100%;
+    max-height: min(calc(100vh - 110px), 680px);
     display: block;
-    position: fixed;
-    top: calc(50% + 28px);
-    left: max(24px, calc((100vw - 1420px) / 2 + 20px));
-    z-index: 10;
-    padding: 15px 11px;
+    position: sticky;
+    top: var(--course-sidenav-sticky-top, 94px);
+    left: auto;
+    z-index: 2;
+    align-self: start;
+    justify-self: stretch;
+    margin: 0;
+    padding: 18px 16px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid rgba(168, 176, 202, 0.22);
     border-radius: 15px;
     background: rgba(21, 31, 53, 0.94);
     box-shadow: 0 14px 34px rgba(3, 8, 20, 0.3);
     backdrop-filter: blur(12px);
-    transform: translateY(-50%);
+    transform: none;
   }
 
   .course-sidenav > p {
-    margin: 0 0 11px;
+    margin: 0 0 12px;
     padding: 0 8px;
     color: var(--mint);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -3481,14 +3454,14 @@ body {
   .course-sidenav nav {
     position: relative;
     display: grid;
-    gap: 5px;
+    gap: 9px;
   }
 
   .course-sidenav nav::before {
     position: absolute;
-    top: 14px;
-    bottom: 14px;
-    left: 21px;
+    top: 20px;
+    bottom: 20px;
+    left: 29px;
     width: 1px;
     background: linear-gradient(180deg, rgba(101, 214, 181, 0.5), rgba(139, 134, 255, 0.3));
     content: "";
@@ -3498,10 +3471,10 @@ body {
   .course-sidenav a {
     min-width: 0;
     display: grid;
-    grid-template-columns: 27px minmax(0, 1fr);
+    grid-template-columns: 38px minmax(0, 1fr);
     align-items: start;
-    gap: 10px;
-    padding: 8px;
+    gap: 12px;
+    padding: 12px 10px;
     border: 1px solid transparent;
     border-radius: 10px;
     color: var(--text);
@@ -3509,8 +3482,8 @@ body {
   }
 
   .route-marker {
-    width: 27px;
-    height: 27px;
+    width: 38px;
+    height: 38px;
     position: relative;
     z-index: 1;
     display: grid;
@@ -3519,7 +3492,7 @@ body {
     border-radius: 50%;
     color: var(--muted);
     background: #151f35;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     transition: color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
@@ -3528,26 +3501,27 @@ body {
   .route-copy {
     min-width: 0;
     display: grid;
-    gap: 2px;
+    gap: 3px;
   }
 
   .route-copy strong {
     color: var(--ink);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 900;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   .route-copy small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.5;
   }
 
   .route-progress {
     color: var(--muted);
-    font-size: 9px;
+    margin-top: 1px;
+    font-size: 11px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
@@ -3580,6 +3554,10 @@ body {
 
   .course-sidenav a[aria-current="step"] .route-copy small {
     color: var(--text);
+  }
+
+  .prompt-builder-result-heading .copy-button {
+    width: 100%;
   }
 }
 
@@ -3630,6 +3608,7 @@ body {
   }
 
   .prompt-card-main {
+    grid-row: auto;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "top"
@@ -3672,10 +3651,6 @@ body {
 }
 
 @media (max-width: 520px) {
-  .window {
-    transform: none;
-  }
-
   .hero-visual::after {
     height: 13px;
     bottom: 12px;
@@ -3700,6 +3675,26 @@ body {
 }
 
 @media (min-width: 1101px) {
+  #top > .cta-section {
+    grid-column: 1 / -1;
+    padding-block: 0;
+    background: transparent;
+  }
+
+  #top > .cta-section > .cta {
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: 18px;
+    background: var(--violet-dark);
+  }
+
+  .hero::after,
+  .section::before,
+  .section::after,
+  .section-tint::before {
+    display: none;
+  }
+
   .hero {
     overflow: visible;
   }
@@ -3726,70 +3721,16 @@ body {
     max-width: 520px;
   }
 
-  .course-sidenav {
-    width: 100%;
-    max-height: min(calc(100vh - 110px), 680px);
-    position: sticky;
-    top: var(--course-sidenav-sticky-top, 94px);
-    left: auto;
-    z-index: 2;
-    align-self: start;
-    justify-self: stretch;
-    margin: 0;
-    padding: 18px 16px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    transform: none;
+  #top > .page-content > .troubleshoot {
+    width: calc(100% + var(--course-sidebar-width) + var(--course-column-gap));
   }
 
-  .course-sidenav > p {
-    margin-bottom: 12px;
-    font-size: 12px;
+  #top > .page-content > .troubleshoot > .container {
+    width: calc(100% - var(--course-sidebar-width) - var(--course-column-gap));
   }
 
-  .course-sidenav nav {
-    gap: 9px;
-  }
-
-  .course-sidenav nav::before {
-    top: 20px;
-    bottom: 20px;
-    left: 29px;
-  }
-
-  .course-sidenav a {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 12px;
-    padding: 12px 10px;
-  }
-
-  .course-sidenav .route-marker {
-    width: 38px;
-    height: 38px;
-    font-size: 14px;
-  }
-
-  .course-sidenav .route-copy {
-    gap: 3px;
-  }
-
-  .course-sidenav .route-copy strong {
-    font-size: 14px;
-    line-height: 1.35;
-  }
-
-  .course-sidenav .route-copy small {
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .course-sidenav .route-progress {
-    margin-top: 1px;
-    font-size: 11px;
-  }
-
-  .prompt-builder-result-heading .copy-button {
-    width: 100%;
+  .troubleshoot h2 {
+    font-size: clamp(36px, 3.2vw, 52px);
   }
 }
 
@@ -3807,20 +3748,32 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal-ready {
-    opacity: 1;
-    transform: none;
+@media (min-width: 761px) {
+  .troubleshoot {
+    background: transparent;
+    color: var(--ink);
   }
 
-  .lesson-line::after {
-    transition: none;
+  .checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .ai-logo-item:hover,
-  .ai-logo-item:focus-visible,
-  .checklist article:hover,
-  .checklist article:focus-visible {
-    transform: none;
+@media (min-width: 761px) and (max-width: 1100px) {
+  .troubleshoot-grid {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1101px) {
+  .troubleshoot-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1230px) {
+  .troubleshoot .checklist {
+    grid-template-columns: 1fr;
   }
 }
