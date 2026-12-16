@@ -205,6 +205,7 @@ document.querySelectorAll(".accordion button").forEach((button) => {
     button.setAttribute("aria-expanded", String(shouldOpen));
     content.classList.toggle("is-open", shouldOpen);
     content.inert = !shouldOpen;
+    content.setAttribute("aria-hidden", String(!shouldOpen));
   });
 });
 
