@@ -213,12 +213,31 @@ document.querySelectorAll(".copy-button").forEach((button) => {
   button.addEventListener("click", async () => {
     const source = document.getElementById(button.dataset.copy);
     const originalText = button.textContent;
+    if (!source) {
+      button.textContent = "Текст не найден";
+      return;
+    }
 
     try {
       await navigator.clipboard.writeText(source.textContent.trim());
       button.textContent = "Скопировано";
     } catch {
-      button.textContent = "Не удалось";
+      const temporaryField = document.createElement("textarea");
+      temporaryField.value = source.textContent.trim();
+      temporaryField.setAttribute("readonly", "");
+      temporaryField.style.position = "fixed";
+      temporaryField.style.opacity = "0";
+      document.body.append(temporaryField);
+      temporaryField.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        temporaryField.remove();
+      }
+      button.textContent = copied ? "Скопировано" : "Не удалось скопировать";
     }
 
     window.setTimeout(() => {
@@ -228,21 +247,26 @@ document.querySelectorAll(".copy-button").forEach((button) => {
 });
 
 const promptGoal = document.getElementById("prompt-goal");
+const promptContext = document.getElementById("prompt-context");
+const promptConstraints = document.getElementById("prompt-constraints");
 const promptProject = document.getElementById("prompt-project");
 const promptResult = document.getElementById("prompt-result");
 const promptBuilderOutput = document.getElementById("prompt-builder-output");
 
 function updatePromptBuilder() {
   const goal = promptGoal.value.trim() || "[опишите цель проекта]";
+  const context = promptContext.value.trim() || "[добавьте контекст]";
+  const constraints = promptConstraints.value.trim() || "[укажите ограничения]";
   promptBuilderOutput.textContent = [
-    `Я начинающий и работаю над проектом: ${promptProject.value}.`,
+    `Я работаю над проектом: ${promptProject.value}.`,
+    `Контекст: ${context}.`,
     `Моя цель: ${goal}.`,
-    promptResult.value,
-    "Сохрани существующую работу и не добавляй библиотеки без необходимости."
+    `Ограничения: ${constraints}`,
+    `Формат ответа: ${promptResult.value}`
   ].join("\n\n");
 }
 
-[promptGoal, promptProject, promptResult].forEach((field) => {
+[promptGoal, promptContext, promptConstraints, promptProject, promptResult].forEach((field) => {
   field.addEventListener("input", updatePromptBuilder);
   field.addEventListener("change", updatePromptBuilder);
 });
@@ -257,8 +281,18 @@ const progressFill = document.getElementById("progress-fill");
 const progressTrack = document.getElementById("progress-track");
 const continueLink = document.getElementById("continue-link");
 const continueTitleText = document.getElementById("continue-title-text");
+const progressStorageNote = document.getElementById("progress-storage-note");
+const taskProgressText = document.getElementById("task-progress-text");
+const taskCheckboxes = [...document.querySelectorAll("[data-task-id]")];
+const taskStorageKey = "vibecode-course-tasks-v1";
 
 const lessonNames = {
+  "foundation-1": "Урок 1 · Что такое ИИ",
+  "foundation-2": "Урок 2 · Как составить хороший запрос",
+  "foundation-3": "Урок 3 · Как улучшать запрос",
+  "foundation-4": "Урок 4 · Как проверять ответ ИИ",
+  "foundation-5": "Урок 5 · ИИ для учёбы и повседневных дел",
+  "foundation-6": "Урок 6 · Безопасное использование ИИ",
   "lesson-1": "Урок 1 · Даём пустой странице имя",
   "lesson-2": "Урок 2 · Добавляем первые книги",
   "lesson-3": "Урок 3 · Оформляем страницу и карточки",
@@ -270,8 +304,9 @@ const lessonNames = {
 function readProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(progressStorageKey));
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved) ? saved.filter((item) => typeof item === "string") : [];
   } catch {
+    progressStorageNote.textContent = "Браузер не разрешил прочитать прогресс. Отметки будут работать, но не сохранятся.";
     return [];
   }
 }
@@ -279,8 +314,30 @@ function readProgress() {
 function saveProgress(completedIds) {
   try {
     localStorage.setItem(progressStorageKey, JSON.stringify(completedIds));
+    return true;
   } catch {
-    // The course remains usable even if browser storage is unavailable.
+    progressStorageNote.textContent = "Браузер не разрешил сохранить прогресс. Отметки пропадут после закрытия или обновления страницы.";
+    return false;
+  }
+}
+
+function readTaskProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(taskStorageKey));
+    return Array.isArray(saved) ? saved.filter((item) => typeof item === "string") : [];
+  } catch {
+    progressStorageNote.textContent = "Браузер не разрешил прочитать прогресс. Отметки будут работать, но не сохранятся.";
+    return [];
+  }
+}
+
+function saveTaskProgress(completedIds) {
+  try {
+    localStorage.setItem(taskStorageKey, JSON.stringify(completedIds));
+    return true;
+  } catch {
+    progressStorageNote.textContent = "Браузер не разрешил сохранить прогресс. Отметки пропадут после закрытия или обновления страницы.";
+    return false;
   }
 }
 
@@ -291,14 +348,22 @@ function updateProgress() {
   const total = lessonCheckboxes.length;
   const completed = completedIds.length;
   const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+  const completedTasks = taskCheckboxes
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.dataset.taskId);
+  const taskTotal = taskCheckboxes.length;
 
   progressFill.style.width = `${percent}%`;
   progressText.textContent = `${completed} из ${total} уроков`;
+  taskProgressText.textContent = `Задания: ${completedTasks.length} из ${taskTotal} выполнено.`;
   progressTrack.setAttribute("aria-valuemax", String(total));
   progressTrack.setAttribute("aria-valuenow", String(completed));
   progressTrack.setAttribute("aria-valuetext", `${completed} из ${total} уроков выполнено`);
 
-  const firstIncomplete = lessonCheckboxes.find((checkbox) => !checkbox.checked);
+  const firstIncomplete = lessonCheckboxes.find((checkbox) => {
+    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === checkbox.dataset.lessonId);
+    return !checkbox.checked || Boolean(relatedTask && !relatedTask.checked);
+  });
   lessonCheckboxes.forEach((checkbox) => {
     const lesson = checkbox.closest(".lesson");
     lesson.classList.toggle("lesson-completed", checkbox.checked);
@@ -307,14 +372,21 @@ function updateProgress() {
 
   if (firstIncomplete) {
     const lessonId = firstIncomplete.dataset.lessonId;
-    continueTitleText.textContent = lessonNames[lessonId];
+    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === lessonId);
+    continueTitleText.textContent = firstIncomplete.checked && relatedTask
+      ? `Задание: ${lessonNames[lessonId].replace(/^Урок \d+ · /, "")}`
+      : lessonNames[lessonId];
     continueLink.href = `#${lessonId}`;
   } else {
     continueTitleText.textContent = "Курс пройден · проверьте чек-лист";
     continueLink.href = "#publish-checklist-title";
   }
 
-  saveProgress(completedIds);
+  const lessonSaved = saveProgress(completedIds);
+  const tasksSaved = saveTaskProgress(completedTasks);
+  if (lessonSaved && tasksSaved) {
+    progressStorageNote.textContent = "Прогресс хранится только в этом браузере и может пропасть при очистке его данных.";
+  }
 }
 
 const savedProgress = readProgress();
@@ -323,7 +395,139 @@ lessonCheckboxes.forEach((checkbox) => {
   checkbox.addEventListener("change", updateProgress);
 });
 
+const savedTasks = readTaskProgress();
+taskCheckboxes.forEach((checkbox) => {
+  checkbox.checked = savedTasks.includes(checkbox.dataset.taskId);
+  checkbox.addEventListener("change", updateProgress);
+});
+
 updateProgress();
+
+const quizStorageKey = "vibecode-course-quiz-mistakes-v1";
+const correctQuizAnswers = {
+  "quiz-ai": "no",
+  "quiz-prompt": "b",
+  "quiz-improve": "a",
+  "quiz-check": "a",
+  "quiz-use": "a",
+  "quiz-safety": "b",
+  "quiz-improve-practice": "a",
+  "quiz-check-practice": "b"
+};
+const quizRepeatButton = document.getElementById("quiz-repeat");
+const quizRepeatStatus = document.getElementById("quiz-repeat-status");
+let quizMistakes = new Set();
+let repeatMistakesOnly = false;
+let quizStorageError = false;
+
+try {
+  const savedQuizMistakes = JSON.parse(localStorage.getItem(quizStorageKey));
+  if (Array.isArray(savedQuizMistakes)) {
+    quizMistakes = new Set(savedQuizMistakes.filter((item) => item in correctQuizAnswers));
+  }
+} catch {
+  quizStorageError = true;
+  quizRepeatStatus.textContent = "Браузер не разрешил прочитать список ошибок; повтор вопросов доступен на этой странице.";
+}
+
+function saveQuizMistakes() {
+  try {
+    localStorage.setItem(quizStorageKey, JSON.stringify([...quizMistakes]));
+    quizStorageError = false;
+    return true;
+  } catch {
+    quizStorageError = true;
+    return false;
+  }
+}
+
+function updateQuizRepeat() {
+  if (quizMistakes.size === 0) repeatMistakesOnly = false;
+  const quizCards = [...document.querySelectorAll(".quiz-card[data-quiz-id]")];
+  quizCards.forEach((card) => {
+    card.hidden = repeatMistakesOnly && !quizMistakes.has(card.dataset.quizId);
+  });
+  quizRepeatButton.disabled = quizMistakes.size === 0;
+  quizRepeatButton.setAttribute("aria-pressed", String(repeatMistakesOnly));
+  quizRepeatButton.textContent = repeatMistakesOnly ? "Показать все вопросы" : "Повторить вопросы с ошибками";
+  if (quizStorageError) {
+    quizRepeatStatus.textContent = "Не удалось сохранить ошибки для следующего посещения. Повтор на этой странице доступен.";
+  } else if (quizMistakes.size === 0) {
+    quizRepeatStatus.textContent = "Ошибок для повтора пока нет. Если ответить неверно, вопрос появится здесь.";
+  } else if (repeatMistakesOnly) {
+    quizRepeatStatus.textContent = `Для повтора показано вопросов: ${quizMistakes.size}.`;
+  } else {
+    quizRepeatStatus.textContent = `Сохранено вопросов для повтора: ${quizMistakes.size}.`;
+  }
+}
+
+document.querySelectorAll("[data-quiz-check]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const quizId = button.dataset.quizCheck;
+    const selected = document.querySelector(`input[name="${quizId}"]:checked`);
+    const feedback = document.getElementById(`feedback-${quizId}`);
+    const explanation = document.querySelector(`[data-correct-explanation="${quizId}"]`);
+    if (!selected) {
+      feedback.textContent = "Сначала выберите ответ.";
+      explanation.hidden = true;
+      return;
+    }
+
+    if (selected.value === correctQuizAnswers[quizId]) {
+      quizMistakes.delete(quizId);
+      feedback.textContent = "Верно!";
+      explanation.hidden = false;
+      const taskId = quizId === "quiz-improve-practice"
+        ? "practice-improve"
+        : quizId === "quiz-check-practice"
+          ? "practice-check"
+          : null;
+      const taskCheckbox = taskId
+        ? document.querySelector(`[data-task-id="${taskId}"]`)
+        : null;
+      if (taskCheckbox) {
+        taskCheckbox.checked = true;
+        updateProgress();
+      }
+    } else {
+      quizMistakes.add(quizId);
+      feedback.textContent = "Не совсем. Прочитайте объяснение, измените выбор и попробуйте ещё раз.";
+      explanation.hidden = false;
+    }
+    saveQuizMistakes();
+    updateQuizRepeat();
+  });
+});
+
+quizRepeatButton.addEventListener("click", () => {
+  if (quizMistakes.size === 0) return;
+  repeatMistakesOnly = !repeatMistakesOnly;
+  updateQuizRepeat();
+  if (repeatMistakesOnly) {
+    document.querySelector(".quiz-card[data-quiz-id]:not([hidden])")?.scrollIntoView({ block: "center" });
+  }
+});
+
+updateQuizRepeat();
+
+const glossarySearch = document.getElementById("glossary-search");
+const glossaryTerms = [...document.querySelectorAll("[data-glossary-term]")];
+const glossaryCount = document.getElementById("glossary-count");
+const glossaryEmpty = document.getElementById("glossary-empty");
+
+glossarySearch.addEventListener("input", () => {
+  const query = glossarySearch.value.trim().toLocaleLowerCase("ru");
+  let visibleCount = 0;
+  glossaryTerms.forEach((term) => {
+    const matches = term.textContent.toLocaleLowerCase("ru").includes(query);
+    term.hidden = !matches;
+    if (matches) visibleCount += 1;
+  });
+  glossaryEmpty.hidden = visibleCount !== 0;
+  glossaryCount.textContent = query
+    ? `Найдено терминов: ${visibleCount} из ${glossaryTerms.length}.`
+    : "Показаны все термины.";
+});
 
 const publishChecklistStorageKey = "vibecode-publish-checklist";
 const publishChecklistItems = [...document.querySelectorAll("[data-publish-checklist-item]")];
