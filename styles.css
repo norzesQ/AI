@@ -1369,6 +1369,48 @@ a {
   font-size: 13px;
 }
 
+.ai-logo-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding-inline: 18px;
+}
+
+.ai-logo-item {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-family: "Space Grotesk", "Manrope", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ai-logo-item img {
+  width: 48px;
+  height: 48px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(3, 8, 20, 0.18));
+}
+
+.ai-decorative-accent {
+  margin: 24px 0 0;
+  color: #a9a5ff;
+  font-family: "Space Grotesk", "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .assistant-note {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1938,6 +1980,16 @@ a {
 
   .workflow-gallery {
     grid-template-columns: 1fr;
+  }
+
+  .ai-logo-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+    padding-inline: 4px;
+  }
+
+  .ai-decorative-accent {
+    margin-top: 20px;
   }
 
   .assistant-note {
