@@ -1,16 +1,34 @@
 const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector(".nav");
+const menuButtonLabel = menuButton.querySelector(".sr-only");
+
+function setNavigationOpen(isOpen) {
+  navigation.classList.toggle("open", isOpen);
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButtonLabel.textContent = isOpen ? "Закрыть меню" : "Открыть меню";
+}
 
 menuButton.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
+  setNavigationOpen(menuButton.getAttribute("aria-expanded") !== "true");
 });
 
 navigation.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
+    setNavigationOpen(false);
+
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
   });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navigation.classList.contains("open")) {
+    setNavigationOpen(false);
+    menuButton.focus();
+  }
 });
 
 const lessonDetails = {
@@ -158,10 +176,18 @@ document.querySelectorAll("[data-lesson-detail]").forEach((button) => {
     );
 
     lessonModal.showModal();
+    lessonModalClose.focus();
   });
 });
 
 lessonModalClose.addEventListener("click", () => lessonModal.close());
+
+lessonModal.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    lessonModal.close();
+  }
+});
 
 lessonModal.addEventListener("click", (event) => {
   if (event.target === lessonModal) {

@@ -40,6 +40,7 @@
           <a href="#learn">Чему научимся</a>
           <a href="#program">Программа</a>
           <a href="#prompts">Примеры запросов</a>
+          <a href="#troubleshoot">Помощь при ошибках</a>
           <a href="#faq">Вопросы</a>
         </nav>
 
@@ -139,6 +140,33 @@
             </div>
             <p>Один учебный проект растёт от пустой страницы до готового списка книг.</p>
           </div>
+
+          <ol class="course-route" aria-label="Маршрут по курсу">
+            <li>
+              <a href="#setup-guide">
+                <strong>1. Начните с подготовки</strong>
+                <span>Создайте папку и откройте пустую страницу.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#lesson-1">
+                <strong>2. Идите по порядку</strong>
+                <span>Шесть уроков и отметки прогресса.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#prompts">
+                <strong>Примеры запросов</strong>
+                <span>Готовые тексты можно скопировать и использовать.</span>
+              </a>
+            </li>
+            <li>
+              <a href="#troubleshoot">
+                <strong>Что делать при ошибке</strong>
+                <span>Пошаговая помощь, если что-то не работает.</span>
+              </a>
+            </li>
+          </ol>
 
           <section class="setup-guide" id="setup-guide" aria-labelledby="setup-title">
             <div class="setup-heading">
@@ -298,10 +326,10 @@ body {
             </ol>
           </section>
 
-          <div class="course-progress" aria-label="Прогресс курса">
+          <div class="course-progress" role="group" aria-labelledby="progress-heading">
             <div class="progress-row">
-              <span>Прогресс курса</span>
-              <strong id="progress-text">0 из 6 уроков</strong>
+              <span id="progress-heading">Прогресс курса</span>
+              <strong id="progress-text" aria-live="polite" aria-atomic="true">0 из 6 уроков</strong>
             </div>
             <div
               class="progress-track"
@@ -343,6 +371,7 @@ body {
                     <input type="checkbox" data-lesson-id="lesson-1" />
                     <span>Урок выполнен</span>
                   </label>
+                  <a class="lesson-next" href="#lesson-2">Дальше: урок 2 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </article>
@@ -373,6 +402,7 @@ body {
                     <input type="checkbox" data-lesson-id="lesson-2" />
                     <span>Урок выполнен</span>
                   </label>
+                  <a class="lesson-next" href="#lesson-3">Дальше: урок 3 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </article>
@@ -403,6 +433,7 @@ body {
                     <input type="checkbox" data-lesson-id="lesson-3" />
                     <span>Урок выполнен</span>
                   </label>
+                  <a class="lesson-next" href="#lesson-4">Дальше: урок 4 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </article>
@@ -433,6 +464,7 @@ body {
                     <input type="checkbox" data-lesson-id="lesson-4" />
                     <span>Урок выполнен</span>
                   </label>
+                  <a class="lesson-next" href="#lesson-5">Дальше: урок 5 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </article>
@@ -463,6 +495,7 @@ body {
                     <input type="checkbox" data-lesson-id="lesson-5" />
                     <span>Урок выполнен</span>
                   </label>
+                  <a class="lesson-next" href="#lesson-6">Дальше: урок 6 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </article>
@@ -493,6 +526,8 @@ body {
                     <input type="checkbox" data-lesson-id="lesson-6" />
                     <span>Урок выполнен</span>
                   </label>
+                  <a class="lesson-next" href="#prompts">Дальше: примеры запросов <span aria-hidden="true">→</span></a>
+                  <a class="lesson-next" href="#troubleshoot">Нужна помощь при ошибке? <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </article>
@@ -606,45 +641,45 @@ body {
           <div class="accordion">
             <div class="accordion-item">
               <h3>
-                <button type="button" aria-expanded="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-answer-1">
                   Нужно ли уметь программировать?
                   <span aria-hidden="true">+</span>
                 </button>
               </h3>
-              <div class="accordion-content" hidden>
+              <div class="accordion-content" id="faq-answer-1" hidden>
                 <p>Нет. Начинать можно с базовых понятий и готовых примеров. Важно уметь описывать цель и проверять результат.</p>
               </div>
             </div>
             <div class="accordion-item">
               <h3>
-                <button type="button" aria-expanded="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-answer-2">
                   Всегда ли ИИ создаёт правильный код?
                   <span aria-hidden="true">+</span>
                 </button>
               </h3>
-              <div class="accordion-content" hidden>
+              <div class="accordion-content" id="faq-answer-2" hidden>
                 <p>Нет. ИИ может ошибиться или предложить лишнее. Поэтому нужно запускать проект, проверять основные действия и читать ошибки.</p>
               </div>
             </div>
             <div class="accordion-item">
               <h3>
-                <button type="button" aria-expanded="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-answer-3">
                   С чего начать: HTML, CSS или JavaScript?
                   <span aria-hidden="true">+</span>
                 </button>
               </h3>
-              <div class="accordion-content" hidden>
+              <div class="accordion-content" id="faq-answer-3" hidden>
                 <p>Начните с HTML: разметка описывает содержимое. Затем изучите CSS для внешнего вида и JavaScript для действий на странице.</p>
               </div>
             </div>
             <div class="accordion-item">
               <h3>
-                <button type="button" aria-expanded="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-answer-4">
                   Что делать, если ИИ прислал непонятный ответ?
                   <span aria-hidden="true">+</span>
                 </button>
               </h3>
-              <div class="accordion-content" hidden>
+              <div class="accordion-content" id="faq-answer-4" hidden>
                 <p>Попросите объяснить ответ простыми словами и разбить его на шаги. Укажите, что именно осталось непонятным.</p>
               </div>
             </div>
@@ -673,7 +708,12 @@ body {
       </div>
     </footer>
 
-    <dialog class="lesson-modal" id="lesson-modal" aria-labelledby="lesson-modal-title">
+    <dialog
+      class="lesson-modal"
+      id="lesson-modal"
+      aria-labelledby="lesson-modal-title"
+      aria-describedby="lesson-modal-summary"
+    >
       <div class="lesson-modal-inner">
         <button class="lesson-modal-close" type="button" aria-label="Закрыть подробный разбор">
           <span aria-hidden="true">×</span>
