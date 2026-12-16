@@ -43,7 +43,7 @@
           <a href="#faq">Вопросы</a>
         </nav>
 
-        <a class="button button-small nav-button" href="#lesson-1">Начать</a>
+        <a class="button button-small nav-button" href="#setup-guide">Начать</a>
       </div>
     </header>
 
@@ -59,7 +59,7 @@
               — даже если раньше почти не писали код.
             </p>
             <div class="hero-actions">
-              <a class="button" href="#lesson-1">Начать обучение</a>
+              <a class="button" href="#setup-guide">Начать обучение</a>
               <a class="text-link" href="#program">Посмотреть программу <span aria-hidden="true">↓</span></a>
             </div>
             <p class="hero-note">
@@ -139,6 +139,190 @@
             </div>
             <p>Каждый урок заканчивается коротким практическим заданием.</p>
           </div>
+
+          <section class="setup-guide" id="setup-guide" aria-labelledby="setup-title">
+            <div class="setup-heading">
+              <p class="eyebrow">Перед первым уроком · Windows 11</p>
+              <h3 id="setup-title">Подготовка рабочего места для Windows 11</h3>
+              <p>
+                Откроем папку проекта в VS Code, создадим страницу и файл оформления,
+                а затем посмотрим на результат в браузере. Выполняйте шаги по порядку.
+                Подготовка не входит в счётчик шести уроков ниже.
+              </p>
+            </div>
+
+            <ol class="setup-steps">
+              <li class="setup-step">
+                <div class="setup-step-content">
+                  <h4>Создайте папку для проекта</h4>
+                  <p>
+                    В Проводнике Windows выберите место для проекта, например папку
+                    «Документы». Щёлкните правой кнопкой мыши по свободному месту,
+                    выберите «Создать» → «Папку» и назовите её <code>мой-первый-сайт</code>.
+                    Затем откройте VS Code. Если программы ещё нет, установите её с
+                    официального сайта <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">code.visualstudio.com</a>.
+                  </p>
+                  <p class="setup-outcome">
+                    <strong>Что должно быть видно:</strong> VS Code открыт, а папка
+                    проекта есть в Проводнике.
+                  </p>
+                  <p class="setup-tip">
+                    <strong>Если не получается:</strong> выберите простое место, например
+                    «Документы», и короткое имя без дополнительных точек в конце.
+                  </p>
+                </div>
+              </li>
+
+              <li class="setup-step">
+                <div class="setup-step-content">
+                  <h4>Откройте папку в VS Code</h4>
+                  <p>
+                    В VS Code откройте меню <strong>File → Open Folder…</strong>
+                    (в русской версии — «Файл» → «Открыть папку…»). Найдите созданную
+                    папку и подтвердите выбор кнопкой «Выбор папки» или «Открыть» —
+                    название зависит от окна Windows. Если появится вопрос о доверии
+                    к авторам файлов, подтвердите доверие только если это ваша папка
+                    или вы понимаете, откуда взялись её файлы.
+                  </p>
+                  <p class="setup-outcome">
+                    <strong>Что должно быть видно:</strong> название проекта вверху
+                    панели Проводника VS Code слева. Пока в папке нет файлов — это нормально.
+                  </p>
+                  <p class="setup-tip">
+                    <strong>Если папка не видна:</strong> проверьте, что выбрали именно
+                    «мой-первый-сайт», а не папку «Документы» целиком.
+                  </p>
+                </div>
+              </li>
+
+              <li class="setup-step">
+                <div class="setup-step-content">
+                  <h4>Создайте и сохраните два файла</h4>
+                  <p>
+                    Нажмите <kbd>Ctrl</kbd>+<kbd>N</kbd>, чтобы создать новый пустой файл.
+                    Нажмите <kbd>Ctrl</kbd>+<kbd>S</kbd>: появится окно сохранения.
+                    Выберите в нём папку проекта, введите имя <code>index.html</code>
+                    и сохраните. Повторите те же действия для файла
+                    <code>styles.css</code>. Эти имена важны: по первому браузер
+                    открывает страницу, а второй задаёт её оформление.
+                  </p>
+                  <p class="setup-outcome">
+                    <strong>Что должно быть видно:</strong> в панели Проводника VS Code
+                    перечислены <code>index.html</code> и <code>styles.css</code>.
+                  </p>
+                  <p class="setup-tip">
+                    <strong>Если появилось имя с «.txt»:</strong> сохраните файл ещё раз
+                    с точным именем, включая <code>.html</code> или <code>.css</code>.
+                    Проверьте также, что оба файла лежат в папке проекта.
+                  </p>
+                </div>
+              </li>
+
+              <li class="setup-step setup-step-code">
+                <div class="setup-step-content">
+                  <h4>Вставьте пример и сохраните изменения</h4>
+                  <p>
+                    Выберите вкладку <code>index.html</code>, скопируйте в неё первый
+                    пример целиком и нажмите <kbd>Ctrl</kbd>+<kbd>S</kbd>. Затем выберите
+                    вкладку <code>styles.css</code>, вставьте второй пример и тоже
+                    сохраните. В HTML уже указано имя файла стилей — оно должно совпадать.
+                  </p>
+                  <p class="setup-outcome">
+                    <strong>Что должно быть видно:</strong> оба файла содержат текст,
+                    а возле их вкладок нет отметки о несохранённых изменениях.
+                  </p>
+                  <div class="setup-code-grid">
+                    <div class="setup-code">
+                      <p><strong>Файл: index.html</strong></p>
+                      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Мой первый сайт&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Привет, мир!&lt;/h1&gt;
+    &lt;p&gt;Это моя первая веб-страница.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    <div class="setup-code">
+                      <p><strong>Файл: styles.css</strong></p>
+                      <pre><code>* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  color: #20243a;
+  background: #f3f5ff;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 16px;
+  background: white;
+}
+
+h1 {
+  color: #5750c5;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  main {
+    padding: 20px;
+  }
+}</code></pre>
+                    </div>
+                  </div>
+                  <p class="setup-tip">
+                    <strong>Если страница без оформления:</strong> убедитесь, что имя
+                    файла — <code>styles.css</code>, а оба файла находятся в одной папке.
+                    После исправления сохраните их ещё раз.
+                  </p>
+                </div>
+              </li>
+
+              <li class="setup-step">
+                <div class="setup-step-content">
+                  <h4>Откройте терминал и запустите сайт</h4>
+                  <p>
+                    В меню VS Code выберите <strong>Terminal → New Terminal</strong>
+                    (или «Терминал» → «Создать терминал»). Внизу окна появится панель
+                    с приглашением для ввода команд. Убедитесь, что путь в приглашении
+                    заканчивается названием папки проекта. Если видите начало
+                    <code>PS</code>, введите <code>Start-Process .\index.html</code>
+                    и нажмите <kbd>Enter</kbd>. Если приглашение начинается с пути вроде
+                    <code>C:\</code> без <code>PS</code>, введите
+                    <code>start "" index.html</code> и нажмите <kbd>Enter</kbd>.
+                  </p>
+                  <p class="setup-outcome">
+                    <strong>Что должно быть видно:</strong> откроется браузер с заголовком
+                    «Привет, мир!» и текстом «Это моя первая веб-страница.» на светлой карточке.
+                  </p>
+                  <p class="setup-tip">
+                    <strong>Если команда не находит файл:</strong> проверьте путь в
+                    приглашении терминала и что <code>index.html</code> сохранён именно
+                    в папке проекта. В VS Code можно снова выбрать «Файл» → «Открыть папку…»
+                    и открыть нужную папку, затем создать новый терминал. Если браузер
+                    не открылся, сохраните файлы и повторите команду.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </section>
 
           <div class="course-progress" aria-label="Прогресс курса">
             <div class="progress-row">
