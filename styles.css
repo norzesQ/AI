@@ -862,7 +862,7 @@ a {
 }
 
 .section-tint {
-  background: var(--tint);
+  background: transparent;
   position: relative;
   isolation: isolate;
 }
@@ -2028,8 +2028,8 @@ a {
 }
 
 .troubleshoot {
-  background: #1d2743;
-  color: white;
+  background: transparent;
+  color: var(--ink);
 }
 
 .troubleshoot-grid {
@@ -3231,11 +3231,9 @@ a {
 .foundation-course {
   margin: 30px 0 42px;
   padding: clamp(20px, 3vw, 32px);
-  border: 1px solid rgba(139, 134, 255, 0.34);
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(139, 134, 255, 0.09), transparent 35%),
-    rgba(21, 31, 53, 0.76);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .foundation-course > .section-heading {
@@ -3650,17 +3648,7 @@ a {
 }
 
 .hero::after {
-  width: 170px;
-  height: 170px;
-  position: absolute;
-  top: 11%;
-  right: 7%;
-  border: 1px solid rgba(198, 195, 255, 0.13);
-  border-radius: 42px;
-  background: linear-gradient(145deg, rgba(139, 134, 255, 0.07), transparent 65%);
-  content: "";
-  pointer-events: none;
-  transform: rotate(22deg);
+  display: none;
 }
 
 .hero-visual::after {
@@ -3689,18 +3677,7 @@ a {
 }
 
 .section-tint::before {
-  width: 116px;
-  height: 116px;
-  position: absolute;
-  top: 310px;
-  right: 5%;
-  z-index: 0;
-  border: 1px solid rgba(139, 134, 255, 0.12);
-  border-radius: 32px;
-  background: rgba(139, 134, 255, 0.035);
-  content: "";
-  pointer-events: none;
-  transform: rotate(24deg);
+  display: none;
 }
 
 .section-tint > .container {
