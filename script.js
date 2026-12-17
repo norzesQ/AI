@@ -988,7 +988,11 @@ glossarySearch.addEventListener("input", () => {
   const query = glossarySearch.value.trim().toLocaleLowerCase("ru");
   let visibleCount = 0;
   glossaryTerms.forEach((term) => {
-    const matches = term.textContent.toLocaleLowerCase("ru").includes(query);
+    const searchableText = [
+      term.textContent,
+      term.dataset.glossaryAliases || ""
+    ].join(" ").toLocaleLowerCase("ru");
+    const matches = searchableText.includes(query);
     term.hidden = !matches;
     if (matches) visibleCount += 1;
   });
