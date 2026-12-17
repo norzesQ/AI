@@ -240,11 +240,7 @@ a {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 82% 18%, rgba(139, 134, 255, 0.2), transparent 32%),
-    radial-gradient(ellipse at 88% 82%, rgba(101, 214, 181, 0.09), transparent 27%),
-    radial-gradient(ellipse at 12% 100%, rgba(79, 125, 194, 0.06), transparent 32%),
-    linear-gradient(135deg, #10182b 0%, #18243d 72%);
+  background: transparent;
 }
 
 .hero-grid {
@@ -2572,7 +2568,7 @@ a {
 .cta-section {
   padding-block: 58px;
   color: white;
-  background: var(--violet-dark);
+  background: transparent;
 }
 
 .cta {
@@ -2580,6 +2576,9 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 30px;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 18px;
+  background: var(--violet-dark);
 }
 
 .cta .eyebrow {
