@@ -347,18 +347,37 @@ document.querySelectorAll(".accordion button").forEach((button) => {
 });
 
 document.querySelectorAll(".copy-button").forEach((button) => {
+  const originalText = button.textContent;
+  let resetTimer;
+  let actionId = 0;
+
+  const scheduleReset = () => {
+    window.clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => {
+      button.textContent = originalText;
+    }, 1800);
+  };
+
   button.addEventListener("click", async () => {
+    const currentAction = ++actionId;
     const source = document.getElementById(button.dataset.copy);
-    const originalText = button.textContent;
     if (!source) {
       button.textContent = "Текст не найден";
+      scheduleReset();
       return;
     }
 
+    scheduleReset();
     try {
-      await navigator.clipboard.writeText(source.textContent.trim());
-      button.textContent = "Скопировано";
+      const copyRequest = navigator.clipboard.writeText(source.textContent.trim());
+      if (currentAction === actionId) {
+        button.textContent = "Скопировано";
+      }
+      await copyRequest;
     } catch {
+      if (currentAction !== actionId) {
+        return;
+      }
       const temporaryField = document.createElement("textarea");
       temporaryField.value = source.textContent.trim();
       temporaryField.setAttribute("readonly", "");
@@ -376,10 +395,6 @@ document.querySelectorAll(".copy-button").forEach((button) => {
       }
       button.textContent = copied ? "Скопировано" : "Не удалось скопировать";
     }
-
-    window.setTimeout(() => {
-      button.textContent = originalText;
-    }, 1800);
   });
 });
 
