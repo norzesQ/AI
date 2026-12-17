@@ -324,7 +324,8 @@ function updateCourseStageProgress() {
     const progress = link.querySelector("[data-route-progress]");
     const marker = link.querySelector(".route-marker");
     const title = link.querySelector(".route-copy strong").textContent.trim();
-    const goal = link.querySelector(".route-copy small").textContent.trim();
+    const goalElement = link.querySelector(".route-copy small");
+    const goal = goalElement?.textContent.trim();
 
     const progressLabel = `${completed} из ${items.length} ${stage.unit}`;
     progress.textContent = progressLabel;
@@ -333,9 +334,82 @@ function updateCourseStageProgress() {
     link.classList.toggle("route-stage-complete", isComplete);
     link.setAttribute(
       "aria-label",
-      `${title}. ${goal}. Отмечено ${progressLabel}.${isComplete ? " Этап завершён." : ""}`
+      `${title}.${goal ? ` ${goal}.` : ""} Отмечено ${progressLabel}.${isComplete ? " Этап завершён." : ""}`
     );
   });
+
+  const setStageNext = (stageNumber, href, text) => {
+    const link = document.querySelector(`[data-stage-next="${stageNumber}"]`);
+    if (!link) return;
+    link.href = href;
+    link.textContent = text;
+  };
+
+  const setLessonStageNext = (stageNumber, lessonIds) => {
+    const nextLesson = lessonIds
+      .map((lessonId) => lessonCheckboxes.find((checkbox) => checkbox.dataset.lessonId === lessonId))
+      .find((checkbox) => {
+        if (!checkbox) return false;
+        const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === checkbox.dataset.lessonId);
+        return !checkbox.checked || Boolean(relatedTask && !relatedTask.checked);
+      });
+
+    if (nextLesson) {
+      const lessonId = nextLesson.dataset.lessonId;
+      const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === lessonId);
+      const taskIncomplete = nextLesson.checked && relatedTask && !relatedTask.checked;
+      setStageNext(
+        stageNumber,
+        `#${lessonId}`,
+        taskIncomplete
+          ? `Следующий шаг: задание урока ${lessonId.replace(/(?:foundation-|lesson-)/, "")}`
+          : `Следующий шаг: ${lessonNames[lessonId]}`
+      );
+      return true;
+    }
+    return false;
+  };
+
+  if (!setLessonStageNext(1, ["foundation-1", "foundation-2", "foundation-3", "foundation-4", "foundation-5", "foundation-6"])) {
+    setStageNext(1, "#setup-guide", "Следующий шаг: подготовка проекта «Мои книги»");
+  }
+  if (!setLessonStageNext(2, ["foundation-2", "foundation-3", "foundation-4", "foundation-5"])) {
+    setStageNext(2, "#foundation-6", "Следующий шаг: урок 6 · безопасность");
+  }
+  if (!setLessonStageNext(3, ["foundation-6"])) {
+    setStageNext(3, "#setup-guide", "Следующий шаг: подготовка проекта «Мои книги»");
+  }
+  if (!setLessonStageNext(4, ["lesson-1", "lesson-2", "lesson-3", "lesson-4", "lesson-5", "lesson-6"])) {
+    const firstIncompletePractice = ["practice-improve", "practice-check"]
+      .map((taskId) => taskCheckboxes.find((checkbox) => checkbox.dataset.taskId === taskId))
+      .find((checkbox) => checkbox && !checkbox.checked);
+    if (firstIncompletePractice) {
+      setStageNext(
+        4,
+        `#${firstIncompletePractice.dataset.taskId}`,
+        firstIncompletePractice.dataset.taskId === "practice-improve"
+          ? "Следующий шаг: упражнение «Улучши запрос»"
+          : "Следующий шаг: упражнение «Проверь ответ ИИ»"
+      );
+    } else {
+      setStageNext(4, "#practice-lab", "Следующий шаг: повторить итоговую проверку");
+    }
+  }
+
+  const firstIncompletePractice = ["practice-improve", "practice-check"]
+    .map((taskId) => taskCheckboxes.find((checkbox) => checkbox.dataset.taskId === taskId))
+    .find((checkbox) => checkbox && !checkbox.checked);
+  if (firstIncompletePractice) {
+    setStageNext(
+      5,
+      `#${firstIncompletePractice.dataset.taskId}`,
+      firstIncompletePractice.dataset.taskId === "practice-improve"
+        ? "Следующий шаг: упражнение «Улучши запрос»"
+        : "Следующий шаг: упражнение «Проверь ответ ИИ»"
+    );
+  } else {
+    setStageNext(5, "#practice-lab", "Курс завершён · повторить итоговую проверку");
+  }
 
   document.querySelectorAll("[data-stage-progress]").forEach((progress) => {
     const stage = courseStageProgressSelectors[progress.dataset.stageProgress];
@@ -346,6 +420,7 @@ function updateCourseStageProgress() {
     progress.textContent = progressLabel.trim();
     progress.setAttribute("aria-label", `Отмечено ${progressLabel}`);
   });
+
 }
 
 function updateCourseSidenavPosition() {
