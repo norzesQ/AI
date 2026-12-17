@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261217e" />
+    <link rel="stylesheet" href="styles.css?v=20261218a" />
   </head>
   <body>
     <header class="header">
@@ -1462,46 +1462,56 @@ body {
       aria-describedby="lesson-modal-summary"
     >
       <div class="lesson-modal-inner">
-        <button class="lesson-modal-close" type="button" aria-label="Закрыть подробный разбор">
-          <span aria-hidden="true">×</span>
-        </button>
-        <p class="lesson-modal-type" id="lesson-modal-type"></p>
-        <h2 id="lesson-modal-title"></h2>
-        <div class="lesson-modal-grid">
-          <section class="lesson-modal-section">
-            <h3>Разбор</h3>
-            <p id="lesson-modal-summary"></p>
+        <header class="lesson-modal-header">
+          <div>
+            <p class="lesson-modal-type" id="lesson-modal-type"></p>
+            <h2 id="lesson-modal-title"></h2>
+          </div>
+          <button class="lesson-modal-close" type="button" aria-label="Закрыть подробный разбор">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="lesson-modal-content">
+          <div class="lesson-modal-grid">
+            <section class="lesson-modal-section">
+              <h3>Разбор</h3>
+              <p id="lesson-modal-summary"></p>
+            </section>
+            <section class="lesson-modal-section lesson-modal-example">
+              <div class="lesson-modal-example-heading">
+                <h3>Пример запроса</h3>
+                <button class="lesson-modal-copy" type="button" data-copy-example>Скопировать запрос</button>
+              </div>
+              <p id="lesson-modal-example"></p>
+            </section>
+            <section class="lesson-modal-section lesson-modal-files">
+              <h3>Файлы для проверки</h3>
+              <ul id="lesson-modal-files"></ul>
+            </section>
+          </div>
+          <section class="lesson-modal-section lesson-modal-steps">
+            <h3>Что делать по шагам</h3>
+            <ol id="lesson-modal-steps"></ol>
           </section>
-          <section class="lesson-modal-section lesson-modal-example">
-            <h3>Пример запроса</h3>
-            <p id="lesson-modal-example"></p>
+          <div class="lesson-modal-guidance">
+            <section class="lesson-modal-section lesson-modal-result">
+              <h3>Ожидаемый результат</h3>
+              <p id="lesson-modal-result"></p>
+            </section>
+            <section class="lesson-modal-section lesson-modal-help">
+              <h3>Что делать, если не получилось</h3>
+              <p id="lesson-modal-help"></p>
+            </section>
+          </div>
+          <section class="lesson-modal-section lesson-modal-checklist">
+            <h3>Самопроверка</h3>
+            <ul id="lesson-modal-checklist"></ul>
           </section>
-          <section class="lesson-modal-section lesson-modal-files">
-            <h3>Файлы для проверки</h3>
-            <ul id="lesson-modal-files"></ul>
-          </section>
+          <button class="lesson-modal-return" type="button">Вернуться к уроку</button>
         </div>
-        <section class="lesson-modal-section lesson-modal-steps">
-          <h3>Что делать по шагам</h3>
-          <ol id="lesson-modal-steps"></ol>
-        </section>
-        <div class="lesson-modal-guidance">
-          <section class="lesson-modal-section lesson-modal-result">
-            <h3>Ожидаемый результат</h3>
-            <p id="lesson-modal-result"></p>
-          </section>
-          <section class="lesson-modal-section lesson-modal-help">
-            <h3>Что делать, если не получилось</h3>
-            <p id="lesson-modal-help"></p>
-          </section>
-        </div>
-        <section class="lesson-modal-section lesson-modal-checklist">
-          <h3>Самопроверка</h3>
-          <ul id="lesson-modal-checklist"></ul>
-        </section>
       </div>
     </dialog>
 
-    <script src="script.js?v=20261217c"></script>
+    <script src="script.js?v=20261218a"></script>
   </body>
 </html>

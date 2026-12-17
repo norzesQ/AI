@@ -266,11 +266,19 @@ const lessonModalSteps = document.getElementById("lesson-modal-steps");
 const lessonModalResult = document.getElementById("lesson-modal-result");
 const lessonModalHelp = document.getElementById("lesson-modal-help");
 const lessonModalChecklist = document.getElementById("lesson-modal-checklist");
+const lessonModalCopy = lessonModal.querySelector("[data-copy-example]");
+const lessonModalReturn = lessonModal.querySelector(".lesson-modal-return");
+let lessonModalOpener = null;
+let lessonModalLesson = null;
+let lessonModalNavigatingToLesson = false;
 
 document.querySelectorAll("[data-lesson-detail]").forEach((button) => {
   button.addEventListener("click", () => {
     const details = lessonDetails[button.dataset.lessonDetail];
     if (!details) return;
+    lessonModalOpener = button;
+    lessonModalLesson = button.closest(".lesson");
+    lessonModalCopy.textContent = "Скопировать запрос";
 
     lessonModalType.textContent = details.type;
     lessonModalTitle.textContent = details.title;
@@ -307,17 +315,46 @@ document.querySelectorAll("[data-lesson-detail]").forEach((button) => {
 
 lessonModalClose.addEventListener("click", () => lessonModal.close());
 
-lessonModal.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    event.preventDefault();
-    lessonModal.close();
-  }
-});
-
 lessonModal.addEventListener("click", (event) => {
   if (event.target === lessonModal) {
     lessonModal.close();
   }
+});
+
+lessonModalCopy.addEventListener("click", async () => {
+  const text = lessonModalExample.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+  lessonModalCopy.textContent = "Скопировано";
+});
+
+lessonModalReturn.addEventListener("click", () => {
+  const lesson = lessonModalLesson;
+  lessonModalNavigatingToLesson = true;
+  lessonModal.close();
+  if (lesson) {
+    lesson.scrollIntoView({ behavior: "smooth", block: "start" });
+    lesson.setAttribute("tabindex", "-1");
+    lesson.focus({ preventScroll: true });
+  }
+});
+
+lessonModal.addEventListener("close", () => {
+  if (!lessonModalNavigatingToLesson && lessonModalOpener && document.contains(lessonModalOpener)) {
+    lessonModalOpener.focus({ preventScroll: true });
+  }
+  lessonModalNavigatingToLesson = false;
 });
 
 document.querySelectorAll("[data-simulation-toggle]").forEach((button) => {
