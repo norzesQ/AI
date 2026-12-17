@@ -56,33 +56,35 @@
     </header>
 
     <main id="top">
-      <aside class="course-sidenav" aria-label="Карта маршрута обучения">
-        <p>Маршрут обучения</p>
-        <nav aria-label="Пять этапов курса">
-          <p class="route-part-label">1. Основной курс</p>
-          <a href="#foundation-1" data-route-stage="1" aria-current="step">
-            <span class="route-marker" aria-hidden="true">1</span>
-            <span class="route-copy"><strong>Основы ИИ</strong><span class="route-progress" data-route-progress>0 из 1 урока</span></span>
-          </a>
-          <a href="#foundation-2" data-route-stage="2">
-            <span class="route-marker" aria-hidden="true">2</span>
-            <span class="route-copy"><strong>Запросы и проверка</strong><span class="route-progress" data-route-progress>0 из 4 уроков</span></span>
-          </a>
-          <a href="#foundation-6" data-route-stage="3">
-            <span class="route-marker" aria-hidden="true">3</span>
-            <span class="route-copy"><strong>Безопасность</strong><span class="route-progress" data-route-progress>0 из 1 урока</span></span>
-          </a>
-          <p class="route-part-label">2. Практический проект «Мои книги»</p>
-          <a href="#setup-guide" data-route-stage="4">
-            <span class="route-marker" aria-hidden="true">4</span>
-            <span class="route-copy"><strong>Практический проект</strong><span class="route-progress" data-route-progress>0 из 6 уроков</span></span>
-          </a>
-          <a href="#practice-lab" data-route-stage="5">
-            <span class="route-marker" aria-hidden="true">5</span>
-            <span class="route-copy"><strong>Итоговая проверка</strong><span class="route-progress" data-route-progress>0 из 2 заданий</span></span>
-          </a>
-        </nav>
-      </aside>
+      <div class="course-rail">
+        <aside class="course-sidenav" aria-label="Карта маршрута обучения">
+          <p>Маршрут обучения</p>
+          <nav aria-label="Пять этапов курса">
+            <p class="route-part-label">1. Основной курс</p>
+            <a href="#foundation-1" data-route-stage="1" aria-current="step">
+              <span class="route-marker" aria-hidden="true">1</span>
+              <span class="route-copy"><strong>Основы ИИ</strong><span class="route-progress" data-route-progress>0 из 1 урока</span></span>
+            </a>
+            <a href="#foundation-2" data-route-stage="2">
+              <span class="route-marker" aria-hidden="true">2</span>
+              <span class="route-copy"><strong>Запросы и проверка</strong><span class="route-progress" data-route-progress>0 из 4 уроков</span></span>
+            </a>
+            <a href="#foundation-6" data-route-stage="3">
+              <span class="route-marker" aria-hidden="true">3</span>
+              <span class="route-copy"><strong>Безопасность</strong><span class="route-progress" data-route-progress>0 из 1 урока</span></span>
+            </a>
+            <p class="route-part-label">2. Практический проект «Мои книги»</p>
+            <a href="#setup-guide" data-route-stage="4">
+              <span class="route-marker" aria-hidden="true">4</span>
+              <span class="route-copy"><strong>Практический проект</strong><span class="route-progress" data-route-progress>0 из 6 уроков</span></span>
+            </a>
+            <a href="#practice-lab" data-route-stage="5">
+              <span class="route-marker" aria-hidden="true">5</span>
+              <span class="route-copy"><strong>Итоговая проверка</strong><span class="route-progress" data-route-progress>0 из 2 заданий</span></span>
+            </a>
+          </nav>
+        </aside>
+      </div>
       <div class="page-content">
       <section class="hero">
         <div class="container hero-grid">
@@ -471,6 +473,18 @@
             </div>
             <button class="button button-small quiz-repeat-button" id="quiz-repeat" type="button" aria-pressed="false">Повторить вопросы с ошибками</button>
             <p class="quiz-repeat-status" id="quiz-repeat-status" aria-live="polite"></p>
+            <aside class="quiz-repeat-session" id="quiz-repeat-session" aria-labelledby="quiz-repeat-title" hidden>
+              <div class="quiz-repeat-header">
+                <div>
+                  <p class="eyebrow">Повторение ошибок</p>
+                  <h3 id="quiz-repeat-title">Вопросы для повторения</h3>
+                </div>
+                <button class="quiz-repeat-exit" id="quiz-repeat-exit" type="button">Выйти из повторения</button>
+              </div>
+              <p class="quiz-repeat-counter" id="quiz-repeat-counter" aria-live="polite"></p>
+              <div id="quiz-repeat-question"></div>
+              <button class="button button-small" id="quiz-repeat-next" type="button" hidden>Следующий вопрос</button>
+            </aside>
             <aside class="project-review" aria-labelledby="foundation-transition-title">
               <div>
                 <p class="eyebrow">Следующий шаг</p>

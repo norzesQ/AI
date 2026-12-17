@@ -314,27 +314,60 @@ const courseStageProgressSelectors = {
   5: { selectors: ['[data-task-id="practice-improve"]', '[data-task-id="practice-check"]'], unit: "заданий" }
 };
 
+function getLessonState(id) {
+  const lesson = lessonCheckboxes.find((checkbox) => checkbox.dataset.lessonId === id);
+  const task = taskCheckboxes.find((checkbox) => checkbox.dataset.taskId === id);
+  const lessonDone = Boolean(lesson?.checked);
+  const taskDone = Boolean(task?.checked);
+
+  if (!lesson && task) {
+    return { phase: taskDone ? "completed" : "incomplete", lessonDone: false, taskDone };
+  }
+
+  if (!task) {
+    return { phase: lessonDone ? "completed" : "incomplete", lessonDone, taskDone: false };
+  }
+
+  if (lessonDone && taskDone) {
+    return { phase: "completed", lessonDone, taskDone };
+  }
+
+  if (lessonDone !== taskDone) {
+    return { phase: "practice", lessonDone, taskDone };
+  }
+
+  return { phase: "incomplete", lessonDone, taskDone };
+}
+
 function updateCourseStageProgress() {
+  const getItems = (stageNumber) => {
+    const stage = courseStageProgressSelectors[stageNumber];
+    const selectors = stage?.selectors || [];
+    return selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
+  };
+  const getItemId = (item) => item.dataset.lessonId || item.dataset.taskId;
+  const countCompleted = (items) => items.filter((item) => getLessonState(getItemId(item)).phase === "completed").length;
+  const isComplete = (items) => items.length > 0 && countCompleted(items) === items.length;
+
   courseStageLinks.forEach((link) => {
     const stage = courseStageProgressSelectors[link.dataset.routeStage];
-    const selectors = stage?.selectors || [];
-    const items = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
-    const completed = items.filter((item) => item.checked).length;
-    const isComplete = items.length > 0 && completed === items.length;
+    const items = getItems(link.dataset.routeStage);
+    const completed = countCompleted(items);
+    const stageIsComplete = isComplete(items);
     const progress = link.querySelector("[data-route-progress]");
     const marker = link.querySelector(".route-marker");
     const title = link.querySelector(".route-copy strong").textContent.trim();
     const goalElement = link.querySelector(".route-copy small");
     const goal = goalElement?.textContent.trim();
 
-    const progressLabel = `${completed} из ${items.length} ${stage.unit}`;
+    const progressLabel = `${completed} из ${items.length} ${stage?.unit || ""}`;
     progress.textContent = progressLabel;
     progress.setAttribute("aria-label", `Отмечено ${progressLabel}`);
-    marker.textContent = isComplete ? "✓" : link.dataset.routeStage;
-    link.classList.toggle("route-stage-complete", isComplete);
+    marker.textContent = stageIsComplete ? "✓" : link.dataset.routeStage;
+    link.classList.toggle("route-stage-complete", stageIsComplete);
     link.setAttribute(
       "aria-label",
-      `${title}.${goal ? ` ${goal}.` : ""} Отмечено ${progressLabel}.${isComplete ? " Этап завершён." : ""}`
+      `${title}.${goal ? ` ${goal}.` : ""} Отмечено ${progressLabel}.${stageIsComplete ? " Этап завершён." : ""}`
     );
   });
 
@@ -348,20 +381,15 @@ function updateCourseStageProgress() {
   const setLessonStageNext = (stageNumber, lessonIds) => {
     const nextLesson = lessonIds
       .map((lessonId) => lessonCheckboxes.find((checkbox) => checkbox.dataset.lessonId === lessonId))
-      .find((checkbox) => {
-        if (!checkbox) return false;
-        const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === checkbox.dataset.lessonId);
-        return !checkbox.checked || Boolean(relatedTask && !relatedTask.checked);
-      });
+      .find((checkbox) => checkbox && getLessonState(checkbox.dataset.lessonId).phase !== "completed");
 
     if (nextLesson) {
       const lessonId = nextLesson.dataset.lessonId;
-      const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === lessonId);
-      const taskIncomplete = nextLesson.checked && relatedTask && !relatedTask.checked;
+      const state = getLessonState(lessonId);
       setStageNext(
         stageNumber,
         `#${lessonId}`,
-        taskIncomplete
+        state.phase === "practice"
           ? `Следующий шаг: задание урока ${lessonId.replace(/(?:foundation-|lesson-)/, "")}`
           : `Следующий шаг: ${lessonNames[lessonId]}`
       );
@@ -408,14 +436,25 @@ function updateCourseStageProgress() {
         : "Следующий шаг: упражнение «Проверь ответ ИИ»"
     );
   } else {
-    setStageNext(5, "#practice-lab", "Курс завершён · повторить итоговую проверку");
+    const aiBasicsComplete = isComplete(getItems(1)) && isComplete(getItems(2)) && isComplete(getItems(3));
+    const projectLessonsComplete = isComplete(getItems(4));
+    const publishChecklistItems = [...document.querySelectorAll("[data-publish-checklist-item]")];
+    const projectChecklistComplete = publishChecklistItems.length > 0
+      && publishChecklistItems.every((item) => item.checked);
+    const projectComplete = projectLessonsComplete && projectChecklistComplete;
+    if (aiBasicsComplete && projectComplete) {
+      setStageNext(5, "#practice-lab", "Курс завершён · повторить итоговую проверку");
+    } else if (!aiBasicsComplete) {
+      setStageNext(5, "#foundation-1", "Контрольные задания завершены · пройдите основы ИИ");
+    } else {
+      setStageNext(5, "#lesson-1", "Контрольные задания завершены · завершите дополнительный проект");
+    }
   }
 
   document.querySelectorAll("[data-stage-progress]").forEach((progress) => {
     const stage = courseStageProgressSelectors[progress.dataset.stageProgress];
-    const selectors = stage?.selectors || [];
-    const items = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
-    const completed = items.filter((item) => item.checked).length;
+    const items = getItems(progress.dataset.stageProgress);
+    const completed = countCompleted(items);
     const progressLabel = `${completed} из ${items.length} ${stage?.unit || ""}`;
     progress.textContent = progressLabel.trim();
     progress.setAttribute("aria-label", `Отмечено ${progressLabel}`);
@@ -446,10 +485,9 @@ const lessonNames = {
 };
 
 function getFirstIncompleteLesson() {
-  return lessonCheckboxes.find((checkbox) => {
-    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === checkbox.dataset.lessonId);
-    return !checkbox.checked || Boolean(relatedTask && !relatedTask.checked);
-  });
+  return lessonCheckboxes.find((checkbox) =>
+    getLessonState(checkbox.dataset.lessonId).phase !== "completed"
+  );
 }
 
 function updateProjectContinueLink(title, href) {
@@ -459,40 +497,44 @@ function updateProjectContinueLink(title, href) {
 }
 
 function updateContinueLink() {
-  if (!continueTitleText || !continueLink) return;
-
   const firstIncomplete = getFirstIncompleteLesson();
+  let title;
+  let href;
+  let projectTitle;
 
   if (firstIncomplete) {
     const lessonId = firstIncomplete.dataset.lessonId;
-    const relatedTask = taskCheckboxes.find((task) => task.dataset.taskId === lessonId);
-    continueTitleText.textContent = firstIncomplete.checked && relatedTask
+    const state = getLessonState(lessonId);
+    title = state.phase === "practice"
       ? `Задание: ${lessonNames[lessonId].replace(/^Урок \d+ · /, "")}`
       : lessonNames[lessonId];
-    continueLink.href = `#${lessonId}`;
-    updateProjectContinueLink(continueTitleText.textContent, continueLink.href);
-    return;
-  }
-
-  const nextChecklistItem = [...document.querySelectorAll("[data-publish-checklist-item]")]
-    .find((checkbox) => !checkbox.checked);
-  const nextPracticeTask = taskCheckboxes.find((checkbox) =>
-    ["practice-improve", "practice-check"].includes(checkbox.dataset.taskId) && !checkbox.checked
-  );
-
-  if (nextChecklistItem) {
-    continueTitleText.textContent = "Этап 4 · Пройдите чек-лист проекта";
-    continueLink.href = "#publish-checklist-title";
-    updateProjectContinueLink("пройти чек-лист проекта", continueLink.href);
-  } else if (nextPracticeTask) {
-    continueTitleText.textContent = "Этап 5 · Итоговая проверка и повторение";
-    continueLink.href = "#practice-lab";
-    updateProjectContinueLink("повторить итоговые упражнения", continueLink.href);
+    href = `#${lessonId}`;
+    projectTitle = title;
   } else {
-    continueTitleText.textContent = "Курс завершён · материалы доступны для повторения";
-    continueLink.href = "#practice-lab";
-    updateProjectContinueLink("повторить материалы курса", continueLink.href);
+    const nextChecklistItem = [...document.querySelectorAll("[data-publish-checklist-item]")]
+      .find((checkbox) => !checkbox.checked);
+    const nextPracticeTask = taskCheckboxes.find((checkbox) =>
+      ["practice-improve", "practice-check"].includes(checkbox.dataset.taskId) && !checkbox.checked
+    );
+
+    if (nextChecklistItem) {
+      title = "Этап 4 · Пройдите чек-лист проекта";
+      href = "#publish-checklist-title";
+      projectTitle = "пройти чек-лист проекта";
+    } else if (nextPracticeTask) {
+      title = "Этап 5 · Итоговая проверка и повторение";
+      href = "#practice-lab";
+      projectTitle = "повторить итоговые упражнения";
+    } else {
+      title = "Курс завершён · материалы доступны для повторения";
+      href = "#practice-lab";
+      projectTitle = "повторить материалы курса";
+    }
   }
+
+  if (continueTitleText) continueTitleText.textContent = title;
+  if (continueLink) continueLink.href = href;
+  if (projectContinueLink) updateProjectContinueLink(projectTitle, href);
 }
 
 function readProgress() {
@@ -502,16 +544,6 @@ function readProgress() {
   } catch {
     progressStorageNote.textContent = "Браузер не разрешил прочитать прогресс. Отметки будут работать, но не сохранятся.";
     return [];
-  }
-}
-
-function saveProgress(completedIds) {
-  try {
-    localStorage.setItem(progressStorageKey, JSON.stringify(completedIds));
-    return true;
-  } catch {
-    progressStorageNote.textContent = "Браузер не разрешил сохранить прогресс. Отметки пропадут после закрытия или обновления страницы.";
-    return false;
   }
 }
 
@@ -525,22 +557,26 @@ function readTaskProgress() {
   }
 }
 
-function saveTaskProgress(completedIds) {
+function setStoredProgressId(storageKey, id, checked) {
   try {
-    localStorage.setItem(taskStorageKey, JSON.stringify(completedIds));
-    return true;
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const completedIds = Array.isArray(saved)
+      ? saved.filter((item) => typeof item === "string")
+      : [];
+    const nextCompletedIds = checked
+      ? [...new Set([...completedIds, id])]
+      : completedIds.filter((completedId) => completedId !== id);
+    localStorage.setItem(storageKey, JSON.stringify(nextCompletedIds));
   } catch {
-    progressStorageNote.textContent = "Браузер не разрешил сохранить прогресс. Отметки пропадут после закрытия или обновления страницы.";
-    return false;
+    if (storageKey === progressStorageKey || storageKey === taskStorageKey) {
+      progressStorageNote.textContent = "Браузер не разрешил сохранить прогресс. Отметки пропадут после закрытия или обновления страницы.";
+    }
   }
 }
 
 function updateProgress() {
-  const completedIds = lessonCheckboxes
-    .filter((checkbox) => checkbox.checked)
-    .map((checkbox) => checkbox.dataset.lessonId);
   const total = lessonCheckboxes.length;
-  const completed = completedIds.length;
+  const completed = lessonCheckboxes.filter((checkbox) => checkbox.checked).length;
   const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
   const completedTasks = taskCheckboxes
     .filter((checkbox) => checkbox.checked)
@@ -557,32 +593,56 @@ function updateProgress() {
   const firstIncomplete = getFirstIncompleteLesson();
   lessonCheckboxes.forEach((checkbox) => {
     const lesson = checkbox.closest(".lesson");
-    lesson.classList.toggle("lesson-completed", checkbox.checked);
-    lesson.classList.toggle("lesson-current", checkbox === firstIncomplete);
+    const isCompleted = getLessonState(checkbox.dataset.lessonId).phase === "completed";
+    lesson.classList.toggle("lesson-completed", isCompleted);
+    lesson.classList.toggle("lesson-current", checkbox === firstIncomplete && !isCompleted);
   });
 
-  const lessonSaved = saveProgress(completedIds);
-  const tasksSaved = saveTaskProgress(completedTasks);
-  if (lessonSaved && tasksSaved) {
-    progressStorageNote.textContent = "Прогресс хранится только в этом браузере и может пропасть при очистке его данных.";
-  }
   updateContinueLink();
   updateCourseStageProgress();
+}
+
+function handleLessonProgressChange(event) {
+  setStoredProgressId(progressStorageKey, event.currentTarget.dataset.lessonId, event.currentTarget.checked);
+  updateProgress();
+}
+
+function handleTaskProgressChange(event) {
+  setStoredProgressId(taskStorageKey, event.currentTarget.dataset.taskId, event.currentTarget.checked);
+  updateProgress();
 }
 
 const savedProgress = readProgress();
 lessonCheckboxes.forEach((checkbox) => {
   checkbox.checked = savedProgress.includes(checkbox.dataset.lessonId);
-  checkbox.addEventListener("change", updateProgress);
+  checkbox.addEventListener("change", handleLessonProgressChange);
 });
 
 const savedTasks = readTaskProgress();
 taskCheckboxes.forEach((checkbox) => {
   checkbox.checked = savedTasks.includes(checkbox.dataset.taskId);
-  checkbox.addEventListener("change", updateProgress);
+  checkbox.addEventListener("change", handleTaskProgressChange);
 });
 
 updateProgress();
+
+window.addEventListener("storage", (event) => {
+  if (event.key === progressStorageKey || event.key === null) {
+    const progress = readProgress();
+    lessonCheckboxes.forEach((checkbox) => {
+      checkbox.checked = progress.includes(checkbox.dataset.lessonId);
+    });
+  }
+  if (event.key === taskStorageKey || event.key === null) {
+    const taskProgress = readTaskProgress();
+    taskCheckboxes.forEach((checkbox) => {
+      checkbox.checked = taskProgress.includes(checkbox.dataset.taskId);
+    });
+  }
+  if (event.key === progressStorageKey || event.key === taskStorageKey || event.key === null) {
+    updateProgress();
+  }
+});
 
 const quizStorageKey = "vibecode-course-quiz-mistakes-v1";
 const correctQuizAnswers = {
@@ -598,9 +658,15 @@ const correctQuizAnswers = {
 };
 const quizRepeatButton = document.getElementById("quiz-repeat");
 const quizRepeatStatus = document.getElementById("quiz-repeat-status");
+const quizRepeatSession = document.getElementById("quiz-repeat-session");
+const quizRepeatQuestion = document.getElementById("quiz-repeat-question");
+const quizRepeatCounter = document.getElementById("quiz-repeat-counter");
+const quizRepeatNext = document.getElementById("quiz-repeat-next");
+const quizRepeatExit = document.getElementById("quiz-repeat-exit");
 let quizMistakes = new Set();
-let repeatMistakesOnly = false;
 let quizStorageError = false;
+let repeatQueue = [];
+let repeatIndex = 0;
 
 try {
   const savedQuizMistakes = JSON.parse(localStorage.getItem(quizStorageKey));
@@ -624,23 +690,98 @@ function saveQuizMistakes() {
 }
 
 function updateQuizRepeat() {
-  if (quizMistakes.size === 0) repeatMistakesOnly = false;
-  const quizCards = [...document.querySelectorAll(".quiz-card[data-quiz-id]")];
-  quizCards.forEach((card) => {
-    card.hidden = repeatMistakesOnly && !quizMistakes.has(card.dataset.quizId);
-  });
   quizRepeatButton.disabled = quizMistakes.size === 0;
-  quizRepeatButton.setAttribute("aria-pressed", String(repeatMistakesOnly));
-  quizRepeatButton.textContent = repeatMistakesOnly ? "Показать все вопросы" : "Повторить вопросы с ошибками";
+  quizRepeatButton.setAttribute("aria-pressed", String(!quizRepeatSession.hidden));
+  quizRepeatButton.textContent = quizRepeatSession.hidden ? "Повторить вопросы с ошибками" : "Закрыть повторение";
   if (quizStorageError) {
     quizRepeatStatus.textContent = "Не удалось сохранить ошибки для следующего посещения. Повтор на этой странице доступен.";
   } else if (quizMistakes.size === 0) {
     quizRepeatStatus.textContent = "Ошибок для повтора пока нет. Если ответить неверно, вопрос появится здесь.";
-  } else if (repeatMistakesOnly) {
-    quizRepeatStatus.textContent = `Для повтора показано вопросов: ${quizMistakes.size}.`;
   } else {
     quizRepeatStatus.textContent = `Сохранено вопросов для повтора: ${quizMistakes.size}.`;
   }
+}
+
+function closeQuizRepeat({ returnFocus = true } = {}) {
+  quizRepeatSession.hidden = true;
+  quizRepeatQuestion.replaceChildren();
+  repeatQueue = [];
+  repeatIndex = 0;
+  updateQuizRepeat();
+  if (returnFocus) quizRepeatButton.focus();
+}
+
+function renderRepeatQuestion() {
+  const quizId = repeatQueue[repeatIndex];
+  const source = document.querySelector(`.quiz-card[data-quiz-id="${quizId}"]`);
+  if (!source) {
+    closeQuizRepeat();
+    return;
+  }
+
+  const card = source.cloneNode(true);
+  card.removeAttribute("id");
+  card.removeAttribute("hidden");
+  card.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+  card.querySelectorAll("[data-quiz-check]").forEach((button) => {
+    button.removeAttribute("data-quiz-check");
+  });
+
+  const repeatName = `repeat-${repeatIndex}-${quizId}`;
+  card.querySelectorAll("input[type=\"radio\"]").forEach((input) => {
+    input.name = repeatName;
+  });
+  card.querySelectorAll("[data-correct-explanation]").forEach((explanation) => {
+    explanation.hidden = true;
+  });
+  const feedback = card.querySelector(".quiz-feedback");
+  if (feedback) {
+    feedback.textContent = "";
+    feedback.removeAttribute("data-correct");
+  }
+
+  quizRepeatQuestion.replaceChildren(card);
+  quizRepeatCounter.textContent = `Вопрос ${repeatIndex + 1} из ${repeatQueue.length}`;
+  quizRepeatNext.hidden = true;
+  quizRepeatNext.textContent = repeatIndex === repeatQueue.length - 1 ? "Завершить повторение" : "Следующий вопрос";
+
+  const checkButton = card.querySelector("button");
+  checkButton.addEventListener("click", () => {
+    const selected = card.querySelector(`input[name="${repeatName}"]:checked`);
+    if (!selected) {
+      if (feedback) feedback.textContent = "Сначала выберите ответ.";
+      card.querySelector("[data-correct-explanation]").hidden = true;
+      return;
+    }
+
+    const isCorrect = selected.value === correctQuizAnswers[quizId];
+    const explanation = card.querySelector("[data-correct-explanation]");
+    if (feedback) {
+      feedback.dataset.correct = String(isCorrect);
+      feedback.textContent = isCorrect ? "Верно!" : "Не совсем. Выберите другой вариант и проверьте ещё раз.";
+    }
+    explanation.hidden = false;
+    if (isCorrect) {
+      card.querySelector("fieldset").disabled = true;
+      checkButton.disabled = true;
+      quizRepeatNext.hidden = false;
+      quizRepeatNext.focus();
+    }
+  });
+
+  quizRepeatSession.hidden = false;
+  quizRepeatSession.scrollIntoView({ block: "start" });
+  const firstOption = card.querySelector("input[type=\"radio\"]");
+  if (firstOption) firstOption.focus({ preventScroll: true });
+}
+
+function startQuizRepeat() {
+  if (quizMistakes.size === 0) return;
+  repeatQueue = [...quizMistakes];
+  repeatIndex = 0;
+  quizRepeatSession.hidden = false;
+  updateQuizRepeat();
+  renderRepeatQuestion();
 }
 
 document.querySelectorAll("[data-quiz-check]").forEach((button) => {
@@ -691,10 +832,23 @@ document.querySelectorAll("[data-quiz-check]").forEach((button) => {
 
 quizRepeatButton.addEventListener("click", () => {
   if (quizMistakes.size === 0) return;
-  repeatMistakesOnly = !repeatMistakesOnly;
-  updateQuizRepeat();
-  if (repeatMistakesOnly) {
-    document.querySelector(".quiz-card[data-quiz-id]:not([hidden])")?.scrollIntoView({ block: "center" });
+  if (!quizRepeatSession.hidden) {
+    closeQuizRepeat();
+  } else {
+    startQuizRepeat();
+  }
+});
+
+quizRepeatExit.addEventListener("click", () => closeQuizRepeat());
+
+quizRepeatNext.addEventListener("click", () => {
+  if (repeatIndex < repeatQueue.length - 1) {
+    repeatIndex += 1;
+    renderRepeatQuestion();
+  } else {
+    closeQuizRepeat({ returnFocus: false });
+    quizRepeatStatus.textContent = "Повторение завершено.";
+    quizRepeatButton.focus();
   }
 });
 
@@ -735,20 +889,9 @@ function readPublishChecklist() {
   }
 }
 
-function savePublishChecklist(completedIds) {
-  try {
-    localStorage.setItem(publishChecklistStorageKey, JSON.stringify(completedIds));
-  } catch {
-    // The checklist remains usable if browser storage is unavailable.
-  }
-}
-
 function updatePublishChecklist() {
-  const completedIds = publishChecklistItems
-    .filter((checkbox) => checkbox.checked)
-    .map((checkbox) => checkbox.dataset.publishChecklistItem);
   const total = publishChecklistItems.length;
-  const completed = completedIds.length;
+  const completed = publishChecklistItems.filter((checkbox) => checkbox.checked).length;
   const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
 
   publishChecklistCount.textContent = `${completed} из ${total}`;
@@ -762,18 +905,36 @@ function updatePublishChecklist() {
       ? "Отметьте пункты после проверки проекта."
       : `Проверено ${completed} из ${total}. Продолжайте проверку.`;
 
-  savePublishChecklist(completedIds);
   updateContinueLink();
   updateCourseStageProgress();
+}
+
+function handlePublishChecklistChange(event) {
+  setStoredProgressId(
+    publishChecklistStorageKey,
+    event.currentTarget.dataset.publishChecklistItem,
+    event.currentTarget.checked
+  );
+  updatePublishChecklist();
 }
 
 const savedPublishChecklist = readPublishChecklist();
 publishChecklistItems.forEach((checkbox) => {
   checkbox.checked = savedPublishChecklist.includes(checkbox.dataset.publishChecklistItem);
-  checkbox.addEventListener("change", updatePublishChecklist);
+  checkbox.addEventListener("change", handlePublishChecklistChange);
 });
 
 updatePublishChecklist();
+
+window.addEventListener("storage", (event) => {
+  if (event.key === publishChecklistStorageKey || event.key === null) {
+    const publishChecklist = readPublishChecklist();
+    publishChecklistItems.forEach((checkbox) => {
+      checkbox.checked = publishChecklist.includes(checkbox.dataset.publishChecklistItem);
+    });
+    updatePublishChecklist();
+  }
+});
 
 const beginnerTips = [
   "Меняйте только один маленький элемент за раз: так легче понять причину ошибки.",
