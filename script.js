@@ -195,6 +195,18 @@ lessonModal.addEventListener("click", (event) => {
   }
 });
 
+document.querySelectorAll("[data-simulation-toggle]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const exercise = button.closest(".onsite-exercise");
+    const result = exercise?.querySelector("[data-simulation-result]");
+    if (!result) return;
+    const isHidden = result.hidden;
+    result.hidden = !isHidden;
+    button.textContent = isHidden ? "Скрыть учебный пример" : "Показать учебный пример";
+    button.setAttribute("aria-expanded", String(isHidden));
+  });
+});
+
 document.querySelectorAll(".accordion button").forEach((button) => {
   button.addEventListener("click", () => {
     const item = button.closest(".accordion-item");

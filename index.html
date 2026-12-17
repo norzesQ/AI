@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261217" />
   </head>
   <body>
     <header class="header">
@@ -86,11 +86,11 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">Практический курс для начинающих</p>
-            <h1>Научитесь использовать ИИ с пользой и уверенностью</h1>
+            <h1>Используйте ИИ с пользой и уверенностью</h1>
             <p class="hero-description">
-              Разберёмся, что умеет ИИ, научимся задавать ясные вопросы и проверять ответы.
-              Все упражнения проходят здесь, в браузере. А для практики вы постепенно
-              создадите учебный сайт «Мои книги» — без установки дополнительных программ.
+              Разберёмся, что умеет ИИ, научимся задавать ясные запросы и проверять ответы.
+              Вводные упражнения проходят прямо на сайте. Проект «Мои книги» — следующий этап,
+              для него потребуются отдельные программы и настройки.
             </p>
             <div class="hero-actions">
               <a class="button" href="#foundation-course">Начать обучение</a>
@@ -265,6 +265,15 @@
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Придумайте задачу, где вам помог бы ИИ, и решите, как проверить результат.</p>
+                    <div class="onsite-exercise">
+                      <p><strong>Учебный пример прямо на сайте.</strong> Нажмите кнопку, чтобы увидеть заранее подготовленный пример и результат.</p>
+                      <button class="onsite-example-button" type="button" data-simulation-toggle>Показать учебный пример</button>
+                      <div class="onsite-example-result" data-simulation-result hidden>
+                        <p><strong>Пример задачи:</strong> объяснить круговорот воды простыми словами.</p>
+                        <p><strong>Ожидаемый результат:</strong> перечислить испарение, образование облаков и осадки простыми фразами; затем сверить объяснение с учебником.</p>
+                        <p class="simulation-label">Учебная симуляция: ответ подготовлен заранее, он не получен от модели ИИ.</p>
+                      </div>
+                    </div>
                     <label class="lesson-checkbox"><input type="checkbox" data-lesson-id="foundation-1" /><span>Урок пройден</span></label>
                     <label class="lesson-checkbox"><input type="checkbox" data-task-id="foundation-1" /><span>Задание выполнено</span></label>
                     <div class="quiz-card" data-quiz-id="quiz-ai">
@@ -297,6 +306,15 @@
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Попросите объяснить знакомую тему: назовите тему, читателя и удобную форму.</p>
+                    <div class="onsite-exercise">
+                      <p><strong>Учебный пример прямо на сайте.</strong></p>
+                      <button class="onsite-example-button" type="button" data-simulation-toggle>Показать учебный пример</button>
+                      <div class="onsite-example-result" data-simulation-result hidden>
+                        <p><strong>Готовый запрос:</strong> «Объясни фотосинтез ученику 5 класса в трёх пунктах простыми словами».</p>
+                        <p><strong>Ожидаемый результат:</strong> три коротких пункта о том, что из чего образуется и какая роль у света.</p>
+                        <p class="simulation-label">Учебная симуляция: ответ подготовлен заранее, он не получен от модели ИИ.</p>
+                      </div>
+                    </div>
                     <label class="lesson-checkbox"><input type="checkbox" data-lesson-id="foundation-2" /><span>Урок пройден</span></label>
                     <label class="lesson-checkbox"><input type="checkbox" data-task-id="foundation-2" /><span>Задание выполнено</span></label>
                     <div class="quiz-card" data-quiz-id="quiz-prompt">
@@ -326,6 +344,15 @@
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Уточните фразу «Помоги подготовиться», добавив тему, срок и формат.</p>
+                    <div class="onsite-exercise">
+                      <p><strong>Учебный пример прямо на сайте.</strong></p>
+                      <button class="onsite-example-button" type="button" data-simulation-toggle>Показать учебный пример</button>
+                      <div class="onsite-example-result" data-simulation-result hidden>
+                        <p><strong>Готовый запрос:</strong> «Подготовь меня к контрольной по биологии о фотосинтезе: 20 минут, план из трёх пунктов и вопрос для самопроверки».</p>
+                        <p><strong>Ожидаемый результат:</strong> план на три пункта и один вопрос для проверки понимания.</p>
+                        <p class="simulation-label">Учебная симуляция: ответ подготовлен заранее, он не получен от модели ИИ.</p>
+                      </div>
+                    </div>
                     <label class="lesson-checkbox"><input type="checkbox" data-lesson-id="foundation-3" /><span>Урок пройден</span></label>
                     <label class="lesson-checkbox"><input type="checkbox" data-task-id="foundation-3" /><span>Задание выполнено</span></label>
                     <div class="quiz-card" data-quiz-id="quiz-improve">
@@ -384,6 +411,15 @@
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Придумайте безопасный запрос для плана, объяснения или списка идей.</p>
+                    <div class="onsite-exercise">
+                      <p><strong>Учебный пример прямо на сайте.</strong></p>
+                      <button class="onsite-example-button" type="button" data-simulation-toggle>Показать учебный пример</button>
+                      <div class="onsite-example-result" data-simulation-result hidden>
+                        <p><strong>Готовый запрос:</strong> «Составь план уборки комнаты на 30 минут: четыре коротких шага и пять минут на перерыв».</p>
+                        <p><strong>Ожидаемый результат:</strong> четыре коротких шага общей продолжительностью около 25 минут и перерыв на пять минут.</p>
+                        <p class="simulation-label">Учебная симуляция: ответ подготовлен заранее, он не получен от модели ИИ.</p>
+                      </div>
+                    </div>
                     <label class="lesson-checkbox"><input type="checkbox" data-lesson-id="foundation-5" /><span>Урок пройден</span></label>
                     <label class="lesson-checkbox"><input type="checkbox" data-task-id="foundation-5" /><span>Задание выполнено</span></label>
                     <div class="quiz-card" data-quiz-id="quiz-use">
@@ -448,12 +484,14 @@
 
           <section class="setup-guide" id="setup-guide" aria-labelledby="setup-title">
             <div class="setup-heading">
-              <p class="eyebrow">Перед первым уроком · Windows 11</p>
-              <h3 id="setup-title">Подготовка рабочего места для Windows 11</h3>
+              <p class="eyebrow">Начало практического проекта · Windows 11</p>
+              <h3 id="setup-title">Подготовка рабочего места для проекта «Мои книги» на Windows 11</h3>
               <p>
-                Откроем папку проекта «Мои книги», создадим пустую страницу и файл оформления,
+                Только здесь начинается практический проект «Мои книги». Откроем папку проекта,
+                создадим пустую страницу и файл оформления,
                 а затем посмотрим на неё в браузере. Это только стартовая заготовка:
                 содержимое сайта будет появляться постепенно в шести уроках ниже.
+                Для вводных уроков об ИИ программы и настройки ниже не нужны.
                 Подготовка не входит в счётчик уроков.
               </p>
             </div>
@@ -837,7 +875,7 @@ body {
                   <p class="task-label">Практика</p>
                   <p><strong>Попросите ИИ:</strong> проверить файлы и предложить только понятные мелкие исправления.</p>
                   <p><strong>Проверьте файлы:</strong> <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>.</p>
-                  <p class="success"><strong>Готово:</strong> локальные проверки пройдены; сайт подготовлен, но ещё не опубликован.</p>
+                  <p class="success"><strong>Результат проверки:</strong> ученик может проверить и подготовить проект локально; публикация не выполнена автоматически.</p>
                   <label class="lesson-checkbox">
                     <input type="checkbox" data-lesson-id="lesson-6" />
                     <span>Урок выполнен</span>
@@ -889,7 +927,7 @@ body {
               <li><label><input type="checkbox" data-publish-checklist-item="books" /><span>Поле подписано; добавление и удаление книг работают.</span></label></li>
               <li><label><input type="checkbox" data-publish-checklist-item="saving" /><span>Список остаётся после обновления страницы.</span></label></li>
               <li><label><input type="checkbox" data-publish-checklist-item="privacy" /><span>В проекте нет паролей, ключей и личных данных.</span></label></li>
-              <li><label><input type="checkbox" data-publish-checklist-item="local" /><span>Сайт проверен локально; публикация — отдельный шаг.</span></label></li>
+              <li><label><input type="checkbox" data-publish-checklist-item="local" /><span>Проект проверен и подготовлен локально; публикация — отдельный следующий шаг.</span></label></li>
             </ul>
             <p class="publish-checklist-note">
               Отметки сохраняются только в этом браузере. Чек-лист помогает проверить проект,
@@ -1348,6 +1386,6 @@ body {
       </div>
     </dialog>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261217"></script>
   </body>
 </html>

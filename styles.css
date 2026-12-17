@@ -236,7 +236,7 @@ a {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 620px;
+  min-height: 560px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -254,7 +254,7 @@ a {
   grid-template-columns: 0.92fr 1.08fr;
   align-items: center;
   gap: 64px;
-  padding-block: 64px;
+  padding-block: 48px;
 }
 
 .hero-copy,
@@ -275,7 +275,7 @@ a {
 .hero h1 {
   max-width: 620px;
   margin: 0;
-  font-size: clamp(48px, 5.2vw, 72px);
+  font-size: clamp(44px, 4.6vw, 64px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -3.8px;
@@ -1557,6 +1557,36 @@ a {
   padding-top: 12px;
   border-top: 1px solid #46516d;
   color: #d1d7e7;
+}
+
+.onsite-exercise {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid rgba(101, 214, 181, 0.35);
+  border-radius: 9px;
+  background: rgba(101, 214, 181, 0.06);
+}
+
+.onsite-example-button {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--mint);
+  border-radius: 8px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.onsite-example-result {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(101, 214, 181, 0.28);
+}
+
+.onsite-example-result p + p {
+  margin-top: 8px;
 }
 
 .prompt-grid {
@@ -3696,7 +3726,7 @@ a {
   }
 
   .hero {
-    overflow: visible;
+    overflow: hidden;
   }
 
   .hero .container {
@@ -3705,20 +3735,24 @@ a {
 
   .hero-grid {
     grid-template-columns:
-      minmax(0, 0.92fr)
-      minmax(0, 1.28fr);
+      minmax(0, 1.08fr)
+      minmax(0, 1.12fr);
     gap: 28px;
+    padding-block: 32px;
   }
 
   .hero h1 {
-    max-width: 520px;
-    font-size: clamp(44px, 3.8vw, 58px);
+    max-width: 560px;
+    font-size: clamp(40px, 3.2vw, 52px);
     line-height: 1.05;
     letter-spacing: -2.6px;
   }
 
   .hero-description {
-    max-width: 520px;
+    max-width: 560px;
+    margin-block: 18px 22px;
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   #top > .page-content > .troubleshoot {
