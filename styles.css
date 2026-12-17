@@ -1926,12 +1926,17 @@ a {
   grid-template-areas:
     "top top"
     "copy copy"
+    "placeholders placeholders"
     "why why"
     "image image";
   align-content: start;
   gap: 0 14px;
   background: #202b45;
   border-color: #514b85;
+}
+
+.prompt-card-main > .prompt-placeholders {
+  grid-area: placeholders;
 }
 
 .prompt-card-main .prompt-top {
@@ -1999,6 +2004,13 @@ a {
 .prompt-card-main > p {
   grid-area: copy;
   font-size: 17px;
+}
+
+.prompt-card > .prompt-placeholders {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .why-box {
@@ -3531,6 +3543,13 @@ a {
   font-size: 13px;
   line-height: 1.7;
   overflow-wrap: anywhere;
+}
+
+.template-card > .template-placeholders {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .glossary-search {
