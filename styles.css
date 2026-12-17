@@ -2834,6 +2834,50 @@ a {
   color: var(--text);
 }
 
+.prompt-coach {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 20px;
+  border: 1px solid rgba(101, 214, 181, 0.38);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(101, 214, 181, 0.07), transparent 55%),
+    rgba(13, 21, 40, 0.58);
+}
+
+.prompt-coach-heading h3 {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 3vw, 26px);
+}
+
+.prompt-coach-request,
+.prompt-coach-intro {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.prompt-coach-request {
+  padding: 10px 12px;
+  border-left: 2px solid var(--violet);
+  background: rgba(139, 134, 255, 0.08);
+}
+
+.prompt-coach-options {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prompt-coach-options fieldset label {
+  font-size: 13px;
+}
+
+.prompt-coach-options .quiz-explanation {
+  max-width: 760px;
+}
+
 .foundation-card {
   grid-template-columns: minmax(0, 1fr) minmax(290px, 0.72fr);
 }
@@ -3328,9 +3372,69 @@ a {
 }
 
 .desktop-course-route,
-.desktop-route-summary,
-.route-stage-intro {
+.desktop-route-summary {
   display: none;
+}
+
+.route-stage-intro {
+  display: block;
+  margin: 18px 0 22px;
+  padding: 16px 18px;
+  border: 1px solid rgba(139, 134, 255, 0.28);
+  border-left: 3px solid var(--violet);
+  border-radius: 10px;
+  background: rgba(13, 21, 40, 0.38);
+}
+
+.route-stage-intro .eyebrow {
+  margin: 0 0 5px;
+  color: var(--violet);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.route-stage-intro h3 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.route-stage-intro > p:last-of-type {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.stage-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(168, 176, 202, 0.18);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.stage-progress {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+
+.stage-next {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.practice-stage-status {
+  width: 100%;
+  margin: 18px 0 0;
 }
 
 .course-sidenav {
@@ -3445,7 +3549,7 @@ a {
     line-height: 1.35;
   }
 
-  .route-stage-intro > p:last-child {
+  .route-stage-intro > p:last-of-type {
     max-width: 760px;
     margin: 0;
     color: var(--text);

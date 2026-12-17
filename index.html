@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261217b" />
+    <link rel="stylesheet" href="styles.css?v=20261217c" />
   </head>
   <body>
     <header class="header">
@@ -239,7 +239,36 @@
               <p class="simulation-label foundation-simulation-note">Упражнения — учебные симуляции с заранее подготовленными ответами; настоящая модель ИИ не подключена.</p>
               <p class="desktop-route-summary">Этап 1 из 5: генеративный ИИ подбирает вероятный ответ, а не гарантирует факт. Проверяйте важные утверждения и не передавайте личные данные.</p>
             </div>
+            <section class="prompt-coach" aria-labelledby="prompt-coach-title">
+              <div class="prompt-coach-heading">
+                <p class="eyebrow">Мини-упражнение перед уроками</p>
+                <h3 id="prompt-coach-title">Сделаем расплывчатый запрос точнее</h3>
+              </div>
+              <p class="prompt-coach-request"><strong>Исходный запрос:</strong> «Помоги подготовиться»</p>
+              <p class="prompt-coach-intro">Выберите вариант, в котором есть тема, доступное время и желаемый формат плана.</p>
+              <div class="quiz-card prompt-coach-options" data-quiz-id="prompt-coach">
+                <fieldset>
+                  <legend class="sr-only">Варианты уточнённого запроса</legend>
+                  <label><input type="radio" name="prompt-coach" value="a" /> «Помоги подготовиться к контрольной по биологии за 20 минут: дай план из трёх пунктов».</label>
+                  <label><input type="radio" name="prompt-coach" value="b" /> «Помоги подготовиться к чему-нибудь за выходные».</label>
+                  <label><input type="radio" name="prompt-coach" value="c" /> «Дай мне очень длинный ответ про подготовку».</label>
+                </fieldset>
+                <button class="button button-small" type="button" data-quiz-check="prompt-coach">Проверить</button>
+                <p class="quiz-feedback" id="feedback-prompt-coach" aria-live="polite"></p>
+                <p class="quiz-explanation" data-correct-explanation="prompt-coach" hidden>Уточнённый запрос лучше, потому что содержит тему («биология»), доступное время (20 минут) и желаемый формат («план из трёх пунктов»). Из них понятно, какую помощь получить и в каком виде.</p>
+              </div>
+              <p class="simulation-label">Учебная симуляция: варианты и объяснение подготовлены заранее, модель ИИ не подключена.</p>
+            </section>
             <div class="lessons foundation-lessons">
+              <div class="route-stage-intro" data-stage-status="1">
+                <p class="eyebrow">Этап 1 · основы ИИ</p>
+                <h3>Понимайте возможности ИИ и его ограничения</h3>
+                <p>Начните с урока о том, чем ИИ полезен и почему его ответы всё равно нужно проверять.</p>
+                <div class="stage-status">
+                  <span class="stage-progress" data-stage-progress="1">0 из 1 урока</span>
+                  <span class="stage-next">Следующий шаг: урок 2 · хороший запрос</span>
+                </div>
+              </div>
               <article class="lesson" id="foundation-1">
                 <div class="lesson-side"><span class="lesson-number">1</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
@@ -277,10 +306,14 @@
                   </div>
                 </div>
               </article>
-              <div class="route-stage-intro">
+              <div class="route-stage-intro" data-stage-status="2">
                 <p class="eyebrow">Этап 2 · хороший запрос и проверка</p>
                 <h3>Объясните задачу — затем проверьте ответ</h3>
                 <p>В уроках 2–5 вы добавите контекст и формат к просьбе, научитесь уточнять её и проверять важные утверждения. Эти навыки пригодятся, когда будете просить ИИ помочь с проектом.</p>
+                <div class="stage-status">
+                  <span class="stage-progress" data-stage-progress="2">0 из 4 уроков</span>
+                  <span class="stage-next">Следующий шаг: урок 6 · безопасность</span>
+                </div>
               </div>
               <article class="lesson" id="foundation-2">
                 <div class="lesson-side"><span class="lesson-number">2</span><span class="lesson-line"></span></div>
@@ -423,10 +456,14 @@
                   </div>
                 </div>
               </article>
-              <div class="route-stage-intro">
+              <div class="route-stage-intro" data-stage-status="3">
                 <p class="eyebrow">Этап 3 · безопасное использование</p>
                 <h3>Сохраняйте контроль над данными и решениями</h3>
                 <p>Перед запросом уберите личные сведения, а важные советы проверяйте у надёжных источников или специалистов. Так вы сможете применять ИИ, не передавая ему лишнего.</p>
+                <div class="stage-status">
+                  <span class="stage-progress" data-stage-progress="3">0 из 1 урока</span>
+                  <span class="stage-next">Следующий шаг: подготовка проекта «Мои книги»</span>
+                </div>
               </div>
               <article class="lesson" id="foundation-6">
                 <div class="lesson-side"><span class="lesson-number">6</span><span class="lesson-line"></span></div>
@@ -661,10 +698,14 @@ body {
             <a href="#lesson-4">Проект 4</a><a href="#lesson-5">Проект 5</a><a href="#lesson-6">Проект 6</a>
           </nav>
 
-          <div class="route-stage-intro project-stage-intro">
+          <div class="route-stage-intro project-stage-intro" data-stage-status="4">
             <p class="eyebrow">Этап 4 · практика на проекте «Мои книги»</p>
             <h3>Перенесите знания в работающий проект</h3>
             <p>Здесь вы примените ясные запросы и безопасный подход: постепенно добавите содержимое, оформление и действия, а затем проверите проект. Перед первым шагом подготовьте файлы по инструкции ниже.</p>
+            <div class="stage-status">
+              <span class="stage-progress" data-stage-progress="4">0 из 6 уроков</span>
+              <span class="stage-next">Следующий шаг: урок 1 проекта «Мои книги»</span>
+            </div>
           </div>
           <div class="lessons">
             <article class="lesson" id="lesson-1">
@@ -1129,6 +1170,10 @@ body {
             <h2>Потренируйтесь прямо на странице</h2>
             <p>Примеры ниже заранее подготовлены для обучения. Сайт не подключён к настоящей модели ИИ.</p>
             <p class="desktop-route-summary">Этап 5 из 5. После проверки проекта закрепите навыки на двух заданиях: улучшите запрос и проверьте ответ. Ответы подготовлены заранее — это учебная симуляция, а не общение с моделью. Вопросы с ошибками можно повторить выше в курсе.</p>
+            <div class="stage-status practice-stage-status">
+              <span class="stage-progress" data-stage-progress="5">0 из 2 заданий</span>
+              <span class="stage-next">Следующий шаг: упражнение «Улучши запрос»</span>
+            </div>
           </div>
           <div class="practice-grid">
             <article class="practice-card quiz-card" data-quiz-id="quiz-improve-practice">
@@ -1377,6 +1422,6 @@ body {
       </div>
     </dialog>
 
-    <script src="script.js?v=20261217b"></script>
+    <script src="script.js?v=20261217c"></script>
   </body>
 </html>

@@ -336,6 +336,16 @@ function updateCourseStageProgress() {
       `${title}. ${goal}. Отмечено ${progressLabel}.${isComplete ? " Этап завершён." : ""}`
     );
   });
+
+  document.querySelectorAll("[data-stage-progress]").forEach((progress) => {
+    const stage = courseStageProgressSelectors[progress.dataset.stageProgress];
+    const selectors = stage?.selectors || [];
+    const items = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
+    const completed = items.filter((item) => item.checked).length;
+    const progressLabel = `${completed} из ${items.length} ${stage?.unit || ""}`;
+    progress.textContent = progressLabel.trim();
+    progress.setAttribute("aria-label", `Отмечено ${progressLabel}`);
+  });
 }
 
 function updateCourseSidenavPosition() {
@@ -508,7 +518,8 @@ const correctQuizAnswers = {
   "quiz-use": "a",
   "quiz-safety": "b",
   "quiz-improve-practice": "a",
-  "quiz-check-practice": "b"
+  "quiz-check-practice": "b",
+  "prompt-coach": "a"
 };
 const quizRepeatButton = document.getElementById("quiz-repeat");
 const quizRepeatStatus = document.getElementById("quiz-repeat-status");
@@ -591,8 +602,11 @@ document.querySelectorAll("[data-quiz-check]").forEach((button) => {
     } else {
       quizMistakes.add(quizId);
       const correctOption = button.closest(".quiz-card")
-        .querySelector(`input[name="${quizId}"][value="${correctQuizAnswers[quizId]}"]`);
-      feedback.textContent = `Не совсем. Правильный ответ: ${correctOption.closest("label").textContent.trim()} Выберите его и проверьте ещё раз.`;
+        ?.querySelector(`input[name="${quizId}"][value="${correctQuizAnswers[quizId]}"]`);
+      const correctAnswerText = correctOption?.closest("label")?.textContent.trim();
+      feedback.textContent = correctAnswerText
+        ? `Не совсем. Правильный ответ: ${correctAnswerText} Выберите его и проверьте ещё раз.`
+        : "Не совсем. Выберите другой вариант и проверьте ещё раз.";
       explanation.hidden = false;
     }
     saveQuizMistakes();
