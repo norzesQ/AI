@@ -272,6 +272,12 @@ a {
   text-transform: uppercase;
 }
 
+.hero .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+
 .hero h1 {
   max-width: 620px;
   margin: 0;
@@ -294,7 +300,7 @@ a {
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 14px;
 }
 
 .hero-actions .button {
@@ -303,6 +309,18 @@ a {
   font-size: 17px;
   border-radius: 13px;
   box-shadow: 0 14px 32px rgba(105, 98, 217, 0.32);
+}
+
+.hero-actions .button-secondary {
+  border-color: rgba(203, 211, 230, 0.32);
+  color: var(--ink);
+  background: rgba(16, 24, 43, 0.38);
+  box-shadow: none;
+}
+
+.hero-actions .button-secondary:hover {
+  border-color: var(--violet);
+  background: rgba(139, 134, 255, 0.14);
 }
 
 .text-link {
@@ -730,11 +748,18 @@ a {
 
 .learn-card {
   min-height: 250px;
+  display: block;
   padding: 28px 24px 24px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #1a263f;
+  color: inherit;
+  text-decoration: none;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.learn-card:visited {
+  color: inherit;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -942,6 +967,59 @@ a {
 
 .setup-heading > p:last-child {
   margin: 0;
+}
+
+.project-site-stages {
+  margin: 0 0 34px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(168, 176, 202, 0.14);
+}
+
+.project-site-stages h4 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.project-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.project-stage-grid article {
+  min-height: 190px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #202d49;
+}
+
+.project-stage-grid article > span {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  color: var(--violet-dark);
+  background: var(--violet-soft);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.project-stage-grid h5 {
+  margin: 0 0 8px;
+  font-family: "Space Grotesk", "Manrope", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.project-stage-grid p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .setup-steps {
@@ -2290,6 +2368,10 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .project-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .lesson-card {
     grid-template-columns: 1fr 260px;
   }
@@ -2329,6 +2411,10 @@ a {
 
   .nav.open {
     display: flex;
+  }
+
+  .project-stage-grid {
+    grid-template-columns: 1fr;
   }
 
   .nav a {
@@ -4006,5 +4092,202 @@ a {
 @media (min-width: 1101px) and (max-width: 1230px) {
   .troubleshoot .checklist {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Интерактивное сравнение запросов в ноутбуке */
+.window-body.demo-flow {
+  display: block;
+  height: 390px;
+  background: #18243d;
+}
+
+.demo-comparison {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.comparison-stages {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 31% 34% 35%;
+}
+
+.comparison-stages .demo-stage {
+  display: flex;
+  height: 100%;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 18px 14px;
+  border-right: 1px solid #34415e;
+  opacity: 1;
+  background: transparent;
+  font-size: 14px;
+}
+
+.comparison-stages .demo-stage:last-child {
+  border-right: 0;
+}
+
+.comparison-stages .demo-stage:not(:last-child)::after {
+  content: none;
+}
+
+.demo-request-options {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo-request-options legend {
+  margin-bottom: 8px;
+  color: #dfe4f5;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.demo-request-options label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  align-items: start;
+  padding: 8px;
+  border: 1px solid #59658a;
+  border-radius: 8px;
+  background: rgba(13, 21, 40, 0.48);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.demo-request-options input {
+  grid-row: 1 / span 2;
+  margin-top: 3px;
+  accent-color: var(--mint);
+}
+
+.demo-request-options label:has(input:checked) {
+  border-color: var(--mint);
+  background: rgba(101, 214, 181, 0.1);
+}
+
+.demo-request-options small {
+  grid-column: 2;
+  color: #bbc5dc;
+  font-size: 10px;
+}
+
+.demo-answer-card,
+.demo-benefit-card {
+  padding: 12px;
+  border: 1px solid #59658a;
+  border-radius: 9px;
+  color: #202d49;
+  background: #f7f8fc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.demo-benefit-card {
+  border-color: rgba(101, 214, 181, 0.72);
+  background: #edfaf6;
+}
+
+.demo-mobile-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid #34415e;
+  color: #dfe4f5;
+  background: #111a30;
+  font-size: 12px;
+}
+
+.demo-mobile-controls button {
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid #59658a;
+  border-radius: 8px;
+  color: #f3f5ff;
+  background: #202d49;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.demo-mobile-controls [data-demo-prev],
+.demo-mobile-controls [data-demo-next],
+.demo-mobile-controls [data-demo-step] {
+  display: none;
+}
+
+.demo-mobile-controls .demo-replay {
+  justify-self: end;
+  border-color: var(--violet);
+  background: var(--violet-dark);
+}
+
+@media (max-width: 760px) {
+  .window-body.demo-flow {
+    height: 390px;
+  }
+
+  .comparison-stages {
+    display: block;
+  }
+
+  .comparison-stages .demo-stage {
+    display: none;
+    width: 100%;
+    padding: 22px 18px;
+    border-right: 0;
+  }
+
+  .comparison-stages .demo-stage.is-active {
+    display: flex;
+  }
+
+  .comparison-stages .demo-stage,
+  .demo-answer-card,
+  .demo-benefit-card,
+  .demo-request-options,
+  .demo-request-options label,
+  .demo-request-options small,
+  .demo-mobile-controls {
+    font-size: 14px;
+  }
+
+  .demo-request-options legend,
+  .demo-label {
+    font-size: 14px;
+  }
+
+  .demo-request-options small {
+    line-height: 1.35;
+  }
+
+  .demo-answer-card,
+  .demo-benefit-card {
+    width: 100%;
+  }
+
+  .demo-mobile-controls [data-demo-prev],
+  .demo-mobile-controls [data-demo-next],
+  .demo-mobile-controls [data-demo-step] {
+    display: inline-flex;
+  }
+
+  .demo-mobile-controls [data-demo-step] {
+    justify-content: center;
+  }
+
+  .demo-mobile-controls [data-demo-prev],
+  .demo-mobile-controls [data-demo-next],
+  .demo-mobile-controls .demo-replay {
+    min-height: 40px;
   }
 }

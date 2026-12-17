@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261217d" />
+    <link rel="stylesheet" href="styles.css?v=20261217e" />
   </head>
   <body>
     <header class="header">
@@ -46,9 +46,10 @@
 
         <nav class="nav" id="main-nav" aria-label="Главная навигация">
           <a href="#foundation-course">Начать курс</a>
-          <a href="#practice-lab">Практика</a>
+          <a href="#prompts">Конструктор</a>
           <a href="#prompt-library">Шаблоны</a>
-          <a href="#setup-guide">Проект «Мои книги»</a>
+          <a href="#glossary">Словарь</a>
+          <a href="#troubleshoot">Помощь</a>
         </nav>
 
         <a class="button button-small nav-button" href="#foundation-course">Начать</a>
@@ -89,14 +90,14 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Курс для начинающих</p>
-            <h1>Учитесь работать с ИИ — прямо в браузере</h1>
+            <p class="eyebrow">6 уроков для начинающих</p>
+            <h1>Научитесь задавать вопросы ИИ и проверять ответы</h1>
             <p class="hero-description">
-              Основы ИИ изучаются прямо на сайте, и для начала программировать не нужно.
-              Проект «Мои книги» — дополнительный следующий этап, для которого понадобится VS Code.
+              Уточните запрос, сравните ответы и найдите ошибку. Всё в браузере, без программирования
             </p>
             <div class="hero-actions">
-              <a class="button" href="#foundation-1">Начать с урока 1</a>
+              <a class="button" href="#foundation-1">Открыть первый урок</a>
+              <a class="button button-secondary" href="#practice-lab">Попробовать задание</a>
             </div>
           </div>
 
@@ -105,27 +106,47 @@
               <div class="window-bar">
                 <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                 <span>мои-книги · демонстрация</span>
-                <span class="window-status">Запущен</span>
+                <span class="window-status">Интерактивно</span>
               </div>
-              <div class="window-body demo-flow" aria-label="Последовательность: запрос, код, готовая страница">
-                <article class="demo-stage demo-request" data-demo-stage="0">
-                  <p class="demo-label">1. Запрос</p>
-                  <div class="demo-bubble">Сделай карточки для книг</div>
-                </article>
-                <article class="demo-stage demo-code" data-demo-stage="1">
-                  <p class="demo-label">2. Код</p>
-                  <pre aria-label="Пример кода"><code>&lt;article&gt;
-  Мои книги
-&lt;/article&gt;</code></pre>
-                </article>
-                <article class="demo-stage demo-page" data-demo-stage="2">
-                  <p class="demo-label">3. Страница</p>
-                  <div class="demo-page-card">
-                    <span class="demo-page-pill">МОИ КНИГИ</span>
-                    <strong>Что читаю сейчас</strong>
-                    <span class="demo-page-books" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="window-body demo-flow" aria-label="Интерактивное сравнение запросов">
+                <div class="demo-comparison">
+                  <div class="comparison-stages">
+                    <article class="demo-stage demo-request is-active" data-demo-stage="0">
+                      <p class="demo-label">1. Запрос</p>
+                      <fieldset class="demo-request-options">
+                        <legend>Выберите вариант</legend>
+                        <label>
+                          <input type="radio" name="demo-request" value="basic" checked />
+                          <span>Распространённый запрос</span>
+                          <small>«Подбери книги»</small>
+                        </label>
+                        <label>
+                          <input type="radio" name="demo-request" value="refined" />
+                          <span>Уточнённый запрос</span>
+                          <small>«Подбери 3 лёгкие книги для 15-летнего...»</small>
+                        </label>
+                      </fieldset>
+                    </article>
+                    <article class="demo-stage demo-answer" data-demo-stage="1" aria-live="polite">
+                      <p class="demo-label">2. Готовый ответ</p>
+                      <div class="demo-answer-card" data-demo-answer>
+                        Большой общий список: классику и современные книги разных жанров. Без возраста и ваших предпочтений ответ будет шире.
+                      </div>
+                    </article>
+                    <article class="demo-stage demo-benefit" data-demo-stage="2" aria-live="polite">
+                      <p class="demo-label">3. Польза уточнений</p>
+                      <div class="demo-benefit-card" data-demo-benefit>
+                        В расплывчатом запросе не указаны возраст, объём, жанр и цель. Поэтому ИИ приходится угадывать — ответ может не подходить.
+                      </div>
+                    </article>
                   </div>
-                </article>
+                  <div class="demo-mobile-controls" aria-label="Навигация по демонстрации">
+                    <button type="button" data-demo-prev>Назад</button>
+                    <span data-demo-step>Этап 1 из 3</span>
+                    <button type="button" data-demo-next>Далее</button>
+                    <button class="demo-replay" type="button" data-demo-replay>Повторить</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -139,26 +160,26 @@
             <h2>От первых вопросов до собственного проекта</h2>
           </div>
           <div class="learn-grid">
-            <article class="learn-card">
+            <a class="learn-card" href="#foundation-2">
               <span class="number">01</span>
-              <h3>Начать с пустой страницы</h3>
-              <p>Добавите название и описание проекта «Мои книги», не усложняя первый шаг.</p>
-            </article>
-            <article class="learn-card">
+              <h3>Формулирование задачи</h3>
+              <p>Научитесь ясно описывать цель ИИ и получать от него нужный формат ответа.</p>
+            </a>
+            <a class="learn-card" href="#foundation-3">
               <span class="number">02</span>
-              <h3>Добавить книги и оформление</h3>
-              <p>Наполните страницу примерами книг и сделаете карточки удобными для чтения.</p>
-            </article>
-            <article class="learn-card">
+              <h3>Уточнение запроса</h3>
+              <p>Замечайте недостающие детали и делайте расплывчатую просьбу конкретнее.</p>
+            </a>
+            <a class="learn-card" href="#foundation-4">
               <span class="number">03</span>
-              <h3>Добавить работающие действия</h3>
-              <p>Сделаете добавление и удаление книг, а список будет сохраняться в браузере.</p>
-            </article>
-            <article class="learn-card">
+              <h3>Проверка ответа</h3>
+              <p>Проверяйте утверждения ИИ и ищите ошибки по надёжным источникам.</p>
+            </a>
+            <a class="learn-card" href="#foundation-6">
               <span class="number">04</span>
-              <h3>Проверить перед публикацией</h3>
-              <p>Проверите экран телефона, клавиатуру, данные и функции — без фиктивной публикации.</p>
-            </article>
+              <h3>Защита данных</h3>
+              <p>Узнайте, какие сведения нельзя отправлять ИИ и как уменьшить риски утечки.</p>
+            </a>
           </div>
 
           <div class="section-heading beginner-route-heading">
@@ -244,7 +265,7 @@
                 <p>Начните с урока о том, чем ИИ полезен и почему его ответы всё равно нужно проверять.</p>
                 <div class="stage-status">
                   <span class="stage-progress" data-stage-progress="1">0 из 1 урока</span>
-                  <a class="stage-next" data-stage-next="1" href="#foundation-1">Следующий шаг: урок 1 · что такое ИИ</a>
+                  <a class="stage-next" data-stage-next="1" href="#foundation-1">Следующий шаг: урок 1 · Проверить возможности ИИ одним примером</a>
                 </div>
               </div>
               <article class="lesson" id="foundation-1">
@@ -252,12 +273,10 @@
                 <div class="lesson-card foundation-card">
                   <div class="lesson-info">
                     <p class="lesson-type">Урок 1 · Знакомство</p>
-                    <h3>Что такое искусственный интеллект</h3>
-                    <p><strong>Цель:</strong> понять, что ИИ может помогать с текстом, идеями и объяснениями, но иногда ошибается.</p>
-                    <p><strong>Просто:</strong> обычная программа следует заданным правилам. Генеративный ИИ учится на примерах и подбирает вероятный ответ — это не гарантирует, что он верен.</p>
+                    <h3>Проверить возможности ИИ одним примером</h3>
+                    <p><strong>Цель:</strong> назвать полезную задачу ИИ и способ проверить его ответ.</p>
                     <p><strong>Пример:</strong> попросите объяснить круговорот воды простыми словами, затем сравните с учебником.</p>
-                    <p><strong>Подсказка:</strong> считайте ответ черновиком помощника, а не доказанным фактом.</p>
-                    <p><strong>Успех:</strong> вы можете назвать полезную задачу для ИИ и способ проверки результата.</p>
+                    <p><strong>Задание:</strong> предложите задачу ИИ и укажите источник проверки.</p>
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Придумайте задачу, где вам помог бы ИИ, и решите, как проверить результат.</p>
@@ -290,19 +309,17 @@
                 <p>В уроках 2–5 вы добавите контекст и формат к просьбе, научитесь уточнять её и проверять важные утверждения. Эти навыки пригодятся, когда будете просить ИИ помочь с проектом.</p>
                 <div class="stage-status">
                   <span class="stage-progress" data-stage-progress="2">0 из 4 уроков</span>
-                  <a class="stage-next" data-stage-next="2" href="#foundation-3">Следующий шаг: урок 3 · улучшаем запрос</a>
+                  <a class="stage-next" data-stage-next="2" href="#foundation-3">Следующий шаг: урок 3 · Уточнить расплывчатый запрос до плана</a>
                 </div>
               </div>
               <article class="lesson" id="foundation-2">
                 <div class="lesson-side"><span class="lesson-number">2</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
                   <div class="lesson-info">
-                    <p class="lesson-type">Урок 2 · Чёткая просьба</p><h3>Как составить хороший запрос</h3>
-                    <p><strong>Цель:</strong> объяснить ИИ, какая именно помощь нужна.</p>
-                    <p><strong>Просто:</strong> хороший запрос описывает цель, контекст (что происходит), ограничения (чего не делать) и желаемый формат ответа.</p>
+                    <p class="lesson-type">Урок 2 · Чёткая просьба</p><h3>Составить запрос с целью и форматом ответа</h3>
+                    <p><strong>Цель:</strong> получить ответ нужного объёма и вида.</p>
                     <p><strong>Пример:</strong> «Объясни фотосинтез ученику 5 класса в трёх пунктах простыми словами».</p>
-                    <p><strong>Подсказка:</strong> укажите аудиторию, объём и формат, если это важно.</p>
-                    <p><strong>Успех:</strong> из вашего запроса ясны задача и вид ответа.</p>
+                    <p><strong>Задание:</strong> сформулируйте запрос с темой, читателем и форматом.</p>
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Попросите объяснить знакомую тему: назовите тему, читателя и удобную форму.</p>
@@ -333,14 +350,10 @@
                 <div class="lesson-side"><span class="lesson-number">3</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
                   <div class="lesson-info">
-                    <p class="lesson-type">Урок 3 · Улучшаем запрос</p><h3>Как уточнить расплывчатую просьбу</h3>
-                    <p><strong>Цель:</strong> заметить, каких деталей не хватает общей просьбе.</p>
-                    <p><strong>Просто:</strong> «Помоги с учёбой» не уточняет предмет, тему и нужный вид помощи. Добавьте то, что влияет на результат.</p>
-                    <p><strong>До:</strong> «Помоги подготовиться».</p>
-                    <p><strong>После:</strong> «Подготовь меня к контрольной по биологии о фотосинтезе: 20 минут, план из трёх пунктов и вопрос для самопроверки».</p>
-                    <p><strong>Добавили:</strong> цель и тему, контекст контрольной, ограничение по времени и формат плана.</p>
-                    <p><strong>Подсказка:</strong> добавляйте только нужные подробности, а не всё подряд.</p>
-                    <p><strong>Успех:</strong> просьба стала конкретной и выполнимой.</p>
+                    <p class="lesson-type">Урок 3 · Улучшаем запрос</p><h3>Уточнить расплывчатый запрос до плана</h3>
+                    <p><strong>Цель:</strong> превратить общую просьбу в выполнимый запрос с ограничениями.</p>
+                    <p><strong>Пример:</strong> «Подготовь меня к контрольной по биологии о фотосинтезе за 20 минут: план из трёх пунктов и вопрос для самопроверки».</p>
+                    <p><strong>Задание:</strong> уточните «Помоги подготовиться» темой, сроком и форматом.</p>
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Уточните фразу «Помоги подготовиться», добавив тему, срок и формат.</p>
@@ -371,12 +384,10 @@
                 <div class="lesson-side"><span class="lesson-number">4</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
                   <div class="lesson-info">
-                    <p class="lesson-type">Урок 4 · Проверяем</p><h3>Как проверять ответ ИИ</h3>
-                    <p><strong>Цель:</strong> замечать ошибки, пропуски и утверждения без подтверждения.</p>
-                    <p><strong>Просто:</strong> разделите ответ на утверждения. Сверьте важные факты с надёжным источником и проверьте, все ли части вопроса получили ответ.</p>
+                    <p class="lesson-type">Урок 4 · Проверяем</p><h3>Проверить ответ ИИ по надёжному источнику</h3>
+                    <p><strong>Цель:</strong> найти в ответе утверждение и подтвердить его независимым источником.</p>
                     <p><strong>Пример:</strong> если ответ называет столицей Австралии Сидней, проверьте атлас или официальный справочник: столица — Канберра.</p>
-                    <p><strong>Подсказка:</strong> попросите источники, но откройте их сами — ссылка тоже может быть ошибочной.</p>
-                    <p><strong>Успех:</strong> вы нашли неподтверждённое утверждение и указали, чем его проверить.</p>
+                    <p><strong>Задание:</strong> найдите ошибку в учебном ответе и назовите способ проверки.</p>
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Найдите ошибку в учебном ответе и назовите источник для проверки.</p>
@@ -400,14 +411,10 @@
                 <div class="lesson-side"><span class="lesson-number">5</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
                   <div class="lesson-info">
-                    <p class="lesson-type">Урок 5 · Применение</p><h3>ИИ для учёбы и повседневных дел</h3>
-                    <p><strong>Цель:</strong> найти задачи, где ИИ помогает, а решение остаётся за вами.</p>
-                    <p><strong>Просто:</strong> ИИ может иначе объяснить тему, составить план, предложить идеи или помочь отредактировать текст. Попросите объяснить изменения, чтобы учиться, а не только копировать.</p>
-                    <p><strong>До:</strong> «Составь план».</p>
-                    <p><strong>После:</strong> «Составь план уборки комнаты на 30 минут: четыре коротких шага и пять минут на перерыв».</p>
-                    <p><strong>Добавили:</strong> цель, ограничение по времени и формат — короткие шаги с перерывом.</p>
-                    <p><strong>Подсказка:</strong> удалите личные сведения из текста до отправки.</p>
-                    <p><strong>Успех:</strong> вы выбрали полезную задачу и можете сами оценить результат.</p>
+                    <p class="lesson-type">Урок 5 · Применение</p><h3>Составить безопасный план из заданных условий</h3>
+                    <p><strong>Цель:</strong> получить полезный план без личных данных и оценить соответствие условиям.</p>
+                    <p><strong>Пример:</strong> «Составь план уборки комнаты на 30 минут: четыре коротких шага и пять минут на перерыв».</p>
+                    <p><strong>Задание:</strong> создайте запрос для плана или списка идей и проверьте все ограничения.</p>
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Придумайте безопасный запрос для плана, объяснения или списка идей.</p>
@@ -440,19 +447,17 @@
                 <p>Перед запросом уберите личные сведения, а важные советы проверяйте у надёжных источников или специалистов. Так вы сможете применять ИИ, не передавая ему лишнего.</p>
                 <div class="stage-status">
                   <span class="stage-progress" data-stage-progress="3">0 из 1 урока</span>
-                  <a class="stage-next" data-stage-next="3" href="#foundation-6">Следующий шаг: урок 6 · безопасность</a>
+                  <a class="stage-next" data-stage-next="3" href="#foundation-6">Следующий шаг: урок 6 · Удалить личные данные из запроса</a>
                 </div>
               </div>
               <article class="lesson" id="foundation-6">
                 <div class="lesson-side"><span class="lesson-number">6</span><span class="lesson-line"></span></div>
                 <div class="lesson-card foundation-card">
                   <div class="lesson-info">
-                    <p class="lesson-type">Урок 6 · Безопасность</p><h3>Пользуемся ИИ безопасно</h3>
-                    <p><strong>Цель:</strong> беречь личные данные и не доверять важные решения одному ответу ИИ.</p>
-                    <p><strong>Просто:</strong> не отправляйте пароли, банковские и личные сведения. Уважайте авторские права. Медицинские, юридические и финансовые решения проверяйте у специалиста и по надёжным источникам.</p>
+                    <p class="lesson-type">Урок 6 · Безопасность</p><h3>Удалить личные данные из запроса</h3>
+                    <p><strong>Цель:</strong> подготовить запрос без секретов и личных сведений.</p>
                     <p><strong>Пример:</strong> замените имя, адрес и телефон в тексте вымышленными данными перед просьбой его отредактировать.</p>
-                    <p><strong>Подсказка:</strong> если сомневаетесь, не отправляйте эти сведения.</p>
-                    <p><strong>Успех:</strong> вы можете назвать данные, которые нельзя вводить, и ответы, требующие перепроверки.</p>
+                    <p><strong>Задание:</strong> проверьте запрос на пароли, адреса и чужие данные.</p>
                   </div>
                   <div class="task-box">
                     <p class="task-label">Небольшое задание</p><p>Перед отправкой запроса проверьте, нет ли в нём паролей, адресов и чужих личных данных.</p>
@@ -512,6 +517,32 @@
                 Инструкция ниже объясняет, как установить VS Code и подготовить рабочее место.
                 Подготовка не входит в счётчик уроков.
               </p>
+            </div>
+
+            <div class="project-site-stages" aria-labelledby="project-site-stages-title">
+              <h4 id="project-site-stages-title">Этапы создания сайта</h4>
+              <div class="project-stage-grid">
+                <article>
+                  <span>01</span>
+                  <h5>Начать с пустой страницы</h5>
+                  <p>Добавите название и описание проекта «Мои книги», не усложняя первый шаг.</p>
+                </article>
+                <article>
+                  <span>02</span>
+                  <h5>Добавить книги и оформление</h5>
+                  <p>Наполните страницу примерами книг и сделаете карточки удобными для чтения.</p>
+                </article>
+                <article>
+                  <span>03</span>
+                  <h5>Добавить работающие действия</h5>
+                  <p>Сделаете добавление и удаление книг, а список будет сохраняться в браузере.</p>
+                </article>
+                <article>
+                  <span>04</span>
+                  <h5>Проверить перед публикацией</h5>
+                  <p>Проверите экран телефона, клавиатуру, данные и функции — без фиктивной публикации.</p>
+                </article>
+              </div>
             </div>
 
             <ol class="setup-steps">
@@ -694,7 +725,7 @@ body {
             <p>Здесь вы примените ясные запросы и безопасный подход: постепенно добавите содержимое, оформление и действия, а затем проверите проект. Перед первым шагом подготовьте файлы по инструкции ниже.</p>
             <div class="stage-status">
               <span class="stage-progress" data-stage-progress="4">0 из 6 уроков</span>
-              <a class="stage-next" data-stage-next="4" href="#lesson-1">Следующий шаг: урок 1 проекта «Мои книги»</a>
+              <a class="stage-next" data-stage-next="4" href="#lesson-1">Следующий шаг: урок 1 · Добавить заголовок и описание на пустую страницу</a>
             </div>
           </div>
           <div class="lessons">
@@ -706,7 +737,7 @@ body {
               <div class="lesson-card">
                 <div class="lesson-info">
                   <p class="lesson-type">Урок 1 · Основа</p>
-                  <h3>Даём пустой странице имя</h3>
+                  <h3>Добавить заголовок и описание на пустую страницу</h3>
                   <p>
                     В пустой заготовке появляется заголовок «Мои книги» и короткое
                     описание. Пока не добавляем список или действия.
@@ -744,7 +775,7 @@ body {
               <div class="lesson-card">
                 <div class="lesson-info">
                   <p class="lesson-type">Урок 2 · Содержимое</p>
-                  <h3>Добавляем первые книги</h3>
+                  <h3>Вывести три книги с данными в index.html</h3>
                   <p>
                     Добавляем заголовок, короткое описание и три примерные книги.
                     Пока это обычный список без кнопок и действий.
@@ -779,7 +810,7 @@ body {
               <div class="lesson-card">
                 <div class="lesson-info">
                   <p class="lesson-type">Урок 3 · Оформление</p>
-                  <h3>Оформляем страницу и карточки</h3>
+                  <h3>Настроить адаптивные стили карточек</h3>
                   <p>
                     Подбираем цвета, отступы и расположение карточек, чтобы книги было
                     удобно читать и на компьютере, и на телефоне.
@@ -814,7 +845,7 @@ body {
               <div class="lesson-card">
                 <div class="lesson-info">
                   <p class="lesson-type">Урок 4 · Действие</p>
-                  <h3>Добавляем книгу через форму</h3>
+                  <h3>Связать форму и JavaScript для добавления книги</h3>
                   <p>
                     Добавляем подписанное поле и кнопку. Новая книга должна появляться
                     в списке без перезагрузки страницы.
@@ -849,7 +880,7 @@ body {
               <div class="lesson-card">
                 <div class="lesson-info">
                   <p class="lesson-type">Урок 5 · Сохранение</p>
-                  <h3>Сохраняем список после закрытия</h3>
+                  <h3>Сохранить и удалить книги через localStorage</h3>
                   <p>
                     Запоминаем список в этом браузере и добавляем удаление книги.
                     После обновления страницы изменения должны сохраниться.
@@ -884,7 +915,7 @@ body {
               <div class="lesson-card">
                 <div class="lesson-info">
                   <p class="lesson-type">Урок 6 · Финал</p>
-                  <h3>Проверяем готовый проект</h3>
+                  <h3>Проверить проект по критериям перед размещением</h3>
                   <p>
                     Проверяем доступность, работу на телефоне и все действия со списком.
                     Публикация не происходит автоматически.

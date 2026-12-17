@@ -31,10 +31,135 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Arrange the page so the main course comes before the optional project.
+// Nodes are moved instead of recreated to keep their IDs, listeners and
+// local-storage-backed progress controls intact.
+(function arrangeCoursePage() {
+  const pageContent = document.querySelector(".page-content");
+  const program = document.getElementById("program");
+  const foundationCourse = document.getElementById("foundation-course");
+  const practiceLab = document.getElementById("practice-lab");
+  const prompts = document.getElementById("prompts");
+  if (!pageContent || !program || !foundationCourse || !practiceLab || !prompts) return;
+
+  const foundationIntro = foundationCourse.querySelector(":scope > .section-heading");
+  foundationIntro?.remove();
+
+  const foundationTransition = foundationCourse.querySelector(".project-review");
+  if (foundationTransition && foundationTransition.previousElementSibling?.classList.contains("foundation-transition")) {
+    foundationTransition.previousElementSibling.remove();
+  }
+  foundationTransition?.remove();
+
+  // The project is optional and follows the main-course final check.
+  const optionalProject = document.createElement("section");
+  optionalProject.className = "section optional-project";
+  optionalProject.id = "optional-project";
+  const optionalContainer = document.createElement("div");
+  optionalContainer.className = "container";
+  optionalProject.append(optionalContainer);
+
+  [
+    document.getElementById("setup-guide"),
+    document.querySelector(".course-progress"),
+    document.querySelector(".mobile-course-nav"),
+    foundationCourse.querySelector(".project-stage-intro"),
+    foundationCourse.querySelector(":scope > .lessons:not(.foundation-lessons)")
+  ].forEach((node) => {
+    if (node) optionalContainer.append(node);
+  });
+
+  foundationCourse.querySelectorAll(":scope > .publish-checklist, :scope > .project-review").forEach((node) => {
+    optionalContainer.append(node);
+  });
+
+  program.after(practiceLab);
+  practiceLab.after(optionalProject);
+  optionalProject.after(prompts);
+
+  const promptLibrary = practiceLab.querySelector("#prompt-library");
+  const glossary = practiceLab.querySelector("#glossary");
+  promptLibrary?.remove();
+  glossary?.remove();
+  const promptsContainer = prompts.querySelector(".container");
+  promptsContainer?.append(promptLibrary, glossary);
+
+  // Remove duplicate “first steps” navigation; keep the learning summary.
+  document.querySelectorAll(
+    "#learn .desktop-course-route, #learn .course-route, #learn .beginner-route-heading, #learn .beginner-tip"
+  ).forEach((node) => node.remove());
+})();
+
 const lessonDetails = {
+  "foundation-1": {
+    type: "Урок 1 · Знакомство",
+    title: "Проверить возможности ИИ одним примером",
+    summary: "Проверьте полезную задачу ИИ на одном понятном примере.",
+    example: "Попросите объяснить круговорот воды простыми словами, затем сравните объяснение с учебником.",
+    steps: ["Назовите одну задачу, которую ИИ может упростить.", "Получите учебный ответ или используйте подготовленный пример.", "Сопоставьте ключевые утверждения с учебником.", "Запишите способ проверки."],
+    result: "Названы задача ИИ и проверяемый источник.",
+    ifNot: "Уточните тему и используйте небольшой пример.",
+    files: [],
+    checklist: ["Задача названа", "Ответ проверен", "Источник указан"]
+  },
+  "foundation-2": {
+    type: "Урок 2 · Чёткая просьба",
+    title: "Составить запрос с целью и форматом ответа",
+    summary: "Сформулируйте запрос, из которого ясны тема, читатель и формат.",
+    example: "Объясни фотосинтез ученику 5 класса в трёх пунктах простыми словами.",
+    steps: ["Назовите тему.", "Укажите, для кого ответ.", "Задайте объём и формат.", "Проверьте, что все условия видны в запросе."],
+    result: "Запрос содержит тему, аудиторию и формат.",
+    ifNot: "Разделите просьбу на цель, контекст и ограничения.",
+    files: [],
+    checklist: ["Есть тема", "Есть читатель", "Есть формат"]
+  },
+  "foundation-3": {
+    type: "Урок 3 · Улучшаем запрос",
+    title: "Уточнить расплывчатый запрос до плана",
+    summary: "Добавьте к общей просьбе только нужные ограничения.",
+    example: "Подготовь меня к контрольной по биологии о фотосинтезе за 20 минут: план из трёх пунктов и вопрос для самопроверки.",
+    steps: ["Начните с фразы «Помоги подготовиться».", "Добавьте тему.", "Добавьте срок.", "Задайте формат плана."],
+    result: "Получен конкретный запрос с темой, сроком и форматом.",
+    ifNot: "Удалите лишние детали и оставьте то, что меняет ответ.",
+    files: [],
+    checklist: ["Указана тема", "Указан срок", "Указан формат"]
+  },
+  "foundation-4": {
+    type: "Урок 4 · Проверяем",
+    title: "Проверить ответ ИИ по надёжному источнику",
+    summary: "Проверьте спорное утверждение независимо от ИИ.",
+    example: "В утверждении «Столица Австралии — Сидней» проверьте атлас или официальный справочник.",
+    steps: ["Выделите проверяемое утверждение.", "Выберите надёжный источник.", "Сверьте факт.", "Запишите вывод."],
+    result: "Ошибка найдена или факт подтверждён источником.",
+    ifNot: "Проверьте источники по одному и не используйте ссылку, не открывая её.",
+    files: [],
+    checklist: ["Утверждение выделено", "Источник открыт", "Вывод записан"]
+  },
+  "foundation-5": {
+    type: "Урок 5 · Применение",
+    title: "Составить безопасный план из заданных условий",
+    summary: "Получите план и проверьте все заданные ограничения.",
+    example: "Составь план уборки комнаты на 30 минут: четыре коротких шага и пять минут на перерыв.",
+    steps: ["Выберите полезную задачу.", "Укажите цель и ограничения.", "Уберите личные данные.", "Сопоставьте ответ с условиями."],
+    result: "План соответствует времени, числу шагов и отсутствию лишних данных.",
+    ifNot: "Уточните пропущенное ограничение и запросите план заново.",
+    files: [],
+    checklist: ["Задача полезна", "Условия учтены", "Личные данные удалены"]
+  },
+  "foundation-6": {
+    type: "Урок 6 · Безопасность",
+    title: "Удалить личные данные из запроса",
+    summary: "Проверьте запрос на секреты и личные сведения.",
+    example: "Перед редактированием текста замените имя, адрес и телефон вымышленными данными.",
+    steps: ["Найдите пароли и секреты.", "Найдите личные и чужие данные.", "Замените или удалите чувствительные сведения.", "Перепроверьте важные советы по надёжному источнику."],
+    result: "Запрос не содержит паролей и лишних личных данных.",
+    ifNot: "Не отправляйте сомнительные сведения и удалите весь не нужный контекст.",
+    files: [],
+    checklist: ["Нет паролей", "Нет лишних личных данных", "Важные советы перепроверены"]
+  },
   "lesson-1": {
     type: "Урок 1 · Основа",
-    title: "Даём пустой странице имя",
+    title: "Добавить заголовок и описание на пустую страницу",
     summary: "Стартовая страница уже открывается, но внутри неё пока пусто. Добавим только видимый заголовок и короткое описание — это первый небольшой шаг проекта.",
     example: "Я новичок и продолжаю проект «Мои книги». Добавь в index.html внутри пустого main заголовок «Мои книги» и короткое описание «Список книг, которые я читаю». Сохрани текущую структуру. Не добавляй книги, стили, кнопки или JavaScript. Объясни, что изменил.",
     steps: [
@@ -50,7 +175,7 @@ const lessonDetails = {
   },
   "lesson-2": {
     type: "Урок 2 · Содержимое",
-    title: "Добавляем первые книги",
+    title: "Вывести три книги с данными в index.html",
     summary: "Теперь наполним страницу содержимым. Попросите ИИ внести небольшое изменение в существующий index.html, а не создавать другой проект с нуля.",
     example: "Продолжи мой проект «Мои книги». Аккуратно обнови index.html: добавь заголовок страницы, короткое описание и три карточки книг с названием, автором и статусом чтения. Пока это только примерные записи без кнопок и JavaScript. Не удаляй существующий HTML-каркас. Объясни, что изменил.",
     steps: [
@@ -66,7 +191,7 @@ const lessonDetails = {
   },
   "lesson-3": {
     type: "Урок 3 · Оформление",
-    title: "Оформляем страницу и карточки",
+    title: "Настроить адаптивные стили карточек",
     summary: "Добавим стили: читаемые цвета и отступы, карточки книг и удобное расположение на узком экране. HTML остаётся содержимым, а CSS отвечает за внешний вид.",
     example: "Продолжи «Мои книги». Оформи карточки и страницу через styles.css: спокойный фон, контрастный текст, аккуратные отступы. На широком экране карточки могут быть в несколько колонок, на телефоне — одна под другой без прокрутки вбок. Сохрани текущий HTML и не добавляй библиотеки.",
     steps: [
@@ -82,7 +207,7 @@ const lessonDetails = {
   },
   "lesson-4": {
     type: "Урок 4 · Действие",
-    title: "Добавляем книгу через форму",
+    title: "Связать форму и JavaScript для добавления книги",
     summary: "Сделаем первое действие: посетитель вводит название книги, нажимает кнопку и видит новую запись в списке. ИИ должен объяснить, как связаны поле формы и JavaScript.",
     example: "Продолжи «Мои книги». Добавь в index.html подписанное поле «Название книги» и кнопку «Добавить», а в script.js — обработчик, который добавляет введённую книгу в список без перезагрузки. Пустое название не добавляй. Обнови styles.css только если нужно. Не подключай сервер или внешние библиотеки. Укажи, что менять в каждом файле.",
     steps: [
@@ -98,7 +223,7 @@ const lessonDetails = {
   },
   "lesson-5": {
     type: "Урок 5 · Сохранение",
-    title: "Сохраняем список после закрытия",
+    title: "Сохранить и удалить книги через localStorage",
     summary: "Сейчас новые книги исчезнут после обновления страницы. Добавим сохранение в браузере на этом устройстве, чтобы список оставался после перезапуска. Это локальное сохранение, не общий аккаунт и не сервер.",
     example: "Продолжи «Мои книги». Сохраняй список книг в localStorage браузера и загружай его при открытии страницы. Добавь каждой добавленной книге кнопку «Удалить». Сохрани существующие примеры и оформление. Объясни изменения в script.js и как проверить сохранение после обновления страницы. Не отправляй данные в интернет.",
     steps: [
@@ -114,7 +239,7 @@ const lessonDetails = {
   },
   "lesson-6": {
     type: "Урок 6 · Финал",
-    title: "Проверяем готовый проект",
+    title: "Проверить проект по критериям перед размещением",
     summary: "Последний шаг — исправить мелочи, проверить работу с клавиатуры и пройти чек-лист. Мы не публикуем сайт автоматически: публикация — отдельное действие, для которого нужно выбрать настоящий сервис и следовать его инструкции.",
     example: "Проверь мой сайт «Мои книги» по файлам index.html, styles.css и script.js. Не переписывай проект и не добавляй новые функции. Составь список найденных проблем: доступность с клавиатуры, подписи полей, отображение на телефоне, добавление, удаление и сохранение книг. Для каждой проблемы предложи одно небольшое исправление и способ проверить его. Не публикуй сайт и не запрашивай пароли или секреты.",
     steps: [
@@ -470,18 +595,18 @@ function updateCourseSidenavPosition() {
 }
 
 const lessonNames = {
-  "foundation-1": "Урок 1 · Что такое ИИ",
-  "foundation-2": "Урок 2 · Как составить хороший запрос",
-  "foundation-3": "Урок 3 · Как улучшать запрос",
-  "foundation-4": "Урок 4 · Как проверять ответ ИИ",
-  "foundation-5": "Урок 5 · ИИ для учёбы и повседневных дел",
-  "foundation-6": "Урок 6 · Безопасное использование ИИ",
-  "lesson-1": "Урок 1 · Даём пустой странице имя",
-  "lesson-2": "Урок 2 · Добавляем первые книги",
-  "lesson-3": "Урок 3 · Оформляем страницу и карточки",
-  "lesson-4": "Урок 4 · Добавляем книгу через форму",
-  "lesson-5": "Урок 5 · Сохраняем список после закрытия",
-  "lesson-6": "Урок 6 · Проверяем готовый проект"
+  "foundation-1": "Урок 1 · Проверить возможности ИИ одним примером",
+  "foundation-2": "Урок 2 · Составить запрос с целью и форматом ответа",
+  "foundation-3": "Урок 3 · Уточнить расплывчатый запрос до плана",
+  "foundation-4": "Урок 4 · Проверить ответ ИИ по надёжному источнику",
+  "foundation-5": "Урок 5 · Составить безопасный план из заданных условий",
+  "foundation-6": "Урок 6 · Удалить личные данные из запроса",
+  "lesson-1": "Урок 1 · Добавить заголовок и описание на пустую страницу",
+  "lesson-2": "Урок 2 · Вывести три книги с данными в index.html",
+  "lesson-3": "Урок 3 · Настроить адаптивные стили карточек",
+  "lesson-4": "Урок 4 · Связать форму и JavaScript для добавления книги",
+  "lesson-5": "Урок 5 · Сохранить и удалить книги через localStorage",
+  "lesson-6": "Урок 6 · Проверить проект по критериям перед размещением"
 };
 
 function getFirstIncompleteLesson() {
@@ -955,50 +1080,67 @@ nextTipButton.addEventListener("click", () => {
 
 const demoStages = [...document.querySelectorAll("[data-demo-stage]")]
   .map((stage) => stage);
-const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const demoAnswer = document.querySelector("[data-demo-answer]");
+const demoBenefit = document.querySelector("[data-demo-benefit]");
+const demoRequestInputs = [...document.querySelectorAll('input[name="demo-request"]')];
+const demoPrev = document.querySelector("[data-demo-prev]");
+const demoNext = document.querySelector("[data-demo-next]");
+const demoReplay = document.querySelector("[data-demo-replay]");
+const demoStep = document.querySelector("[data-demo-step]");
+const mobileDemoQuery = window.matchMedia("(max-width: 760px)");
 let demoIndex = 0;
-let demoTimer = null;
+
+const demoResults = {
+  basic: {
+    answer: "Большой общий список: классику и современные книги разных жанров. Без возраста и ваших предпочтений ответ будет шире.",
+    benefit: "В расплывчатом запросе не указаны возраст, объём, жанр и цель. Поэтому ИИ приходится угадывать — ответ может не подходить."
+  },
+  refined: {
+    answer: "1. «Маленький принц» — лёгкая притча о дружбе. 2. «Убить пересмешника» — роман о справедливости. 3. «Ночной поезд на Лиссабон» — более сложная история. Уточните, готовы ли читать темы потяжелее.",
+    benefit: "Возраст, число книг, желаемая лёгкость и предпочтение по жанру сузили подбор. Ответ стал конкретнее, а лишний поиск и риск неподходящих рекомендаций уменьшились."
+  }
+};
 
 function showDemoStage(index) {
+  demoIndex = Math.max(0, Math.min(demoStages.length - 1, index));
   demoStages.forEach((stage, stageIndex) => {
-    stage.classList.toggle("is-active", stageIndex === index);
+    stage.classList.toggle("is-active", stageIndex === demoIndex);
   });
-}
-
-function startDemo() {
-  if (reduceMotionQuery.matches || demoStages.length === 0) {
-    showDemoStage(0);
-    return;
+  if (demoStep) {
+    demoStep.textContent = `Этап ${demoIndex + 1} из ${demoStages.length}`;
   }
-  showDemoStage(demoIndex);
-  demoTimer = window.setInterval(() => {
-    demoIndex = (demoIndex + 1) % demoStages.length;
-    showDemoStage(demoIndex);
-  }, 2600);
+  if (demoPrev) demoPrev.disabled = demoIndex === 0;
+  if (demoNext) demoNext.disabled = demoIndex === demoStages.length - 1;
 }
 
-function stopDemo() {
-  if (demoTimer !== null) {
-    window.clearInterval(demoTimer);
-    demoTimer = null;
-  }
+function updateDemoResult(value) {
+  const result = demoResults[value] || demoResults.basic;
+  if (demoAnswer) demoAnswer.textContent = result.answer;
+  if (demoBenefit) demoBenefit.textContent = result.benefit;
 }
 
-reduceMotionQuery.addEventListener?.("change", () => {
-  stopDemo();
-  startDemo();
+demoRequestInputs.forEach((input) => {
+  input.addEventListener("change", () => {
+    if (input.checked) updateDemoResult(input.value);
+  });
 });
 
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    stopDemo();
-  } else {
-    startDemo();
+demoPrev?.addEventListener("click", () => showDemoStage(demoIndex - 1));
+demoNext?.addEventListener("click", () => showDemoStage(demoIndex + 1));
+demoReplay?.addEventListener("click", () => {
+  const basicInput = demoRequestInputs.find((input) => input.value === "basic");
+  if (basicInput) {
+    basicInput.checked = true;
+    updateDemoResult("basic");
   }
+  showDemoStage(0);
+  basicInput?.focus();
 });
 
-startDemo();
+mobileDemoQuery.addEventListener?.("change", () => showDemoStage(0));
+showDemoStage(0);
 
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const heroVisual = document.querySelector(".hero-visual");
 const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 
