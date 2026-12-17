@@ -297,6 +297,14 @@ a {
   gap: 26px;
 }
 
+.hero-actions .button {
+  min-height: 58px;
+  padding-inline: 28px;
+  font-size: 17px;
+  border-radius: 13px;
+  box-shadow: 0 14px 32px rgba(105, 98, 217, 0.32);
+}
+
 .text-link {
   color: #d8def0;
   font-size: 15px;
@@ -2534,6 +2542,10 @@ a {
     align-items: stretch;
     flex-direction: column;
     gap: 16px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
   }
 
   .text-link {

@@ -374,6 +374,8 @@ function updateProjectContinueLink(title, href) {
 }
 
 function updateContinueLink() {
+  if (!continueTitleText || !continueLink) return;
+
   const firstIncomplete = getFirstIncompleteLesson();
 
   if (firstIncomplete) {
