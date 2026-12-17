@@ -1073,10 +1073,12 @@ const beginnerTipText = document.getElementById("beginner-tip-text");
 const nextTipButton = document.getElementById("next-tip-button");
 let currentTipIndex = 0;
 
-nextTipButton.addEventListener("click", () => {
-  currentTipIndex = (currentTipIndex + 1) % beginnerTips.length;
-  beginnerTipText.textContent = beginnerTips[currentTipIndex];
-});
+if (beginnerTipText && nextTipButton) {
+  nextTipButton.addEventListener("click", () => {
+    currentTipIndex = (currentTipIndex + 1) % beginnerTips.length;
+    beginnerTipText.textContent = beginnerTips[currentTipIndex];
+  });
+}
 
 const demoStages = [...document.querySelectorAll("[data-demo-stage]")]
   .map((stage) => stage);
@@ -1230,3 +1232,119 @@ if ("IntersectionObserver" in window && !reduceMotionQuery.matches) {
 
   revealElements.forEach((element) => revealObserver.observe(element));
 }
+
+(function initBooksDemo() {
+  const storageKey = "my-books-demo:v1";
+  const defaultBooks = ["Маленький принц", "Алиса в Стране чудес", "Хоббит"];
+  const form = document.getElementById("books-demo-form");
+  const input = document.getElementById("books-demo-input");
+  const error = document.getElementById("books-demo-error");
+  const list = document.getElementById("books-demo-list");
+  const count = document.getElementById("books-demo-count");
+  const resetButton = document.getElementById("books-demo-reset");
+
+  if (!form || !input || !error || !list || !count || !resetButton) return;
+
+  function loadBooks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved)) {
+        const validBooks = saved.filter((title) => typeof title === "string" && title.trim());
+        return validBooks.map((title) => title.trim());
+      }
+    } catch (storageError) {
+      error.textContent = "Сохранённые данные демо повреждены. Использован начальный список.";
+      error.hidden = false;
+    }
+    return [...defaultBooks];
+  }
+
+  let books = loadBooks();
+
+  function bookWord(number) {
+    const remainder100 = number % 100;
+    const remainder10 = number % 10;
+    if (remainder100 >= 11 && remainder100 <= 14) return "книг";
+    if (remainder10 === 1) return "книга";
+    if (remainder10 >= 2 && remainder10 <= 4) return "книги";
+    return "книг";
+  }
+
+  function saveBooks() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(books));
+    } catch (storageError) {
+      error.textContent = "Не удалось сохранить демо в этом браузере.";
+      error.hidden = false;
+    }
+  }
+
+  function renderBooks() {
+    list.replaceChildren();
+
+    books.forEach((title, index) => {
+      const item = document.createElement("li");
+      item.className = "books-demo-item";
+
+      const titleElement = document.createElement("span");
+      titleElement.className = "books-demo-title";
+      titleElement.textContent = title;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "books-demo-delete";
+      deleteButton.type = "button";
+      deleteButton.textContent = "Удалить";
+      deleteButton.setAttribute("aria-label", `Удалить книгу ${title}`);
+      deleteButton.addEventListener("click", () => {
+        books.splice(index, 1);
+        saveBooks();
+        renderBooks();
+      });
+
+      item.append(titleElement, deleteButton);
+      list.append(item);
+    });
+
+    count.textContent = `${books.length} ${bookWord(books.length)}`;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const title = input.value.trim();
+
+    if (!title) {
+      error.textContent = "Введите название книги.";
+      error.hidden = false;
+      input.focus();
+      return;
+    }
+
+    error.hidden = true;
+    books.push(title);
+    saveBooks();
+    renderBooks();
+    input.value = "";
+    input.focus();
+  });
+
+  input.addEventListener("input", () => {
+    if (input.value.trim()) error.hidden = true;
+  });
+
+  resetButton.addEventListener("click", () => {
+    let resetFailed = false;
+    try {
+      localStorage.removeItem(storageKey);
+    } catch (storageError) {
+      error.textContent = "Не удалось сбросить сохранение демо в этом браузере.";
+      error.hidden = false;
+      resetFailed = true;
+    }
+    books = [...defaultBooks];
+    if (!resetFailed) error.hidden = true;
+    input.value = "";
+    renderBooks();
+  });
+
+  renderBooks();
+})();

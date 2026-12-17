@@ -504,6 +504,28 @@
           </section>
 
           <section class="setup-guide" id="setup-guide" aria-labelledby="setup-title">
+            <section class="books-demo" aria-labelledby="books-demo-title">
+              <div class="books-demo-heading">
+                <p class="eyebrow">Интерактивное демо · до подготовки VS Code</p>
+                <h3 id="books-demo-title">Попробуйте проект «Мои книги»</h3>
+                <p>Добавляйте и удаляйте книги прямо здесь. Демо хранится отдельно от прогресса курса.</p>
+              </div>
+              <form class="books-demo-form" id="books-demo-form" novalidate>
+                <label for="books-demo-input">Название книги</label>
+                <div class="books-demo-controls">
+                  <input id="books-demo-input" name="title" type="text" maxlength="80" autocomplete="off" placeholder="Например, Маленький принц" />
+                  <button class="button button-small" type="submit">Добавить книгу</button>
+                  <button class="books-demo-reset" id="books-demo-reset" type="button">Сбросить демо</button>
+                </div>
+                <p class="books-demo-error" id="books-demo-error" role="alert" hidden>Введите название книги.</p>
+              </form>
+              <div class="books-demo-list-heading">
+                <h4>Моя библиотека</h4>
+                <span id="books-demo-count">0 книг</span>
+              </div>
+              <ul class="books-demo-list" id="books-demo-list" aria-live="polite"></ul>
+            </section>
+
             <div class="setup-heading">
               <p class="eyebrow">2. Практический проект «Мои книги» · следующий этап · Windows 11</p>
               <h3 id="setup-title">Применяем навыки: подготовка рабочего места для проекта «Мои книги»</h3>
@@ -728,6 +750,34 @@ body {
               <a class="stage-next" data-stage-next="4" href="#lesson-1">Следующий шаг: урок 1 · Добавить заголовок и описание на пустую страницу</a>
             </div>
           </div>
+          <section class="prompt-location-guide" aria-labelledby="prompt-location-title">
+            <div class="prompt-location-heading">
+              <p class="eyebrow">Перед первым уроком проекта</p>
+              <h3 id="prompt-location-title">Куда вставлять запрос?</h3>
+              <p>Выберите способ работы. ИИ не получает доступ к вашим локальным файлам только потому, что он открыт в браузере или VS Code: файлы нужно передать или открыть самому.</p>
+            </div>
+            <div class="prompt-location-grid">
+              <article>
+                <h4>1. Обычный чат с ИИ</h4>
+                <ol>
+                  <li>Скопируйте текст нужного урока и запрос ниже в чат.</li>
+                  <li>Передайте контекст: откройте <code>index.html</code> и <code>styles.css</code>, скопируйте нужные части и вставьте их в сообщение. Если ИИ просит файл целиком — приложите его только по своему решению.</li>
+                  <li>Сравните ответ ИИ с вашим кодом и решите, какие изменения нужны.</li>
+                  <li>Вставьте изменения в VS Code вручную, сохраните файлы: <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+                </ol>
+              </article>
+              <article>
+                <h4>2. Помощник внутри VS Code</h4>
+                <ol>
+                  <li>Откройте панель ИИ-помощника в VS Code и вставьте запрос с этого урока.</li>
+                  <li>Передайте контекст явно: откройте нужные файлы и приложите или выберите их в помощнике, если такая возможность есть. Помощник не обязан автоматически видеть папку или читать файлы.</li>
+                  <li>Просмотрите предложенные изменения: проверьте список правок или сравнение «до/после» и не принимайте всё без проверки.</li>
+                  <li>Примените нужные правки вручную или кнопкой помощника, сохраните файл: <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+                </ol>
+              </article>
+            </div>
+            <p class="prompt-location-check"><strong>Проверка в браузере:</strong> сохраните файлы, обновите открытую страницу проекта (<kbd>F5</kbd> или кнопка обновления). Убедитесь, что появился только задуманный уроком результат; проверьте консоль браузера, если что-то не работает.</p>
+          </section>
           <div class="lessons">
             <article class="lesson" id="lesson-1">
               <div class="lesson-side">
