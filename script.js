@@ -84,10 +84,11 @@ document.addEventListener("keydown", (event) => {
   const promptsContainer = prompts.querySelector(".container");
   promptsContainer?.append(promptLibrary, glossary);
 
-  // Keep the single beginner route in the introductory section.
-  document.querySelectorAll(
-    "#learn .beginner-tip"
-  ).forEach((node) => node.remove());
+  // Keep exactly one first-lesson card in the beginner section.
+  const beginnerCards = document.querySelectorAll("#learn .beginner-lesson-card");
+  beginnerCards.forEach((card, index) => {
+    if (index > 0) card.remove();
+  });
 })();
 
 const lessonDetails = {
