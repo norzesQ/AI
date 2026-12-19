@@ -84,9 +84,9 @@ document.addEventListener("keydown", (event) => {
   const promptsContainer = prompts.querySelector(".container");
   promptsContainer?.append(promptLibrary, glossary);
 
-  // Remove duplicate “first steps” navigation; keep the learning summary.
+  // Keep the single beginner route in the introductory section.
   document.querySelectorAll(
-    "#learn .desktop-course-route, #learn .course-route, #learn .beginner-route-heading, #learn .beginner-tip"
+    "#learn .beginner-tip"
   ).forEach((node) => node.remove());
 })();
 
