@@ -105,45 +105,28 @@
             <div class="window">
               <div class="window-bar">
                 <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span>мои-книги · демонстрация</span>
-                <span class="window-status">Интерактивно</span>
+                <span>вайбкод · пример</span>
+                <span class="window-status">Демо</span>
               </div>
-              <div class="window-body demo-flow" aria-label="Интерактивное сравнение запросов">
-                <div class="demo-comparison">
-                  <div class="comparison-stages">
-                    <article class="demo-stage demo-request is-active" data-demo-stage="0">
-                      <p class="demo-label">1. Запрос</p>
-                      <fieldset class="demo-request-options">
-                        <legend>Выберите вариант</legend>
-                        <label>
-                          <input type="radio" name="demo-request" value="basic" checked />
-                          <span>Распространённый запрос</span>
-                          <small>«Подбери книги»</small>
-                        </label>
-                        <label>
-                          <input type="radio" name="demo-request" value="refined" />
-                          <span>Уточнённый запрос</span>
-                          <small>«Подбери 3 лёгкие книги для 15-летнего...»</small>
-                        </label>
-                      </fieldset>
-                    </article>
-                    <article class="demo-stage demo-answer" data-demo-stage="1" aria-live="polite">
-                      <p class="demo-label">2. Готовый ответ</p>
-                      <div class="demo-answer-card" data-demo-answer>
-                        Большой общий список: классику и современные книги разных жанров. Без возраста и ваших предпочтений ответ будет шире.
-                      </div>
-                    </article>
-                    <article class="demo-stage demo-benefit" data-demo-stage="2" aria-live="polite">
-                      <p class="demo-label">3. Польза уточнений</p>
-                      <div class="demo-benefit-card" data-demo-benefit>
-                        В расплывчатом запросе не указаны возраст, объём, жанр и цель. Поэтому ИИ приходится угадывать — ответ может не подходить.
-                      </div>
-                    </article>
+              <div class="window-body demo-flow" aria-label="Пример диалога с ИИ">
+                <div class="demo-chat">
+                  <div class="demo-chat-heading">
+                    <h2>Пример диалога</h2>
+                    <span>Учебная симуляция</span>
                   </div>
-                  <div class="demo-mobile-controls" aria-label="Навигация по демонстрации">
-                    <button type="button" data-demo-prev>Назад</button>
-                    <span data-demo-step>Этап 1 из 3</span>
-                    <button type="button" data-demo-next>Далее</button>
+                  <article class="demo-message demo-message-user" data-demo-message>
+                    <p class="demo-message-label">Вы</p>
+                    <p class="demo-message-text">Подбери три научно-фантастические книги для подростка 15 лет. К каждой добавь автора и короткое объяснение.</p>
+                  </article>
+                  <article class="demo-message demo-message-ai" data-demo-message>
+                    <p class="demo-message-label">Пример ответа ИИ</p>
+                    <ul class="demo-answer-list">
+                      <li>«Марсианин» — Энди Вейр. Выживание на Марсе и научные идеи.</li>
+                      <li>«451° по Фаренгейту» — Рэй Брэдбери. Свобода мысли и цензура.</li>
+                      <li>«Автостопом по галактике» — Дуглас Адамс. Космос и юмор.</li>
+                    </ul>
+                  </article>
+                  <div class="demo-chat-controls">
                     <button class="demo-replay" type="button" data-demo-replay>Повторить</button>
                   </div>
                 </div>

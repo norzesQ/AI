@@ -1156,67 +1156,19 @@ if (beginnerTipText && nextTipButton) {
   });
 }
 
-const demoStages = [...document.querySelectorAll("[data-demo-stage]")]
-  .map((stage) => stage);
-const demoAnswer = document.querySelector("[data-demo-answer]");
-const demoBenefit = document.querySelector("[data-demo-benefit]");
-const demoRequestInputs = [...document.querySelectorAll('input[name="demo-request"]')];
-const demoPrev = document.querySelector("[data-demo-prev]");
-const demoNext = document.querySelector("[data-demo-next]");
 const demoReplay = document.querySelector("[data-demo-replay]");
-const demoStep = document.querySelector("[data-demo-step]");
-const mobileDemoQuery = window.matchMedia("(max-width: 760px)");
-let demoIndex = 0;
+const demoMessages = [...document.querySelectorAll("[data-demo-message]")];
+let demoReplayTimer;
 
-const demoResults = {
-  basic: {
-    answer: "Большой общий список: классику и современные книги разных жанров. Без возраста и ваших предпочтений ответ будет шире.",
-    benefit: "В расплывчатом запросе не указаны возраст, объём, жанр и цель. Поэтому ИИ приходится угадывать — ответ может не подходить."
-  },
-  refined: {
-    answer: "1. «Маленький принц» — лёгкая притча о дружбе. 2. «Убить пересмешника» — роман о справедливости. 3. «Ночной поезд на Лиссабон» — более сложная история. Уточните, готовы ли читать темы потяжелее.",
-    benefit: "Возраст, число книг, желаемая лёгкость и предпочтение по жанру сузили подбор. Ответ стал конкретнее, а лишний поиск и риск неподходящих рекомендаций уменьшились."
-  }
-};
-
-function showDemoStage(index) {
-  demoIndex = Math.max(0, Math.min(demoStages.length - 1, index));
-  demoStages.forEach((stage, stageIndex) => {
-    stage.classList.toggle("is-active", stageIndex === demoIndex);
-  });
-  if (demoStep) {
-    demoStep.textContent = `Этап ${demoIndex + 1} из ${demoStages.length}`;
-  }
-  if (demoPrev) demoPrev.disabled = demoIndex === 0;
-  if (demoNext) demoNext.disabled = demoIndex === demoStages.length - 1;
-}
-
-function updateDemoResult(value) {
-  const result = demoResults[value] || demoResults.basic;
-  if (demoAnswer) demoAnswer.textContent = result.answer;
-  if (demoBenefit) demoBenefit.textContent = result.benefit;
-}
-
-demoRequestInputs.forEach((input) => {
-  input.addEventListener("change", () => {
-    if (input.checked) updateDemoResult(input.value);
-  });
-});
-
-demoPrev?.addEventListener("click", () => showDemoStage(demoIndex - 1));
-demoNext?.addEventListener("click", () => showDemoStage(demoIndex + 1));
 demoReplay?.addEventListener("click", () => {
-  const basicInput = demoRequestInputs.find((input) => input.value === "basic");
-  if (basicInput) {
-    basicInput.checked = true;
-    updateDemoResult("basic");
-  }
-  showDemoStage(0);
-  basicInput?.focus();
+  window.clearTimeout(demoReplayTimer);
+  demoMessages.forEach((message) => message.classList.remove("is-replaying"));
+  demoMessages[0]?.offsetWidth;
+  demoMessages.forEach((message) => message.classList.add("is-replaying"));
+  demoReplayTimer = window.setTimeout(() => {
+    demoMessages.forEach((message) => message.classList.remove("is-replaying"));
+  }, 1100);
 });
-
-mobileDemoQuery.addEventListener?.("change", () => showDemoStage(0));
-showDemoStage(0);
 
 const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const heroVisual = document.querySelector(".hero-visual");
