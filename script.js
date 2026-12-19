@@ -2,6 +2,21 @@ const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector(".nav");
 const menuButtonLabel = menuButton.querySelector(".sr-only");
 
+const workModeButtons = [...document.querySelectorAll("[data-work-mode]")];
+const workModePanels = [...document.querySelectorAll("[data-work-panel]")];
+
+workModeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedMode = button.dataset.workMode;
+    workModeButtons.forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    workModePanels.forEach((panel) => {
+      panel.hidden = panel.dataset.workPanel !== selectedMode;
+    });
+  });
+});
+
 function setNavigationOpen(isOpen) {
   navigation.classList.toggle("open", isOpen);
   menuButton.setAttribute("aria-expanded", String(isOpen));

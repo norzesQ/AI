@@ -524,6 +524,43 @@
               </p>
             </div>
 
+            <section class="work-mode" aria-labelledby="work-mode-title">
+              <div class="work-mode-heading">
+                <h4 id="work-mode-title">Как работать с ИИ над проектом</h4>
+                <p>Выберите удобный способ. В любом варианте сначала откройте папку <code>мои-книги</code> в редакторе.</p>
+              </div>
+              <div class="work-mode-switch" role="group" aria-label="Способ работы с ИИ">
+                <button type="button" data-work-mode="codex" aria-pressed="true">Codex в VS Code</button>
+                <button type="button" data-work-mode="cursor" aria-pressed="false">Cursor</button>
+                <button type="button" data-work-mode="manual" aria-pressed="false">Вручную с кодом</button>
+              </div>
+              <div class="work-mode-panel" data-work-panel="codex">
+                <ol>
+                  <li>В VS Code выберите <strong>Файл → Открыть папку…</strong> и откройте <code>мои-книги</code>.</li>
+                  <li>Откройте панель Codex и выберите режим работы с проектом, если он доступен.</li>
+                  <li>Вставьте запрос из урока; уточните, какие файлы нужно изменить и что должно получиться.</li>
+                  <li>Просмотрите предложенные изменения или сравнение файлов, сохраните нужное и откройте <code>index.html</code> в браузере для проверки.</li>
+                </ol>
+              </div>
+              <div class="work-mode-panel" data-work-panel="cursor" hidden>
+                <ol>
+                  <li>В Cursor откройте <strong>File → Open Folder…</strong> и выберите <code>мои-книги</code>.</li>
+                  <li>Откройте чат или режим Agent в Cursor.</li>
+                  <li>Вставьте запрос из урока и приложите нужные файлы или укажите их имена.</li>
+                  <li>Проверьте предложенный diff, примите нужные правки и сохраните файлы; затем откройте <code>index.html</code> в браузере.</li>
+                </ol>
+              </div>
+              <div class="work-mode-panel" data-work-panel="manual" hidden>
+                <ol>
+                  <li>Откройте папку <code>мои-книги</code> в VS Code или другом редакторе кода.</li>
+                  <li>Передайте запрос в обычный чат ИИ, добавив код нужного файла или приложив файл.</li>
+                  <li>Сравните ответ с текущим кодом и перенесите выбранные изменения в редактор.</li>
+                  <li>Сохраните файл и откройте <code>index.html</code> в браузере; проверьте результат и исправьте замеченные ошибки.</li>
+                </ol>
+              </div>
+              <p class="work-mode-note">Названия панелей и доступность функций зависят от установленного расширения, его настроек и версии редактора.</p>
+            </section>
+
             <div class="project-site-stages" aria-labelledby="project-site-stages-title">
               <h4 id="project-site-stages-title">Этапы создания сайта</h4>
               <div class="project-stage-grid">

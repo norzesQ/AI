@@ -1162,6 +1162,73 @@ a {
   margin: 0;
 }
 
+.work-mode {
+  margin: 0 0 30px;
+  padding: 18px;
+  border: 1px solid rgba(168, 176, 202, 0.22);
+  border-radius: 12px;
+  background: #202d49;
+}
+
+.work-mode-heading h4 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.work-mode-heading p,
+.work-mode-panel li,
+.work-mode-note {
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.work-mode-heading p,
+.work-mode-note {
+  margin: 0;
+}
+
+.work-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+
+.work-mode-switch button {
+  padding: 9px 13px;
+  border: 1px solid #53607e;
+  border-radius: 8px;
+  color: var(--text);
+  background: #17233b;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.work-mode-switch button[aria-pressed="true"] {
+  border-color: var(--violet);
+  color: var(--ink);
+  background: var(--violet-soft);
+}
+
+.work-mode-switch button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.work-mode-panel ol {
+  margin: 12px 0;
+  padding-left: 22px;
+}
+
+.work-mode-panel li + li {
+  margin-top: 5px;
+}
+
+.work-mode-note {
+  font-size: 13px;
+}
+
 .project-site-stages {
   margin: 0 0 34px;
   padding-top: 26px;
