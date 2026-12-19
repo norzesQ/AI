@@ -1683,6 +1683,39 @@ a {
   color: var(--violet);
 }
 
+.progress-next-note {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progress-next-note a {
+  color: #b7adff;
+  font-weight: 800;
+}
+
+.route-stage-complete {
+  border-color: rgba(85, 214, 176, 0.32);
+}
+
+.route-state {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.route-stage-complete .route-state,
+.route-stage-complete .route-progress {
+  color: var(--mint);
+}
+
+.course-sidenav a[aria-current="step"] .route-state {
+  color: #c5bdff;
+}
+
 .progress-track {
   height: 10px;
   overflow: hidden;

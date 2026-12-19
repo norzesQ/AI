@@ -499,6 +499,8 @@ const projectContinueLink = document.getElementById("project-continue-link");
 const continueTitleText = document.getElementById("continue-title-text");
 const progressStorageNote = document.getElementById("progress-storage-note");
 const taskProgressText = document.getElementById("task-progress-text");
+const progressNextNote = document.getElementById("progress-next-note");
+const progressNextLink = document.getElementById("progress-next-link");
 const taskCheckboxes = [...document.querySelectorAll("[data-task-id]")];
 const taskStorageKey = "vibecode-course-tasks-v1";
 const courseStageLinks = [...document.querySelectorAll(".course-sidenav [data-route-stage]")];
@@ -568,10 +570,24 @@ function updateCourseStageProgress() {
     progress.setAttribute("aria-label", `Отмечено ${progressLabel}`);
     marker.textContent = stageIsComplete ? "✓" : link.dataset.routeStage;
     link.classList.toggle("route-stage-complete", stageIsComplete);
+    link.querySelector("[data-route-state]").textContent = stageIsComplete ? "Завершён" : "Впереди";
     link.setAttribute(
       "aria-label",
       `${title}.${goal ? ` ${goal}.` : ""} Отмечено ${progressLabel}.${stageIsComplete ? " Этап завершён." : ""}`
     );
+  });
+
+  const firstIncompleteStage = courseStageLinks.find((link) =>
+    !isComplete(getItems(link.dataset.routeStage))
+  );
+  const currentStage = firstIncompleteStage;
+  courseStageLinks.forEach((link) => {
+    const isComplete = link.classList.contains("route-stage-complete");
+    const isCurrent = link === currentStage;
+    if (isCurrent) link.setAttribute("aria-current", "step");
+    else link.removeAttribute("aria-current");
+    const state = link.querySelector("[data-route-state]");
+    state.textContent = isCurrent ? "Текущий этап" : isComplete ? "Завершён" : "Впереди";
   });
 
   const setStageNext = (stageNumber, href, text) => {
@@ -788,7 +804,7 @@ function updateProgress() {
 
   progressFill.style.width = `${percent}%`;
   progressText.textContent = `${completed} из ${total} уроков`;
-  taskProgressText.textContent = `Практические задания и шаги: ${completedTasks.length} из ${taskTotal} выполнено.`;
+  taskProgressText.textContent = `Задания: ${completedTasks.length} из ${taskTotal} выполнено · осталось ${taskTotal - completedTasks.length}.`;
   progressTrack.setAttribute("aria-valuemax", String(total));
   progressTrack.setAttribute("aria-valuenow", String(completed));
   progressTrack.setAttribute("aria-valuetext", `${completed} из ${total} уроков выполнено`);
@@ -803,6 +819,35 @@ function updateProgress() {
 
   updateContinueLink();
   updateCourseStageProgress();
+  updateProgressNextHint();
+}
+
+function updateProgressNextHint() {
+  if (!progressNextNote || !progressNextLink) return;
+  const foundationIds = ["foundation-1", "foundation-2", "foundation-3", "foundation-4", "foundation-5", "foundation-6"];
+  const foundationComplete = foundationIds.every((id) => getLessonState(id).phase === "completed");
+  const firstIncomplete = getFirstIncompleteLesson();
+  const checklist = [...document.querySelectorAll("[data-publish-checklist-item]")];
+  const allComplete = !firstIncomplete && taskCheckboxes.every((item) => item.checked)
+    && checklist.every((item) => item.checked);
+
+  if (allComplete) {
+    progressNextNote.textContent = "Всё завершено! Вы прошли уроки, задания и проверку проекта.";
+    return;
+  }
+  if (foundationComplete) {
+    progressNextNote.textContent = "Основной курс завершён! Проект «Мои книги» — по желанию: ";
+    progressNextLink.href = "#setup-guide";
+    progressNextLink.textContent = "перейти к первому шагу проекта";
+    progressNextNote.append(progressNextLink);
+    return;
+  }
+  if (firstIncomplete) {
+    const id = firstIncomplete.dataset.lessonId;
+    progressNextLink.href = `#${id}`;
+    progressNextLink.textContent = lessonNames[id];
+    progressNextNote.replaceChildren(document.createTextNode("Следующий урок: "), progressNextLink);
+  }
 }
 
 function handleLessonProgressChange(event) {
@@ -1209,51 +1254,10 @@ if (heroVisual && finePointerQuery.matches && !reduceMotionQuery.matches) {
   });
 }
 
-function setCurrentCourseStage(activeLink) {
-  courseStageLinks.forEach((link) => {
-    if (link === activeLink) {
-      link.setAttribute("aria-current", "step");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-}
-
-function updateCurrentCourseStage() {
-  if (courseStageLinks.length === 0) return;
-
-  const activationLine = window.innerHeight * 0.5;
-  let currentStage = courseStageLinks[0];
-
-  for (const link of courseStageLinks) {
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target || target.getBoundingClientRect().top > activationLine) break;
-    currentStage = link;
-  }
-
-  setCurrentCourseStage(currentStage);
-}
-
-courseStageLinks.forEach((link) => {
-  link.addEventListener("click", () => setCurrentCourseStage(link));
-});
-
-let courseUpdateScheduled = false;
-window.addEventListener("scroll", () => {
-  if (courseUpdateScheduled) return;
-  courseUpdateScheduled = true;
-  window.requestAnimationFrame(() => {
-    courseUpdateScheduled = false;
-    updateCurrentCourseStage();
-  });
-}, { passive: true });
-
 window.addEventListener("resize", () => {
-  updateCurrentCourseStage();
   updateCourseSidenavPosition();
 });
 updateCourseSidenavPosition();
-updateCurrentCourseStage();
 
 const revealElements = document.querySelectorAll(
   ".learn-card, .prompt-card, .lesson-card, .prompt-builder"
