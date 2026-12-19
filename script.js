@@ -385,19 +385,17 @@ document.querySelectorAll("[data-simulation-toggle]").forEach((button) => {
   });
 });
 
-document.querySelectorAll(".accordion button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const item = button.closest(".accordion-item");
-    const content = item.querySelector(".accordion-content");
-    const isOpen = button.getAttribute("aria-expanded") === "true";
-    const shouldOpen = !isOpen;
+function openLinkedDetails() {
+  if (!window.location.hash) return;
+  const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  target?.closest("details")?.setAttribute("open", "");
+  if (target?.matches("#glossary, #prompt-library")) {
+    target.querySelector("details")?.setAttribute("open", "");
+  }
+}
 
-    button.setAttribute("aria-expanded", String(shouldOpen));
-    content.classList.toggle("is-open", shouldOpen);
-    content.inert = !shouldOpen;
-    content.setAttribute("aria-hidden", String(!shouldOpen));
-  });
-});
+window.addEventListener("hashchange", openLinkedDetails);
+openLinkedDetails();
 
 document.querySelectorAll(".copy-button").forEach((button) => {
   const originalText = button.textContent;
@@ -1119,6 +1117,7 @@ const glossaryEmpty = document.getElementById("glossary-empty");
 
 glossarySearch.addEventListener("input", () => {
   const query = glossarySearch.value.trim().toLocaleLowerCase("ru");
+  if (query) document.getElementById("glossary-details").open = true;
   let visibleCount = 0;
   glossaryTerms.forEach((term) => {
     const searchableText = [

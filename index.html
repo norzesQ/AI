@@ -1299,10 +1299,11 @@ body {
           </div>
 
           <section class="reference-section" id="prompt-library" aria-labelledby="prompt-library-title">
-            <div class="section-heading">
-              <p class="eyebrow">Справочник шаблонов</p>
-              <h3 id="prompt-library-title">Начните с примера и подставьте свою задачу</h3>
-            </div>
+            <details class="reference-details" id="prompt-library-details">
+              <summary class="section-heading">
+                <p class="eyebrow">Справочник шаблонов</p>
+                <h3 id="prompt-library-title">Начните с примера и подставьте свою задачу</h3>
+              </summary>
             <div class="template-grid">
               <article class="template-card">
                 <div class="template-heading"><h4>Учёба</h4><button class="copy-button" type="button" data-copy="template-study">Скопировать</button></div>
@@ -1335,13 +1336,15 @@ body {
                 <p class="template-placeholders">[цель проекта] — например, «страницу со списком книг»; [текущие файлы или структура] — например, «index.html и пустой styles.css».</p>
               </article>
             </div>
+            </details>
           </section>
 
           <section class="reference-section glossary" id="glossary" aria-labelledby="glossary-title">
-            <div class="section-heading">
-              <p class="eyebrow">Словарь терминов</p>
-              <h3 id="glossary-title">Незнакомое слово? Найдите его здесь</h3>
-            </div>
+            <details class="reference-details" id="glossary-details">
+              <summary class="section-heading">
+                <p class="eyebrow">Словарь терминов</p>
+                <h3 id="glossary-title">Незнакомое слово? Найдите его здесь</h3>
+              </summary>
             <label class="glossary-search"><span>Поиск по термину или объяснению</span><input id="glossary-search" type="search" autocomplete="off" placeholder="Например, «контекст»" /></label>
             <p id="glossary-count" class="glossary-count" aria-live="polite">Показаны все термины.</p>
             <dl class="glossary-list" id="glossary-list">
@@ -1367,6 +1370,7 @@ body {
               <div data-glossary-term data-glossary-aliases="devtools консоль разработчика console"><dt>Консоль браузера</dt><dd>Часть инструментов браузера для просмотра сообщений и ошибок страницы. Обычно её можно открыть клавишей F12 и выбрать вкладку Console («Консоль»).</dd></div>
             </dl>
             <p id="glossary-empty" class="glossary-empty" hidden>Подходящих терминов нет. Попробуйте другое слово.</p>
+            </details>
           </section>
         </div>
       </section>
@@ -1407,71 +1411,39 @@ body {
             <p>Начните с малого. Остальные шаги станут понятнее в процессе практики.</p>
           </div>
           <div class="accordion">
-            <div class="accordion-item">
-              <h3>
-                <button type="button" aria-expanded="false" aria-controls="faq-answer-1">
-                  Нужно ли уметь программировать?
-                  <span class="accordion-icon" aria-hidden="true">
-                    <span class="accordion-icon-plus">+</span>
-                    <span class="accordion-icon-minus">−</span>
-                  </span>
-                </button>
-              </h3>
-              <div class="accordion-content" id="faq-answer-1" inert aria-hidden="true">
+            <details class="accordion-item">
+              <summary>Нужно ли уметь программировать?</summary>
+              <div class="accordion-content" id="faq-answer-1">
                 <div class="accordion-content-inner">
                   <p>Нет. Можно начать с простой задачи и готового примера: попросить добавить заголовок «Мои книги», открыть страницу и проверить, появился ли он.</p>
                 </div>
               </div>
-            </div>
-            <div class="accordion-item">
-              <h3>
-                <button type="button" aria-expanded="false" aria-controls="faq-answer-2">
-                  Всегда ли ИИ создаёт правильный код?
-                  <span class="accordion-icon" aria-hidden="true">
-                    <span class="accordion-icon-plus">+</span>
-                    <span class="accordion-icon-minus">−</span>
-                  </span>
-                </button>
-              </h3>
-              <div class="accordion-content" id="faq-answer-2" inert aria-hidden="true">
+            </details>
+            <details class="accordion-item">
+              <summary>Всегда ли ИИ создаёт правильный код?</summary>
+              <div class="accordion-content" id="faq-answer-2">
                 <div class="accordion-content-inner">
                   <p>Нет. ИИ может ошибиться или изменить лишнее. Сравните предложение с задачей, сохраните файлы и проверьте нужное действие в браузере.</p>
                   <p>На этом сайте настоящая модель ИИ не подключена: упражнения используют заранее подготовленные ответы.</p>
                 </div>
               </div>
-            </div>
-            <div class="accordion-item">
-              <h3>
-                <button type="button" aria-expanded="false" aria-controls="faq-answer-3">
-                  С чего начать: HTML, CSS или JavaScript?
-                  <span class="accordion-icon" aria-hidden="true">
-                    <span class="accordion-icon-plus">+</span>
-                    <span class="accordion-icon-minus">−</span>
-                  </span>
-                </button>
-              </h3>
-              <div class="accordion-content" id="faq-answer-3" inert aria-hidden="true">
+            </details>
+            <details class="accordion-item">
+              <summary>С чего начать: HTML, CSS или JavaScript?</summary>
+              <div class="accordion-content" id="faq-answer-3">
                 <div class="accordion-content-inner">
                   <p>Начните с HTML: он задаёт содержание страницы, например заголовок и список книг. Затем изучите CSS для внешнего вида и JavaScript для действий по кнопке. В курсе эти шаги идут по порядку.</p>
                 </div>
               </div>
-            </div>
-            <div class="accordion-item">
-              <h3>
-                <button type="button" aria-expanded="false" aria-controls="faq-answer-4">
-                  Что делать, если ИИ прислал непонятный ответ?
-                  <span class="accordion-icon" aria-hidden="true">
-                    <span class="accordion-icon-plus">+</span>
-                    <span class="accordion-icon-minus">−</span>
-                  </span>
-                </button>
-              </h3>
-              <div class="accordion-content" id="faq-answer-4" inert aria-hidden="true">
+            </details>
+            <details class="accordion-item">
+              <summary>Что делать, если ИИ прислал непонятный ответ?</summary>
+              <div class="accordion-content" id="faq-answer-4">
                 <div class="accordion-content-inner">
                   <p>Попросите ИИ объяснить непонятный фрагмент простыми словами и показать один шаг за раз. Например: «Объясни, что делает эта строка, и назови файл и место, где её найти». Затем задайте уточнение о конкретном слове или действии.</p>
                 </div>
               </div>
-            </div>
+            </details>
           </div>
         </div>
       </section>

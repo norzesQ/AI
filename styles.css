@@ -3751,6 +3751,83 @@ a {
   display: none;
 }
 
+/* Компактные справочные разделы */
+.reference-details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.reference-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.reference-details > summary::after {
+  content: "+";
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  margin-left: 10px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--violet);
+  font-weight: 800;
+}
+
+.reference-details[open] > summary::after {
+  content: "−";
+}
+
+.reference-details > summary h3 {
+  display: inline;
+}
+
+.reference-details > summary .eyebrow {
+  margin: 0 0 6px;
+}
+
+.accordion-item > summary {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-item > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--violet);
+  font-size: 22px;
+}
+
+.accordion-item[open] > summary::after {
+  content: "−";
+}
+
+.accordion-item .accordion-content {
+  display: block;
+  opacity: 1;
+}
+
+.accordion-item .accordion-content-inner {
+  overflow: visible;
+}
+
+.accordion-item .accordion-content p {
+  margin: 0 0 16px;
+}
+
 @media (max-width: 980px) {
   .foundation-card {
     grid-template-columns: 1fr;
