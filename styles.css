@@ -5516,3 +5516,122 @@ body::after {
     animation: none;
   }
 }
+
+.lesson-view-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #151f35;
+}
+
+.lesson-view-label {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.lesson-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.lesson-view-switch button,
+.lesson-step-navigation button {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #53607e;
+  border-radius: 8px;
+  color: var(--text);
+  background: #17233b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lesson-view-switch button[aria-pressed="true"] {
+  border-color: var(--violet);
+  color: #fff;
+  background: var(--violet-dark);
+}
+
+.lesson-view-switch button:focus-visible,
+.lesson-step-navigation button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.lesson-view-position {
+  width: 100%;
+  margin: -4px 0 0;
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.lesson[hidden] {
+  display: none;
+}
+
+.single-lesson-view .route-stage-intro {
+  display: none;
+}
+
+.lesson-step-navigation {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #151f35;
+}
+
+.lesson-step-navigation[hidden] {
+  display: none;
+}
+
+.lesson-step-navigation button:last-child {
+  border-color: var(--violet);
+  color: #fff;
+  background: var(--violet-dark);
+}
+
+.lesson-step-navigation button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lesson-step-position {
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .lesson-view-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lesson-step-navigation {
+    grid-column: 1 / -1;
+    padding: 10px;
+  }
+
+  .lesson-step-navigation button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}

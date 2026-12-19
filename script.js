@@ -890,6 +890,153 @@ window.addEventListener("storage", (event) => {
   }
 });
 
+const lessonViewButtons = [...document.querySelectorAll("[data-lesson-view]")];
+const lessonViewPosition = document.querySelector("[data-lesson-position]");
+const courseLessons = lessonCheckboxes
+  .map((checkbox) => checkbox.closest(".lesson"))
+  .filter(Boolean);
+let lessonViewMode = "all";
+let activeCourseLesson = getFirstIncompleteLesson()?.closest(".lesson") || courseLessons[0] || null;
+let allLessonsPageHeight = document.documentElement.scrollHeight;
+
+courseLessons.forEach((lesson) => {
+  const navigation = document.createElement("nav");
+  navigation.className = "lesson-step-navigation";
+  navigation.setAttribute("aria-label", "Переход между уроками");
+  navigation.hidden = true;
+
+  const previous = document.createElement("button");
+  previous.type = "button";
+  previous.textContent = "Назад";
+  previous.dataset.lessonStep = "previous";
+
+  const position = document.createElement("span");
+  position.className = "lesson-step-position";
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.dataset.lessonStep = "next";
+
+  navigation.append(previous, position, next);
+  lesson.append(navigation);
+
+  previous.addEventListener("click", () => moveCourseLesson(-1));
+  next.addEventListener("click", () => moveCourseLesson(1));
+});
+
+function renderLessonView() {
+  const activeIndex = Math.max(0, courseLessons.indexOf(activeCourseLesson));
+  const activeIsProjectLesson = activeCourseLesson?.id.startsWith("lesson-");
+  const activeStageIndex = activeIsProjectLesson ? activeIndex - 6 : activeIndex;
+  const stagePosition = activeCourseLesson
+    ? `${activeIsProjectLesson ? "Проект «Мои книги»" : "Основной курс"} · урок ${activeStageIndex + 1} из 6 · ${activeIndex + 1} из ${courseLessons.length}`
+    : "Уроки курса";
+  lessonViewButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lessonView === lessonViewMode));
+  });
+
+  courseLessons.forEach((lesson, index) => {
+    lesson.hidden = lessonViewMode === "single" && lesson !== activeCourseLesson;
+    const navigation = lesson.querySelector(".lesson-step-navigation");
+    navigation.hidden = lessonViewMode !== "single";
+    const previous = navigation.querySelector('[data-lesson-step="previous"]');
+    const position = navigation.querySelector(".lesson-step-position");
+    const next = navigation.querySelector('[data-lesson-step="next"]');
+    const id = lesson.id;
+    const isLastMainLesson = id === "foundation-6";
+
+    previous.disabled = index === 0;
+    const projectLesson = id.startsWith("lesson-");
+    const stageLessonNumber = projectLesson ? index - 6 + 1 : index + 1;
+    position.textContent = `${projectLesson ? "Проект" : "Основной курс"} · урок ${stageLessonNumber} из 6 · ${index + 1} из ${courseLessons.length}`;
+    if (isLastMainLesson) {
+      next.textContent = "Проект по желанию";
+      next.dataset.projectOffer = "true";
+      next.disabled = false;
+    } else {
+      next.textContent = "Далее";
+      delete next.dataset.projectOffer;
+      next.disabled = index === courseLessons.length - 1;
+    }
+  });
+
+  if (lessonViewPosition) {
+    lessonViewPosition.hidden = lessonViewMode !== "single";
+    lessonViewPosition.textContent = stagePosition;
+  }
+  document.body.classList.toggle("single-lesson-view", lessonViewMode === "single");
+}
+
+function setActiveCourseLesson(lesson, { scroll = false, updateHash = false } = {}) {
+  if (!courseLessons.includes(lesson)) return;
+  activeCourseLesson = lesson;
+  renderLessonView();
+  if (updateHash) history.replaceState(null, "", `#${lesson.id}`);
+  if (scroll) lesson.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function moveCourseLesson(direction) {
+  const currentIndex = courseLessons.indexOf(activeCourseLesson);
+  if (direction > 0 && activeCourseLesson?.id === "foundation-6") {
+    document.getElementById("setup-guide")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", "#setup-guide");
+    return;
+  }
+  const nextLesson = courseLessons[currentIndex + direction];
+  if (nextLesson) setActiveCourseLesson(nextLesson, { scroll: true, updateHash: true });
+}
+
+function updateLessonViewForHash() {
+  if (!window.location.hash) return;
+  let target;
+  try {
+    target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  } catch {
+    return;
+  }
+  const lesson = target?.closest(".lesson");
+  if (lesson && courseLessons.includes(lesson)) {
+    setActiveCourseLesson(lesson);
+    if (lessonViewMode === "single") {
+      requestAnimationFrame(() => lesson.scrollIntoView({ block: "start" }));
+    }
+  }
+}
+
+lessonViewButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.lessonView === lessonViewMode) return;
+    const scrollPosition = window.scrollY;
+    if (button.dataset.lessonView === "single") {
+      activeCourseLesson = getFirstIncompleteLesson()?.closest(".lesson")
+        || courseLessons[courseLessons.length - 1]
+        || null;
+      lessonViewMode = "single";
+      renderLessonView();
+      requestAnimationFrame(() => {
+        const pageContent = document.querySelector(".page-content");
+        const currentHeight = document.documentElement.scrollHeight;
+        pageContent.style.paddingBottom = `${Math.max(0, allLessonsPageHeight - currentHeight)}px`;
+        window.scrollTo({ top: scrollPosition, behavior: "auto" });
+      });
+      return;
+    }
+
+    lessonViewMode = "all";
+    document.querySelector(".page-content").style.paddingBottom = "";
+    courseLessons.forEach((lesson) => { lesson.hidden = false; });
+    renderLessonView();
+    requestAnimationFrame(() => {
+      allLessonsPageHeight = document.documentElement.scrollHeight;
+      window.scrollTo({ top: scrollPosition, behavior: "auto" });
+    });
+  });
+});
+
+window.addEventListener("hashchange", updateLessonViewForHash);
+updateLessonViewForHash();
+renderLessonView();
+
 const quizStorageKey = "vibecode-course-quiz-mistakes-v1";
 const correctQuizAnswers = {
   "quiz-ai": "no",
